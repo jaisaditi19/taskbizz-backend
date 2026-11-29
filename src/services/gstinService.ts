@@ -1,4 +1,5 @@
 import axios from "axios";
+import { panFromGSTIN } from "../utils/gstin";
 
 export type GstinLookup = {
   gstin: string;
@@ -14,6 +15,134 @@ export type GstinLookup = {
   city?: string | null;
   source: string;
 };
+
+/* ------------------ Sandbox.co.in Provider ------------------ */
+
+let cachedSandboxToken: string | null = null;
+let sandboxTokenExpiry: number = 0;
+
+export async function getSandboxAccessToken(): Promise<string> {
+  const now = Date.now();
+  // Return cached token if valid for at least another 5 minutes
+  if (cachedSandboxToken && sandboxTokenExpiry - now > 5 * 60 * 1000) {
+    return cachedSandboxToken;
+  }
+
+  const apiKey = process.env.SANDBOX_API_KEY;
+  const apiSecret = process.env.SANDBOX_API_SECRET;
+  const baseUrl = process.env.SANDBOX_BASE_URL || "https://api.sandbox.co.in";
+
+  if (!apiKey || !apiSecret) {
+    throw new Error("SANDBOX_API_KEY or SANDBOX_API_SECRET not set in environment");
+  }
+
+  const res = await axios.post(
+    `${baseUrl}/authenticate`,
+    {},
+    {
+      headers: {
+        "x-api-key": apiKey,
+        "x-api-secret": apiSecret,
+        "x-api-version": "1.0",
+        "Content-Type": "application/json",
+      },
+      timeout: 10000,
+    }
+  );
+
+  const token = res.data?.access_token || res.data?.data?.access_token;
+  if (!token) {
+    throw new Error("Failed to obtain access token from Sandbox.co.in");
+  }
+
+  cachedSandboxToken = token;
+  // Default to 23 hours expiry if not specified
+  sandboxTokenExpiry = now + 23 * 60 * 60 * 1000;
+  return token;
+}
+
+export async function fetchGstinDetailsViaSandbox(
+  gstin: string
+): Promise<GstinLookup> {
+  const token = await getSandboxAccessToken();
+  const apiKey = process.env.SANDBOX_API_KEY!;
+  const baseUrl = process.env.SANDBOX_BASE_URL || "https://api.sandbox.co.in";
+
+  const res = await axios.post(
+    `${baseUrl}/gst/compliance/public/gstin/search`,
+    { gstin },
+    {
+      headers: {
+        "x-api-key": apiKey,
+        authorization: token,
+        "x-api-version": "1.0",
+        "x-accept-cache": "true",
+        "Content-Type": "application/json",
+      },
+      timeout: 10000,
+    }
+  );
+
+  const d = res.data?.data?.data || res.data?.data || {};
+  const addrObj = d.pradr?.addr || {};
+  const addressParts = [
+    addrObj.flno,
+    addrObj.bno,
+    addrObj.bnm,
+    addrObj.st,
+    addrObj.loc,
+    addrObj.dst,
+    addrObj.stcd,
+    addrObj.pncd,
+  ].filter(Boolean);
+
+  const fullAddress = addressParts.length > 0 ? addressParts.join(", ") : null;
+
+  return {
+    gstin,
+    legalName: d.lgnm ?? d.tradeNam ?? null,
+    tradeName: d.tradeNam ?? d.lgnm ?? null,
+    pan: panFromGSTIN(gstin),
+    status: d.sts ?? null,
+    registrationDate: d.rgdt ?? null,
+    address: fullAddress,
+    pincode: addrObj.pncd ?? null,
+    stateName: addrObj.stcd ?? null,
+    stateCode: gstin.slice(0, 2),
+    city: addrObj.loc ?? addrObj.dst ?? null,
+    source: "sandbox.co.in",
+  };
+}
+
+export async function fetchGstReturnsViaSandbox(
+  gstin: string,
+  fy: string
+): Promise<any> {
+  const token = await getSandboxAccessToken();
+  const apiKey = process.env.SANDBOX_API_KEY!;
+  const baseUrl = process.env.SANDBOX_BASE_URL || "https://api.sandbox.co.in";
+
+  // Ensure fy is formatted as "FY YYYY-YY" (e.g. "FY 2024-25")
+  const formattedFy = fy.startsWith("FY ") ? fy : `FY ${fy}`;
+
+  const res = await axios.post(
+    `${baseUrl}/gst/compliance/public/gstrs/track`,
+    { gstin },
+    {
+      params: { financial_year: formattedFy },
+      headers: {
+        "x-api-key": apiKey,
+        authorization: token,
+        "x-api-version": "1.0",
+        "x-accept-cache": "true",
+        "Content-Type": "application/json",
+      },
+      timeout: 10000,
+    }
+  );
+
+  return res.data;
+}
 
 export async function fetchGstinDetailsViaJamku(
   gstin: string
@@ -222,3 +351,4 @@ export function deriveStatusFor(
   if (now <= due) return { status: "DUE", filingDate: null };
   return { status: "OVERDUE", filingDate: null };
 }
+

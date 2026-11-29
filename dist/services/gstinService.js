@@ -3,12 +3,110 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.getSandboxAccessToken = getSandboxAccessToken;
+exports.fetchGstinDetailsViaSandbox = fetchGstinDetailsViaSandbox;
+exports.fetchGstReturnsViaSandbox = fetchGstReturnsViaSandbox;
 exports.fetchGstinDetailsViaJamku = fetchGstinDetailsViaJamku;
 exports.rowsFromAggregateReturnList = rowsFromAggregateReturnList;
 exports.fetchGstinAggregateRawViaJamku = fetchGstinAggregateRawViaJamku;
 exports.computeDueDateIST = computeDueDateIST;
 exports.deriveStatusFor = deriveStatusFor;
 const axios_1 = __importDefault(require("axios"));
+const gstin_1 = require("../utils/gstin");
+/* ------------------ Sandbox.co.in Provider ------------------ */
+let cachedSandboxToken = null;
+let sandboxTokenExpiry = 0;
+async function getSandboxAccessToken() {
+    const now = Date.now();
+    // Return cached token if valid for at least another 5 minutes
+    if (cachedSandboxToken && sandboxTokenExpiry - now > 5 * 60 * 1000) {
+        return cachedSandboxToken;
+    }
+    const apiKey = process.env.SANDBOX_API_KEY;
+    const apiSecret = process.env.SANDBOX_API_SECRET;
+    const baseUrl = process.env.SANDBOX_BASE_URL || "https://api.sandbox.co.in";
+    if (!apiKey || !apiSecret) {
+        throw new Error("SANDBOX_API_KEY or SANDBOX_API_SECRET not set in environment");
+    }
+    const res = await axios_1.default.post(`${baseUrl}/authenticate`, {}, {
+        headers: {
+            "x-api-key": apiKey,
+            "x-api-secret": apiSecret,
+            "x-api-version": "1.0",
+            "Content-Type": "application/json",
+        },
+        timeout: 10000,
+    });
+    const token = res.data?.access_token || res.data?.data?.access_token;
+    if (!token) {
+        throw new Error("Failed to obtain access token from Sandbox.co.in");
+    }
+    cachedSandboxToken = token;
+    // Default to 23 hours expiry if not specified
+    sandboxTokenExpiry = now + 23 * 60 * 60 * 1000;
+    return token;
+}
+async function fetchGstinDetailsViaSandbox(gstin) {
+    const token = await getSandboxAccessToken();
+    const apiKey = process.env.SANDBOX_API_KEY;
+    const baseUrl = process.env.SANDBOX_BASE_URL || "https://api.sandbox.co.in";
+    const res = await axios_1.default.post(`${baseUrl}/gst/compliance/public/gstin/search`, { gstin }, {
+        headers: {
+            "x-api-key": apiKey,
+            authorization: token,
+            "x-api-version": "1.0",
+            "x-accept-cache": "true",
+            "Content-Type": "application/json",
+        },
+        timeout: 10000,
+    });
+    const d = res.data?.data?.data || res.data?.data || {};
+    const addrObj = d.pradr?.addr || {};
+    const addressParts = [
+        addrObj.flno,
+        addrObj.bno,
+        addrObj.bnm,
+        addrObj.st,
+        addrObj.loc,
+        addrObj.dst,
+        addrObj.stcd,
+        addrObj.pncd,
+    ].filter(Boolean);
+    const fullAddress = addressParts.length > 0 ? addressParts.join(", ") : null;
+    return {
+        gstin,
+        legalName: d.lgnm ?? d.tradeNam ?? null,
+        tradeName: d.tradeNam ?? d.lgnm ?? null,
+        pan: (0, gstin_1.panFromGSTIN)(gstin),
+        status: d.sts ?? null,
+        registrationDate: d.rgdt ?? null,
+        address: fullAddress,
+        pincode: addrObj.pncd ?? null,
+        stateName: addrObj.stcd ?? null,
+        stateCode: gstin.slice(0, 2),
+        city: addrObj.loc ?? addrObj.dst ?? null,
+        source: "sandbox.co.in",
+    };
+}
+async function fetchGstReturnsViaSandbox(gstin, fy) {
+    const token = await getSandboxAccessToken();
+    const apiKey = process.env.SANDBOX_API_KEY;
+    const baseUrl = process.env.SANDBOX_BASE_URL || "https://api.sandbox.co.in";
+    // Ensure fy is formatted as "FY YYYY-YY" (e.g. "FY 2024-25")
+    const formattedFy = fy.startsWith("FY ") ? fy : `FY ${fy}`;
+    const res = await axios_1.default.post(`${baseUrl}/gst/compliance/public/gstrs/track`, { gstin }, {
+        params: { financial_year: formattedFy },
+        headers: {
+            "x-api-key": apiKey,
+            authorization: token,
+            "x-api-version": "1.0",
+            "x-accept-cache": "true",
+            "Content-Type": "application/json",
+        },
+        timeout: 10000,
+    });
+    return res.data;
+}
 async function fetchGstinDetailsViaJamku(gstin) {
     const url = `https://gst-return-status.p.rapidapi.com/free/gstin/${encodeURIComponent(gstin)}`;
     const resp = await axios_1.default.get(url, {

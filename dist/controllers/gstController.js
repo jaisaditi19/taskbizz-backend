@@ -1,9 +1,15 @@
 "use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getLatestBatch = exports.getGstReturnStatus = exports.fetchReturnStatus = exports.getGstinDetails = void 0;
 const gstin_1 = require("../utils/gstin");
 const container_1 = require("../di/container");
 const gstinService_1 = require("../services/gstinService");
+const fynamicsGstReturns_1 = require("../services/fynamicsGstReturns");
+const dayjs_1 = __importDefault(require("dayjs"));
+/* ------------------ Helpers ------------------ */
 async function resolveOrgPrisma(req) {
     const maybe = req.orgPrisma;
     if (maybe)
@@ -13,6 +19,53 @@ async function resolveOrgPrisma(req) {
         throw new Error("Org ID required");
     return await (0, container_1.getOrgPrisma)(orgId);
 }
+function isValidPeriod(p) {
+    return /^\d{4}-(0[1-9]|1[0-2])$/.test(p);
+}
+function getEFiledList(payload) {
+    if (!payload)
+        return [];
+    if (Array.isArray(payload))
+        return payload;
+    if (Array.isArray(payload.EFiledlist))
+        return payload.EFiledlist;
+    if (Array.isArray(payload.data?.data?.EFiledlist))
+        return payload.data.data.EFiledlist;
+    if (Array.isArray(payload.data?.EFiledlist))
+        return payload.data.EFiledlist;
+    if (Array.isArray(payload.data?.data))
+        return payload.data.data;
+    if (Array.isArray(payload.data))
+        return payload.data;
+    return [];
+}
+function normalizeForm(f) {
+    return String(f || "").replace(/[^A-Z0-9]/gi, "").toUpperCase();
+}
+function normalizeViewReturns(payload) {
+    const out = [];
+    const list = getEFiledList(payload);
+    for (const r of list) {
+        const rawPrd = String(r.ret_prd || r.rtn_prd || "");
+        if (!rawPrd)
+            continue;
+        const s = rawPrd.padStart(6, "0");
+        const mm = s.slice(0, 2);
+        const yyyy = s.slice(2);
+        const rawForm = String(r.rtntype || r.ret_typ || r.form || "");
+        const form = normalizeForm(rawForm);
+        const filingDate = r.dof
+            ? (0, dayjs_1.default)(r.dof, ["DD-MM-YYYY", "YYYY-MM-DD", "DD/MM/YYYY"]).toDate()
+            : null;
+        out.push({
+            period: `${yyyy}-${mm}`,
+            form,
+            filingDate,
+            arn: r.arn ?? null,
+        });
+    }
+    return out;
+}
 const getGstinDetails = async (req, res) => {
     try {
         const gstinRaw = String(req.params.gstin || "")
@@ -21,10 +74,12 @@ const getGstinDetails = async (req, res) => {
         if (!(0, gstin_1.isValidGSTIN)(gstinRaw)) {
             return res.status(400).json({ message: "Invalid GSTIN format" });
         }
-        if (!process.env.RAPIDAPI_KEY) {
+        if (!process.env.SANDBOX_API_KEY && !process.env.RAPIDAPI_KEY) {
             return res.status(500).json({ message: "GST lookup key not configured" });
         }
-        const data = await (0, gstinService_1.fetchGstinDetailsViaJamku)(gstinRaw);
+        const data = process.env.SANDBOX_API_KEY
+            ? await (0, gstinService_1.fetchGstinDetailsViaSandbox)(gstinRaw)
+            : await (0, gstinService_1.fetchGstinDetailsViaJamku)(gstinRaw);
         const payload = {
             gstin: data.gstin,
             legalName: data.legalName ?? data.tradeName ?? null,
@@ -47,77 +102,122 @@ const getGstinDetails = async (req, res) => {
     }
 };
 exports.getGstinDetails = getGstinDetails;
+/* ------------------ Fetch & Store Status ------------------ */
 const fetchReturnStatus = async (req, res) => {
     try {
-        const { gstin, form, period, forms, periods } = req.body ?? {};
-        if (!gstin || !(0, gstin_1.isValidGSTIN)(String(gstin))) {
-            return res.status(400).json({ message: "Valid gstin required" });
+        const { gstin, periods, forms } = req.body;
+        if (!(0, gstin_1.isValidGSTIN)(gstin)) {
+            return res.status(400).json({ message: "Invalid GSTIN" });
         }
         const prisma = await resolveOrgPrisma(req);
-        if (!prisma)
-            return res.status(500).json({ message: "Org DB not resolved" });
-        // targets to upsert
-        const targets = [];
-        if (form && period) {
-            targets.push({ form, period });
+        // 1️⃣ Determine FYs needed
+        const fys = new Set();
+        for (const p of periods) {
+            const [y, m] = p.split("-").map(Number);
+            const fy = m >= 4
+                ? `${y}-${String(y + 1).slice(2)}`
+                : `${y - 1}-${String(y).slice(2)}`;
+            fys.add(fy);
         }
-        else if (Array.isArray(forms) &&
-            Array.isArray(periods) &&
-            periods.length) {
-            for (const p of periods)
-                for (const f of forms)
-                    targets.push({ form: f, period: p });
-        }
-        else {
-            return res
-                .status(400)
-                .json({ message: "Provide form+period or forms[]+periods[]" });
-        }
-        // aggregate → FILED rows
-        const raw = await (0, gstinService_1.fetchGstinAggregateRawViaJamku)(String(gstin).toUpperCase());
-        const normalized = (0, gstinService_1.rowsFromAggregateReturnList)(gstin, raw);
+        // 2️⃣ Fetch ONCE per FY
         const filedIndex = new Map();
-        for (const r of normalized) {
-            filedIndex.set(`${r.period}|${r.form}`, {
-                filingDate: r.filingDate ?? null,
-            });
+        const providerName = process.env.SANDBOX_API_KEY ? "sandbox" : "fynamics";
+        for (const fy of fys) {
+            const raw = process.env.SANDBOX_API_KEY
+                ? await (0, gstinService_1.fetchGstReturnsViaSandbox)(gstin, fy)
+                : await (0, fynamicsGstReturns_1.fetchFynamicsViewReturns)(gstin, fy);
+            console.log("GST view returns raw:", raw);
+            const rows = normalizeViewReturns(raw); // uses ret_prd / rtn_prd
+            console.log("Normalized view returns:", rows);
+            for (const r of rows) {
+                filedIndex.set(`${r.period}|${r.form}`, {
+                    filingDate: r.filingDate,
+                    arn: r.arn,
+                });
+            }
         }
-        const results = [];
-        for (const t of targets) {
-            const { status, filingDate } = (0, gstinService_1.deriveStatusFor)(t.period, t.form, filedIndex);
-            await prisma.gstReturnStatus.upsert({
-                where: { gstin_period_form: { gstin, period: t.period, form: t.form } },
-                create: {
-                    gstin,
-                    period: t.period,
-                    form: t.form,
-                    status, // FILED | DUE | OVERDUE | NOT_DUE_YET
-                    filingDate,
-                    provider: "jamku-rapidapi",
-                    raw: filedIndex.get(`${t.period}|${t.form}`) ?? { derived: true },
-                },
-                update: {
-                    status,
-                    filingDate,
-                    provider: "jamku-rapidapi",
-                    raw: filedIndex.get(`${t.period}|${t.form}`) ?? { derived: true },
-                    fetchedAt: new Date(),
-                },
-            });
-            results.push({ ...t, ok: true, via: "aggregate", status });
+        // 3️⃣ Upsert safely
+        for (const period of periods) {
+            for (const form of forms) {
+                const normForm = normalizeForm(form);
+                const key = `${period}|${normForm}`;
+                const filed = filedIndex.get(key);
+                if (filed) {
+                    // ✅ FILED = IMMUTABLE
+                    await prisma.gstReturnStatus.upsert({
+                        where: { gstin_period_form: { gstin, period, form: normForm } },
+                        create: {
+                            gstin,
+                            period,
+                            form: normForm,
+                            status: "FILED",
+                            filingDate: filed.filingDate,
+                            provider: providerName,
+                            raw: { arn: filed.arn },
+                        },
+                        update: {
+                            status: "FILED",
+                            filingDate: filed.filingDate,
+                            provider: providerName,
+                        },
+                    });
+                }
+                else {
+                    // derive ONLY if not filed
+                    const { status } = (0, gstinService_1.deriveStatusFor)(period, normForm, filedIndex);
+                    await prisma.gstReturnStatus.upsert({
+                        where: { gstin_period_form: { gstin, period, form: normForm } },
+                        create: {
+                            gstin,
+                            period,
+                            form: normForm,
+                            status,
+                            filingDate: null,
+                            provider: "derived",
+                            raw: null, // ✅ EXPLICIT
+                        },
+                        update: {
+                            status,
+                            provider: "derived",
+                        },
+                    });
+                }
+            }
         }
-        return res.json({ ok: true, results });
+        return res.json({ ok: true });
     }
     catch (e) {
-        console.error("fetchReturnStatus error", e?.response?.data || e);
-        return res.status(500).json({ message: e?.message ?? "fetch failed" });
+        console.error(e);
+        return res.status(500).json({ message: "Failed" });
     }
 };
 exports.fetchReturnStatus = fetchReturnStatus;
-/**
- * GET /integrations/gst/returns/:gstin?from=YYYY-MM&to=YYYY-MM
- * Returns cached rows; also fills gaps using derived status.
- */
+// ============================================
+// DEBUG: Add logging middleware
+// ============================================
+// Add this temporarily to see what Fynamics returns
+// export const debugFynamicsResponse = async (req: Request, res: Response) => {
+//   const { gstin, period } = req.body;
+//   try {
+//     const gstr1 = await fetchGSTR1(gstin, period);
+//     const gstr3b = await fetchGSTR3B(gstin, period);
+//     return res.json({
+//       gstr1Response: gstr1,
+//       gstr3bResponse: gstr3b,
+//       parsed: {
+//         gstr1: parseFynamicsResponse(gstr1, "GSTR1"),
+//         gstr3b: parseFynamicsResponse(gstr3b, "GSTR3B"),
+//       },
+//     });
+//   } catch (e: any) {
+//     return res.status(500).json({
+//       error: e.message,
+//       response: e?.response?.data,
+//       status: e?.response?.status,
+//     });
+//   }
+// };
+/* ------------------ Read Cached Status ------------------ */
 const getGstReturnStatus = async (req, res) => {
     try {
         const gstin = String(req.params.gstin || "")
@@ -134,70 +234,8 @@ const getGstReturnStatus = async (req, res) => {
         const rows = await prisma.gstReturnStatus.findMany({
             where,
             orderBy: [{ period: "asc" }, { form: "asc" }],
-            select: {
-                id: true,
-                gstin: true,
-                period: true,
-                form: true,
-                status: true,
-                filingDate: true,
-                provider: true,
-                raw: true,
-            },
         });
-        // Build month range if asked
-        const months = [];
-        if (from && to) {
-            let [y, m] = from.split("-").map(Number);
-            const [ty, tm] = to.split("-").map(Number);
-            while (y < ty || (y === ty && m <= tm)) {
-                months.push(`${y}-${String(m).padStart(2, "0")}`);
-                m++;
-                if (m > 12) {
-                    m = 1;
-                    y++;
-                }
-            }
-        }
-        // Index existing rows & index FILED for derivation
-        const byKey = new Map(rows.map((r) => [`${r.period}|${r.form}`, r]));
-        const filedIndex = new Map();
-        for (const r of rows) {
-            if (r.status === "FILED") {
-                filedIndex.set(`${r.period}|${r.form}`, {
-                    filingDate: r.filingDate ?? null,
-                });
-            }
-        }
-        // Synthesize gaps with derived status
-        const formsWanted = ["GSTR1", "GSTR3B"];
-        const synthesized = [];
-        if (months.length) {
-            for (const p of months) {
-                for (const f of formsWanted) {
-                    const k = `${p}|${f}`;
-                    if (!byKey.has(k)) {
-                        const { status, filingDate } = (0, gstinService_1.deriveStatusFor)(p, f, filedIndex);
-                        synthesized.push({
-                            id: undefined,
-                            gstin,
-                            period: p,
-                            form: f,
-                            status, // DUE | OVERDUE | NOT_DUE_YET (since not filed)
-                            filingDate,
-                            provider: "synthetic",
-                            raw: null,
-                        });
-                    }
-                }
-            }
-        }
-        const items = [...rows, ...synthesized].sort((a, b) => a.period < b.period
-            ? 1
-            : a.period > b.period
-                ? -1
-                : a.form.localeCompare(b.form));
-        return res.json({ gstin, items });
+        return res.json({ gstin, items: rows });
     }
     catch (e) {
         return res
@@ -206,13 +244,14 @@ const getGstReturnStatus = async (req, res) => {
     }
 };
 exports.getGstReturnStatus = getGstReturnStatus;
-// POST /integrations/gst/returns/latest:batch
-// body: { gstins: string[] }
+/* ------------------ Latest Filed (Batch) ------------------ */
 const getLatestBatch = async (req, res) => {
     try {
         const raw = (req.body?.gstins ?? []);
         const gstins = raw
-            .map((g) => String(g || "").toUpperCase().trim())
+            .map((g) => String(g || "")
+            .toUpperCase()
+            .trim())
             .filter(gstin_1.isValidGSTIN);
         if (!gstins.length) {
             return res.status(400).json({ message: "Provide gstins[]" });
@@ -221,11 +260,10 @@ const getLatestBatch = async (req, res) => {
         const rows = await prisma.gstReturnStatus.findMany({
             where: {
                 gstin: { in: gstins },
-                status: { in: ["FILED", "NIL"] },
+                status: "FILED",
             },
             select: { gstin: true, period: true, form: true },
         });
-        // Reduce to latest per (gstin, form)
         const latestMap = new Map();
         for (const g of gstins)
             latestMap.set(g, {});
@@ -243,7 +281,7 @@ const getLatestBatch = async (req, res) => {
         return res.json({ latestByGstin: Object.fromEntries(latestMap) });
     }
     catch (e) {
-        console.error("getLatestBatch error", e?.response?.data || e);
+        console.error("getLatestBatch error:", e?.response?.data || e);
         return res.status(500).json({ message: e?.message ?? "Batch failed" });
     }
 };
