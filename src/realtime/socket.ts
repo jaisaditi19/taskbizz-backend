@@ -19,6 +19,12 @@ async function isBlacklisted(token: string) {
   return (await redisClient.get(`blacklist_${token}`)) === "true";
 }
 
+let globalIO: Server | null = null;
+
+export function getSocketIO(): Server | null {
+  return globalIO;
+}
+
 export function attachSocket(server: http.Server) {
   const allowed = (
     process.env.WEB_ORIGIN ??
@@ -38,6 +44,8 @@ export function attachSocket(server: http.Server) {
     pingInterval: 25_000,
     pingTimeout: 20_000,
   });
+
+  globalIO = io;
 
   io.engine.on("connection_error", (err: any) => {
     console.error("[socket] connection_error:", {

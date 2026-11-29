@@ -1,14 +1,14 @@
 "use strict";
-var __importDefault = (this && this.__importDefault) || function (mod) {
-    return (mod && mod.__esModule) ? mod : { "default": mod };
-};
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.getLatestBatch = exports.getGstReturnStatus = exports.fetchReturnStatus = exports.getGstinDetails = void 0;
+exports.getGstSyncStatus = exports.syncAllClientsGstReturns = exports.getLatestBatch = exports.getGstReturnStatus = exports.fetchReturnStatus = exports.getGstinDetails = exports.normalizeFinancialYear = exports.normalizeViewReturns = exports.normalizeForm = void 0;
 const gstin_1 = require("../utils/gstin");
 const container_1 = require("../di/container");
 const gstinService_1 = require("../services/gstinService");
-// import { fetchFynamicsViewReturns } from "../services/fynamicsGstReturns";
-const dayjs_1 = __importDefault(require("dayjs"));
+const gstReturns_1 = require("../utils/gstReturns");
+Object.defineProperty(exports, "normalizeForm", { enumerable: true, get: function () { return gstReturns_1.normalizeForm; } });
+Object.defineProperty(exports, "normalizeViewReturns", { enumerable: true, get: function () { return gstReturns_1.normalizeViewReturns; } });
+Object.defineProperty(exports, "normalizeFinancialYear", { enumerable: true, get: function () { return gstReturns_1.normalizeFinancialYear; } });
+const gstSyncWorker_1 = require("../workers/gstSyncWorker");
 /* ------------------ Helpers ------------------ */
 async function resolveOrgPrisma(req) {
     const maybe = req.orgPrisma;
@@ -21,50 +21,6 @@ async function resolveOrgPrisma(req) {
 }
 function isValidPeriod(p) {
     return /^\d{4}-(0[1-9]|1[0-2])$/.test(p);
-}
-function getEFiledList(payload) {
-    if (!payload)
-        return [];
-    if (Array.isArray(payload))
-        return payload;
-    if (Array.isArray(payload.EFiledlist))
-        return payload.EFiledlist;
-    if (Array.isArray(payload.data?.data?.EFiledlist))
-        return payload.data.data.EFiledlist;
-    if (Array.isArray(payload.data?.EFiledlist))
-        return payload.data.EFiledlist;
-    if (Array.isArray(payload.data?.data))
-        return payload.data.data;
-    if (Array.isArray(payload.data))
-        return payload.data;
-    return [];
-}
-function normalizeForm(f) {
-    return String(f || "").replace(/[^A-Z0-9]/gi, "").toUpperCase();
-}
-function normalizeViewReturns(payload) {
-    const out = [];
-    const list = getEFiledList(payload);
-    for (const r of list) {
-        const rawPrd = String(r.ret_prd || r.rtn_prd || "");
-        if (!rawPrd)
-            continue;
-        const s = rawPrd.padStart(6, "0");
-        const mm = s.slice(0, 2);
-        const yyyy = s.slice(2);
-        const rawForm = String(r.rtntype || r.ret_typ || r.form || "");
-        const form = normalizeForm(rawForm);
-        const filingDate = r.dof
-            ? (0, dayjs_1.default)(r.dof, ["DD-MM-YYYY", "YYYY-MM-DD", "DD/MM/YYYY"]).toDate()
-            : null;
-        out.push({
-            period: `${yyyy}-${mm}`,
-            form,
-            filingDate,
-            arn: r.arn ?? null,
-        });
-    }
-    return out;
 }
 const getGstinDetails = async (req, res) => {
     try {
@@ -130,7 +86,7 @@ const fetchReturnStatus = async (req, res) => {
         for (const fy of fys) {
             const raw = await (0, gstinService_1.fetchGstReturnsViaSandbox)(gstin, fy);
             console.log("GST view returns raw:", raw);
-            const rows = normalizeViewReturns(raw); // uses ret_prd / rtn_prd
+            const rows = (0, gstReturns_1.normalizeViewReturns)(raw); // uses ret_prd / rtn_prd
             console.log("Normalized view returns:", rows);
             for (const r of rows) {
                 filedIndex.set(`${r.period}|${r.form}`, {
@@ -142,7 +98,7 @@ const fetchReturnStatus = async (req, res) => {
         // 3️⃣ Upsert safely
         for (const period of periods) {
             for (const form of forms) {
-                const normForm = normalizeForm(form);
+                const normForm = (0, gstReturns_1.normalizeForm)(form);
                 const key = `${period}|${normForm}`;
                 const filed = filedIndex.get(key);
                 if (filed) {
@@ -289,3 +245,120 @@ const getLatestBatch = async (req, res) => {
     }
 };
 exports.getLatestBatch = getLatestBatch;
+/* ------------------ Bulk Sync All Clients GST Returns ------------------ */
+const syncAllClientsGstReturns = async (req, res) => {
+    try {
+        const orgId = req.user?.orgId;
+        const userId = req.user?.id;
+        if (!orgId) {
+            return res.status(400).json({ ok: false, message: "Organization ID required" });
+        }
+        if (!userId) {
+            return res.status(401).json({ ok: false, message: "User not authenticated" });
+        }
+        const prisma = await resolveOrgPrisma(req);
+        // Fetch active clients with GSTIN
+        const clients = await prisma.client.findMany({
+            where: {
+                status: "ACTIVE",
+                gstNumber: { not: null },
+            },
+            select: { id: true, name: true, gstNumber: true },
+        });
+        const validClients = clients.filter((c) => c.gstNumber && (0, gstin_1.isValidGSTIN)(c.gstNumber.trim().toUpperCase()));
+        if (validClients.length === 0) {
+            return res.status(400).json({
+                ok: false,
+                message: "No active clients with a valid GSTIN found to sync.",
+            });
+        }
+        // Check if an existing sync job is active or waiting
+        const existingJob = await gstSyncWorker_1.gstSyncQueue.getJob(`gst-sync-${orgId}`);
+        if (existingJob) {
+            const state = await existingJob.getState();
+            if (state === "active" || state === "waiting" || state === "delayed") {
+                return res.status(409).json({
+                    ok: false,
+                    message: "A GST returns sync is already in progress for your organization.",
+                    jobId: existingJob.id,
+                    status: state,
+                    progress: existingJob.progress || 0,
+                });
+            }
+            else {
+                // Job finished or failed earlier, remove so we can queue a clean new one
+                await existingJob.remove();
+            }
+        }
+        const financialYear = (0, gstReturns_1.normalizeFinancialYear)(req.body?.financialYear);
+        // Estimate time: ~1.2s per client with concurrency 3
+        const estimatedSeconds = Math.max(5, Math.ceil((validClients.length / 3) * 1.2));
+        const estimatedTimeFormatted = estimatedSeconds >= 60
+            ? `~${Math.ceil(estimatedSeconds / 60)} minute(s)`
+            : `~${estimatedSeconds} seconds`;
+        const job = await gstSyncWorker_1.gstSyncQueue.add("sync-org-gst-returns", {
+            orgId,
+            userId,
+            financialYear,
+        }, {
+            jobId: `gst-sync-${orgId}`,
+            removeOnComplete: 100,
+            removeOnFail: 100,
+        });
+        return res.status(202).json({
+            ok: true,
+            message: `GST returns are fetching. Please check back in ${estimatedTimeFormatted}. You will receive a notification once complete.`,
+            clientCount: validClients.length,
+            estimatedSeconds,
+            estimatedTimeFormatted,
+            jobId: job.id,
+            financialYear,
+        });
+    }
+    catch (e) {
+        console.error("syncAllClientsGstReturns error:", e?.response?.data || e);
+        return res.status(500).json({
+            ok: false,
+            message: e?.message ?? "Failed to enqueue GST return sync",
+        });
+    }
+};
+exports.syncAllClientsGstReturns = syncAllClientsGstReturns;
+/* ------------------ Check GST Sync Status ------------------ */
+const getGstSyncStatus = async (req, res) => {
+    try {
+        const orgId = req.user?.orgId;
+        if (!orgId) {
+            return res.status(400).json({ ok: false, message: "Organization ID required" });
+        }
+        const job = await gstSyncWorker_1.gstSyncQueue.getJob(`gst-sync-${orgId}`);
+        if (!job) {
+            return res.json({
+                ok: true,
+                hasJob: false,
+                status: "idle",
+            });
+        }
+        const state = await job.getState();
+        const progress = job.progress || 0;
+        const result = job.returnvalue || null;
+        const failedReason = job.failedReason || null;
+        return res.json({
+            ok: true,
+            hasJob: true,
+            jobId: job.id,
+            status: state,
+            progress,
+            result,
+            failedReason,
+        });
+    }
+    catch (e) {
+        console.error("getGstSyncStatus error:", e);
+        return res.status(500).json({
+            ok: false,
+            message: e?.message ?? "Failed to get sync status",
+        });
+    }
+};
+exports.getGstSyncStatus = getGstSyncStatus;

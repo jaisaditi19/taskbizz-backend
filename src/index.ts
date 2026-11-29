@@ -43,6 +43,7 @@ import "./jobs/cronMailer";
 import { startDailyReportMailer } from "./jobs/dailyReportMailer";
 import { startSubscriptionExpiryCron } from "./jobs/subscriptionExpiryCron";
 // import { startLicenseMailer } from "./jobs/licenseMailer";
+import { startGstSyncWorker } from "./workers/gstSyncWorker";
 
 import { attachSubscriptionContext } from "./middlewares/subscription";
 
@@ -185,6 +186,7 @@ initPrismaAndFactories()
     
     startSubscriptionExpiryCron();
     // startLicenseMailer();
+    startGstSyncWorker();
     
     server.listen(PORT, () =>
       console.log(`Server running on port ${PORT} (pid=${process.pid})`)

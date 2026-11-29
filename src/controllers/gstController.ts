@@ -9,6 +9,15 @@ import {
 } from "../services/gstinService";
 // import { fetchFynamicsViewReturns } from "../services/fynamicsGstReturns";
 import dayjs from "dayjs";
+import {
+  getEFiledList,
+  normalizeForm,
+  normalizeViewReturns,
+  normalizeFinancialYear,
+} from "../utils/gstReturns";
+import { gstSyncQueue } from "../workers/gstSyncWorker";
+
+export { normalizeForm, normalizeViewReturns, normalizeFinancialYear };
 
 /* ------------------ Helpers ------------------ */
 
@@ -22,48 +31,6 @@ async function resolveOrgPrisma(req: Request) {
 
 function isValidPeriod(p: string) {
   return /^\d{4}-(0[1-9]|1[0-2])$/.test(p);
-}
-
-function getEFiledList(payload: any): any[] {
-  if (!payload) return [];
-  if (Array.isArray(payload)) return payload;
-  if (Array.isArray(payload.EFiledlist)) return payload.EFiledlist;
-  if (Array.isArray(payload.data?.data?.EFiledlist)) return payload.data.data.EFiledlist;
-  if (Array.isArray(payload.data?.EFiledlist)) return payload.data.EFiledlist;
-  if (Array.isArray(payload.data?.data)) return payload.data.data;
-  if (Array.isArray(payload.data)) return payload.data;
-  return [];
-}
-
-function normalizeForm(f: string): string {
-  return String(f || "").replace(/[^A-Z0-9]/gi, "").toUpperCase();
-}
-
-function normalizeViewReturns(payload: any) {
-  const out = [];
-  const list = getEFiledList(payload);
-
-  for (const r of list) {
-    const rawPrd = String(r.ret_prd || r.rtn_prd || "");
-    if (!rawPrd) continue;
-    const s = rawPrd.padStart(6, "0");
-    const mm = s.slice(0, 2);
-    const yyyy = s.slice(2);
-
-    const rawForm = String(r.rtntype || r.ret_typ || r.form || "");
-    const form = normalizeForm(rawForm);
-    const filingDate = r.dof
-      ? dayjs(r.dof, ["DD-MM-YYYY", "YYYY-MM-DD", "DD/MM/YYYY"]).toDate()
-      : null;
-
-    out.push({
-      period: `${yyyy}-${mm}`,
-      form,
-      filingDate,
-      arn: r.arn ?? null,
-    });
-  }
-  return out;
 }
 
 
@@ -317,3 +284,140 @@ export const getLatestBatch = async (req: Request, res: Response) => {
     return res.status(500).json({ message: e?.message ?? "Batch failed" });
   }
 };
+
+/* ------------------ Bulk Sync All Clients GST Returns ------------------ */
+
+export const syncAllClientsGstReturns = async (req: Request, res: Response) => {
+  try {
+    const orgId = (req.user as any)?.orgId;
+    const userId = (req.user as any)?.id;
+
+    if (!orgId) {
+      return res.status(400).json({ ok: false, message: "Organization ID required" });
+    }
+    if (!userId) {
+      return res.status(401).json({ ok: false, message: "User not authenticated" });
+    }
+
+    const prisma = await resolveOrgPrisma(req);
+
+    // Fetch active clients with GSTIN
+    const clients = await prisma.client.findMany({
+      where: {
+        status: "ACTIVE",
+        gstNumber: { not: null },
+      },
+      select: { id: true, name: true, gstNumber: true },
+    });
+
+    const validClients = clients.filter(
+      (c: any) => c.gstNumber && isValidGSTIN(c.gstNumber.trim().toUpperCase())
+    );
+
+    if (validClients.length === 0) {
+      return res.status(400).json({
+        ok: false,
+        message: "No active clients with a valid GSTIN found to sync.",
+      });
+    }
+
+    // Check if an existing sync job is active or waiting
+    const existingJob = await gstSyncQueue.getJob(`gst-sync-${orgId}`);
+    if (existingJob) {
+      const state = await existingJob.getState();
+      if (state === "active" || state === "waiting" || state === "delayed") {
+        return res.status(409).json({
+          ok: false,
+          message: "A GST returns sync is already in progress for your organization.",
+          jobId: existingJob.id,
+          status: state,
+          progress: existingJob.progress || 0,
+        });
+      } else {
+        // Job finished or failed earlier, remove so we can queue a clean new one
+        await existingJob.remove();
+      }
+    }
+
+    const financialYear = normalizeFinancialYear(req.body?.financialYear);
+
+    // Estimate time: ~1.2s per client with concurrency 3
+    const estimatedSeconds = Math.max(5, Math.ceil((validClients.length / 3) * 1.2));
+    const estimatedTimeFormatted =
+      estimatedSeconds >= 60
+        ? `~${Math.ceil(estimatedSeconds / 60)} minute(s)`
+        : `~${estimatedSeconds} seconds`;
+
+    const job = await gstSyncQueue.add(
+      "sync-org-gst-returns",
+      {
+        orgId,
+        userId,
+        financialYear,
+      },
+      {
+        jobId: `gst-sync-${orgId}`,
+        removeOnComplete: 100,
+        removeOnFail: 100,
+      }
+    );
+
+    return res.status(202).json({
+      ok: true,
+      message: `GST returns are fetching. Please check back in ${estimatedTimeFormatted}. You will receive a notification once complete.`,
+      clientCount: validClients.length,
+      estimatedSeconds,
+      estimatedTimeFormatted,
+      jobId: job.id,
+      financialYear,
+    });
+  } catch (e: any) {
+    console.error("syncAllClientsGstReturns error:", e?.response?.data || e);
+    return res.status(500).json({
+      ok: false,
+      message: e?.message ?? "Failed to enqueue GST return sync",
+    });
+  }
+};
+
+/* ------------------ Check GST Sync Status ------------------ */
+
+export const getGstSyncStatus = async (req: Request, res: Response) => {
+  try {
+    const orgId = (req.user as any)?.orgId;
+    if (!orgId) {
+      return res.status(400).json({ ok: false, message: "Organization ID required" });
+    }
+
+    const job = await gstSyncQueue.getJob(`gst-sync-${orgId}`);
+    if (!job) {
+      return res.json({
+        ok: true,
+        hasJob: false,
+        status: "idle",
+      });
+    }
+
+    const state = await job.getState();
+    const progress = job.progress || 0;
+    const result = job.returnvalue || null;
+    const failedReason = job.failedReason || null;
+
+    return res.json({
+      ok: true,
+      hasJob: true,
+      jobId: job.id,
+      status: state,
+      progress,
+      result,
+      failedReason,
+    });
+  } catch (e: any) {
+    console.error("getGstSyncStatus error:", e);
+    return res.status(500).json({
+      ok: false,
+      message: e?.message ?? "Failed to get sync status",
+    });
+  }
+};
+

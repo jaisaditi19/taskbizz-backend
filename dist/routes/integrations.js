@@ -11,4 +11,6 @@ router.use(auth_1.authenticate, orgMiddleware_1.orgMiddleware);
 router.post("/gst/returns/fetch", gstRateLimit_1.gstReturnsFetchLimiter, gstController_1.fetchReturnStatus);
 router.get("/gst/returns/:gstin", gstController_1.getGstReturnStatus);
 router.post("/gst/returns/latest:batch", gstController_1.getLatestBatch);
+router.post("/gst/returns/sync-all", gstController_1.syncAllClientsGstReturns);
+router.get("/gst/returns/sync-status", gstController_1.getGstSyncStatus);
 exports.default = router;

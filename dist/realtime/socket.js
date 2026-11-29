@@ -3,6 +3,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.getSocketIO = getSocketIO;
 exports.attachSocket = attachSocket;
 exports.emitToOrg = emitToOrg;
 exports.emitToUser = emitToUser;
@@ -14,6 +15,10 @@ const coreClient_1 = require("../prisma/coreClient");
 const SOCKET_PATH = process.env.SOCKET_PATH || "/socket.io";
 async function isBlacklisted(token) {
     return (await redisClient_1.default.get(`blacklist_${token}`)) === "true";
+}
+let globalIO = null;
+function getSocketIO() {
+    return globalIO;
 }
 function attachSocket(server) {
     const allowed = (process.env.WEB_ORIGIN ??
@@ -31,6 +36,7 @@ function attachSocket(server) {
         pingInterval: 25000,
         pingTimeout: 20000,
     });
+    globalIO = io;
     io.engine.on("connection_error", (err) => {
         console.error("[socket] connection_error:", {
             message: err.message,

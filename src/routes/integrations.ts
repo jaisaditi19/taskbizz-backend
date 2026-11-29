@@ -4,6 +4,8 @@ import {
   fetchReturnStatus,
   getGstReturnStatus,
   getLatestBatch,
+  syncAllClientsGstReturns,
+  getGstSyncStatus,
 } from "../controllers/gstController";
 import { authenticate } from "../middlewares/auth";
 import { orgMiddleware } from "../middlewares/orgMiddleware";
@@ -18,5 +20,7 @@ router.use(authenticate, orgMiddleware);
 router.post("/gst/returns/fetch", gstReturnsFetchLimiter, fetchReturnStatus);
 router.get("/gst/returns/:gstin", getGstReturnStatus);
 router.post("/gst/returns/latest:batch", getLatestBatch);
+router.post("/gst/returns/sync-all", syncAllClientsGstReturns);
+router.get("/gst/returns/sync-status", getGstSyncStatus);
 
 export default router;
