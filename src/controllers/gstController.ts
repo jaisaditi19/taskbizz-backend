@@ -7,7 +7,7 @@ import {
   fetchGstinDetailsViaSandbox,
   fetchGstReturnsViaSandbox
 } from "../services/gstinService";
-import { fetchFynamicsViewReturns } from "../services/fynamicsGstReturns";
+// import { fetchFynamicsViewReturns } from "../services/fynamicsGstReturns";
 import dayjs from "dayjs";
 
 /* ------------------ Helpers ------------------ */
@@ -134,12 +134,16 @@ export const fetchReturnStatus = async (req: Request, res: Response) => {
       { filingDate: Date | null; arn?: string }
     >();
 
-    const providerName = process.env.SANDBOX_API_KEY ? "sandbox" : "fynamics";
+    if (!process.env.SANDBOX_API_KEY) {
+      return res
+        .status(500)
+        .json({ message: "GST return provider key (SANDBOX_API_KEY) not configured" });
+    }
+
+    const providerName = "sandbox";
 
     for (const fy of fys) {
-      const raw = process.env.SANDBOX_API_KEY
-        ? await fetchGstReturnsViaSandbox(gstin, fy)
-        : await fetchFynamicsViewReturns(gstin, fy);
+      const raw = await fetchGstReturnsViaSandbox(gstin, fy);
       console.log("GST view returns raw:", raw);
       const rows = normalizeViewReturns(raw); // uses ret_prd / rtn_prd
       console.log("Normalized view returns:", rows);

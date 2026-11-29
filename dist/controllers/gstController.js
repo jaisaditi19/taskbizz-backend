@@ -7,7 +7,7 @@ exports.getLatestBatch = exports.getGstReturnStatus = exports.fetchReturnStatus 
 const gstin_1 = require("../utils/gstin");
 const container_1 = require("../di/container");
 const gstinService_1 = require("../services/gstinService");
-const fynamicsGstReturns_1 = require("../services/fynamicsGstReturns");
+// import { fetchFynamicsViewReturns } from "../services/fynamicsGstReturns";
 const dayjs_1 = __importDefault(require("dayjs"));
 /* ------------------ Helpers ------------------ */
 async function resolveOrgPrisma(req) {
@@ -121,11 +121,14 @@ const fetchReturnStatus = async (req, res) => {
         }
         // 2️⃣ Fetch ONCE per FY
         const filedIndex = new Map();
-        const providerName = process.env.SANDBOX_API_KEY ? "sandbox" : "fynamics";
+        if (!process.env.SANDBOX_API_KEY) {
+            return res
+                .status(500)
+                .json({ message: "GST return provider key (SANDBOX_API_KEY) not configured" });
+        }
+        const providerName = "sandbox";
         for (const fy of fys) {
-            const raw = process.env.SANDBOX_API_KEY
-                ? await (0, gstinService_1.fetchGstReturnsViaSandbox)(gstin, fy)
-                : await (0, fynamicsGstReturns_1.fetchFynamicsViewReturns)(gstin, fy);
+            const raw = await (0, gstinService_1.fetchGstReturnsViaSandbox)(gstin, fy);
             console.log("GST view returns raw:", raw);
             const rows = normalizeViewReturns(raw); // uses ret_prd / rtn_prd
             console.log("Normalized view returns:", rows);
