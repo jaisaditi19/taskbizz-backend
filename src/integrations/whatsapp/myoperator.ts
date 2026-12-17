@@ -1,4 +1,6 @@
 import axios from "axios";
+import { WALLET_RATES } from "../../config/walletRates";
+import { deductWallet, refundWallet, InsufficientBalanceError } from "../../services/walletService";
 
 // Environment configuration
 const BASE_URL = "https://publicapi.myoperator.co/chat/messages";
@@ -92,10 +94,55 @@ export async function sendTaskBizzServiceUpdate(params: {
   assignedTo: string;
   status: string;
   refId?: string;
+  orgPrisma?: any;
+  taskId?: string;
+  clientId?: string;
+  userId?: string;
 }): Promise<{ success: boolean; error?: string; messageId?: string }> {
+  // Check and deduct wallet balance if orgPrisma context is provided
+  let deducted = false;
+  if (params.orgPrisma) {
+    try {
+      await deductWallet(params.orgPrisma, {
+        amountPaise: WALLET_RATES.WHATSAPP_NOTIFICATION,
+        service: "WHATSAPP_NOTIFICATION",
+        clientId: params.clientId,
+        taskId: params.taskId,
+        userId: params.userId,
+        referenceId: params.refId,
+        description: `WhatsApp notification to ${params.clientName} (${params.phone})`,
+        metadata: {
+          phone: params.phone,
+          clientName: params.clientName,
+          work: params.work,
+          status: params.status,
+        },
+      });
+      deducted = true;
+    } catch (walletErr: any) {
+      if (
+        walletErr instanceof InsufficientBalanceError ||
+        walletErr?.name === "InsufficientBalanceError"
+      ) {
+        console.warn(
+          `[MyOperator] Skipped WhatsApp message due to insufficient wallet balance: ${walletErr.message}`
+        );
+        return { success: false, error: walletErr.message };
+      }
+      throw walletErr;
+    }
+  }
+
   // Validate phone number
   const e164Phone = toE164IN(params.phone);
   if (!e164Phone) {
+    if (deducted && params.orgPrisma) {
+      await refundWallet(params.orgPrisma, {
+        amountPaise: WALLET_RATES.WHATSAPP_NOTIFICATION,
+        referenceId: params.refId,
+        reason: `Invalid phone number: ${params.phone}`,
+      }).catch((e) => console.error("[MyOperator WA] Failed to refund wallet:", e));
+    }
     const error = `[MyOperator] Invalid phone number: ${params.phone}`;
     console.warn(error);
     return { success: false, error };
@@ -107,6 +154,13 @@ export async function sendTaskBizzServiceUpdate(params: {
   // Validate template parameters
   const validation = validateTemplateParams(params);
   if (!validation.valid) {
+    if (deducted && params.orgPrisma) {
+      await refundWallet(params.orgPrisma, {
+        amountPaise: WALLET_RATES.WHATSAPP_NOTIFICATION,
+        referenceId: params.refId,
+        reason: `Invalid parameters: ${validation.errors.join(", ")}`,
+      }).catch((e) => console.error("[MyOperator WA] Failed to refund wallet:", e));
+    }
     const error = `[MyOperator] Invalid parameters: ${validation.errors.join(
       ", "
     )}`;
@@ -229,6 +283,15 @@ export async function sendTaskBizzServiceUpdate(params: {
         messageId: response.data?.message_id || response.data?.id,
       };
     } else {
+      // Refund wallet if API returned error
+      if (deducted && params.orgPrisma) {
+        await refundWallet(params.orgPrisma, {
+          amountPaise: WALLET_RATES.WHATSAPP_NOTIFICATION,
+          referenceId: params.refId,
+          reason: `MyOperator API error: ${response.status}`,
+        }).catch((e) => console.error("[MyOperator WA] Failed to refund wallet:", e));
+      }
+
       // Deep log the error for debugging
       console.error("[MyOperator WA] ❌ API Error:", {
         status: response.status,
@@ -250,6 +313,14 @@ export async function sendTaskBizzServiceUpdate(params: {
   } catch (err: any) {
     const errorMsg =
       err?.response?.data?.message || err?.message || "Unknown error";
+
+    if (deducted && params.orgPrisma) {
+      await refundWallet(params.orgPrisma, {
+        amountPaise: WALLET_RATES.WHATSAPP_NOTIFICATION,
+        referenceId: params.refId,
+        reason: `MyOperator request exception: ${errorMsg}`,
+      }).catch((e) => console.error("[MyOperator WA] Failed to refund wallet:", e));
+    }
 
     console.error("[MyOperator WA] ❌ Request Failed:", {
       error: errorMsg,

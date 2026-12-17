@@ -4,8 +4,8 @@ import { getOrgPrisma } from "../di/container";
 import {
   deriveStatusFor,
   fetchGstinDetailsViaJamku,
-  fetchGstinDetailsViaSandbox,
-  fetchGstReturnsViaSandbox
+  fetchGstinDetailsViaGstinApi,
+  fetchGstReturnsViaGstinApi
 } from "../services/gstinService";
 // import { fetchFynamicsViewReturns } from "../services/fynamicsGstReturns";
 import dayjs from "dayjs";
@@ -15,7 +15,17 @@ import {
   normalizeViewReturns,
   normalizeFinancialYear,
 } from "../utils/gstReturns";
-import { gstSyncQueue } from "../workers/gstSyncWorker";
+import {
+  getGstSyncQueue,
+  ensureGstSyncWorkerRunning,
+} from "../workers/gstSyncWorker";
+import { WALLET_RATES, formatRupees, paiseToRupees } from "../config/walletRates";
+import {
+  deductWallet,
+  refundWallet,
+  getWalletBalance,
+  InsufficientBalanceError,
+} from "../services/walletService";
 
 export { normalizeForm, normalizeViewReturns, normalizeFinancialYear };
 
@@ -35,19 +45,55 @@ function isValidPeriod(p: string) {
 
 
 export const getGstinDetails = async (req: Request, res: Response) => {
+  let deducted = false;
+  let prisma: any = null;
+  const gstinRaw = String(req.params.gstin || "")
+    .toUpperCase()
+    .trim();
+
   try {
-    const gstinRaw = String(req.params.gstin || "")
-      .toUpperCase()
-      .trim();
     if (!isValidGSTIN(gstinRaw)) {
       return res.status(400).json({ message: "Invalid GSTIN format" });
     }
-    if (!process.env.SANDBOX_API_KEY && !process.env.RAPIDAPI_KEY) {
-      return res.status(500).json({ message: "GST lookup key not configured" });
+    if (!process.env.GSTINAPI_KEY && !process.env.RAPIDAPI_KEY) {
+      return res.status(500).json({ message: "GST lookup key (GSTINAPI_KEY) not configured" });
     }
 
-    const data = process.env.SANDBOX_API_KEY
-      ? await fetchGstinDetailsViaSandbox(gstinRaw)
+    try {
+      prisma = await resolveOrgPrisma(req);
+    } catch {
+      // Org context optional
+    }
+
+    // Deduct wallet if org context is present
+    if (prisma) {
+      try {
+        await deductWallet(prisma, {
+          amountPaise: WALLET_RATES.GST_LOOKUP,
+          service: "GST_LOOKUP",
+          referenceId: gstinRaw,
+          userId: (req.user as any)?.id,
+          description: `GSTIN verification for ${gstinRaw}`,
+          metadata: { gstin: gstinRaw },
+        });
+        deducted = true;
+      } catch (walletErr: any) {
+        if (
+          walletErr instanceof InsufficientBalanceError ||
+          walletErr?.name === "InsufficientBalanceError"
+        ) {
+          return res.status(402).json({
+            ok: false,
+            code: "INSUFFICIENT_WALLET_BALANCE",
+            message: walletErr.message,
+          });
+        }
+        throw walletErr;
+      }
+    }
+
+    const data = process.env.GSTINAPI_KEY
+      ? await fetchGstinDetailsViaGstinApi(gstinRaw)
       : await fetchGstinDetailsViaJamku(gstinRaw);
 
     const payload = {
@@ -67,6 +113,13 @@ export const getGstinDetails = async (req: Request, res: Response) => {
 
     return res.json(payload);
   } catch (err: any) {
+    if (deducted && prisma) {
+      await refundWallet(prisma, {
+        amountPaise: WALLET_RATES.GST_LOOKUP,
+        referenceId: gstinRaw,
+        reason: "Failed to fetch GSTIN details from upstream",
+      }).catch((e) => console.error("Refund failed:", e));
+    }
     console.error("getGstinDetails error:", err?.response?.data || err);
     return res.status(502).json({ message: "Failed to fetch GSTIN details" });
   }
@@ -75,13 +128,49 @@ export const getGstinDetails = async (req: Request, res: Response) => {
 /* ------------------ Fetch & Store Status ------------------ */
 
 export const fetchReturnStatus = async (req: Request, res: Response) => {
+  let deducted = false;
+  let prisma: any = null;
+  const { gstin, periods, forms } = req.body;
+
   try {
-    const { gstin, periods, forms } = req.body;
     if (!isValidGSTIN(gstin)) {
       return res.status(400).json({ message: "Invalid GSTIN" });
     }
+    if (!Array.isArray(periods) || periods.length === 0 || !Array.isArray(forms) || forms.length === 0) {
+      return res.status(400).json({ message: "periods[] and forms[] are required" });
+    }
+    if (!process.env.GSTINAPI_KEY) {
+      return res
+        .status(500)
+        .json({ message: "GST return provider key (GSTINAPI_KEY) not configured" });
+    }
 
-    const prisma = await resolveOrgPrisma(req);
+    prisma = await resolveOrgPrisma(req);
+
+    // Deduct wallet for return check
+    try {
+      await deductWallet(prisma, {
+        amountPaise: WALLET_RATES.GST_RETURNS_FETCH,
+        service: "GST_RETURNS_FETCH",
+        referenceId: gstin,
+        userId: (req.user as any)?.id,
+        description: `GST Returns check for ${gstin}`,
+        metadata: { gstin, periods, forms },
+      });
+      deducted = true;
+    } catch (walletErr: any) {
+      if (
+        walletErr instanceof InsufficientBalanceError ||
+        walletErr?.name === "InsufficientBalanceError"
+      ) {
+        return res.status(402).json({
+          ok: false,
+          code: "INSUFFICIENT_WALLET_BALANCE",
+          message: walletErr.message,
+        });
+      }
+      throw walletErr;
+    }
 
     // 1️⃣ Determine FYs needed
     const fys = new Set<string>();
@@ -101,16 +190,10 @@ export const fetchReturnStatus = async (req: Request, res: Response) => {
       { filingDate: Date | null; arn?: string }
     >();
 
-    if (!process.env.SANDBOX_API_KEY) {
-      return res
-        .status(500)
-        .json({ message: "GST return provider key (SANDBOX_API_KEY) not configured" });
-    }
-
-    const providerName = "sandbox";
+    const providerName = "gstinapi";
 
     for (const fy of fys) {
-      const raw = await fetchGstReturnsViaSandbox(gstin, fy);
+      const raw = await fetchGstReturnsViaGstinApi(gstin, fy);
       console.log("GST view returns raw:", raw);
       const rows = normalizeViewReturns(raw); // uses ret_prd / rtn_prd
       console.log("Normalized view returns:", rows);
@@ -174,6 +257,13 @@ export const fetchReturnStatus = async (req: Request, res: Response) => {
 
     return res.json({ ok: true });
   } catch (e: any) {
+    if (deducted && prisma) {
+      await refundWallet(prisma, {
+        amountPaise: WALLET_RATES.GST_RETURNS_FETCH,
+        referenceId: gstin,
+        reason: "Failed to fetch GST returns from upstream",
+      }).catch((err) => console.error("Refund failed:", err));
+    }
     console.error(e);
     return res.status(500).json({ message: "Failed" });
   }
@@ -322,7 +412,8 @@ export const syncAllClientsGstReturns = async (req: Request, res: Response) => {
     }
 
     // Check if an existing sync job is active or waiting
-    const existingJob = await gstSyncQueue.getJob(`gst-sync-${orgId}`);
+    const queue = getGstSyncQueue();
+    const existingJob = await queue.getJob(`gst-sync-${orgId}`);
     if (existingJob) {
       const state = await existingJob.getState();
       if (state === "active" || state === "waiting" || state === "delayed") {
@@ -339,6 +430,19 @@ export const syncAllClientsGstReturns = async (req: Request, res: Response) => {
       }
     }
 
+    // Check wallet balance upfront for all clients
+    const requiredPaise = validClients.length * WALLET_RATES.GST_BULK_SYNC_PER_CLIENT;
+    const currentBalance = await getWalletBalance(prisma);
+    if (currentBalance.balancePaise < requiredPaise) {
+      return res.status(402).json({
+        ok: false,
+        code: "INSUFFICIENT_WALLET_BALANCE",
+        message: `Insufficient wallet balance to sync ${validClients.length} client(s). Required: ${formatRupees(requiredPaise)}, Available: ${formatRupees(currentBalance.balancePaise)}. Please recharge your wallet.`,
+        requiredRupees: paiseToRupees(requiredPaise),
+        availableRupees: currentBalance.balanceRupees,
+      });
+    }
+
     const financialYear = normalizeFinancialYear(req.body?.financialYear);
 
     // Estimate time: ~1.2s per client with concurrency 3
@@ -348,7 +452,7 @@ export const syncAllClientsGstReturns = async (req: Request, res: Response) => {
         ? `~${Math.ceil(estimatedSeconds / 60)} minute(s)`
         : `~${estimatedSeconds} seconds`;
 
-    const job = await gstSyncQueue.add(
+    const job = await queue.add(
       "sync-org-gst-returns",
       {
         orgId,
@@ -361,6 +465,9 @@ export const syncAllClientsGstReturns = async (req: Request, res: Response) => {
         removeOnFail: 100,
       }
     );
+
+    // Spin up worker on-demand only when a job is queued
+    ensureGstSyncWorkerRunning();
 
     return res.status(202).json({
       ok: true,
@@ -389,7 +496,7 @@ export const getGstSyncStatus = async (req: Request, res: Response) => {
       return res.status(400).json({ ok: false, message: "Organization ID required" });
     }
 
-    const job = await gstSyncQueue.getJob(`gst-sync-${orgId}`);
+    const job = await getGstSyncQueue().getJob(`gst-sync-${orgId}`);
     if (!job) {
       return res.json({
         ok: true,

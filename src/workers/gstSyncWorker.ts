@@ -6,7 +6,7 @@ import { bullConnection } from "../utils/redisClient";
 import { getOrgPrisma } from "../di/container";
 import { isValidGSTIN } from "../utils/gstin";
 import {
-  fetchGstReturnsViaSandbox,
+  fetchGstReturnsViaGstinApi,
   deriveStatusFor,
 } from "../services/gstinService";
 import {
@@ -16,10 +16,18 @@ import {
 } from "../utils/gstReturns";
 import { notifyUsers } from "../utils/notify";
 import { getSocketIO } from "../realtime/socket";
+import { WALLET_RATES } from "../config/walletRates";
+import { deductWallet, refundWallet } from "../services/walletService";
 
 export const GST_SYNC_QUEUE_NAME = "gst-returns-sync";
 
-export const gstSyncQueue = new Queue(GST_SYNC_QUEUE_NAME, bullConnection);
+let _queue: Queue | null = null;
+export function getGstSyncQueue(): Queue {
+  if (!_queue) {
+    _queue = new Queue(GST_SYNC_QUEUE_NAME, bullConnection);
+  }
+  return _queue;
+}
 
 export type GstSyncJobData = {
   orgId: string;
@@ -27,7 +35,50 @@ export type GstSyncJobData = {
   financialYear: string;
 };
 
-export function startGstSyncWorker() {
+let activeWorker: Worker | null = null;
+let idleCloseTimer: NodeJS.Timeout | null = null;
+
+function scheduleIdleShutdown() {
+  if (idleCloseTimer) {
+    clearTimeout(idleCloseTimer);
+  }
+  // Grace period before closing so consecutive jobs don't thrash connections
+  idleCloseTimer = setTimeout(async () => {
+    idleCloseTimer = null;
+    if (!activeWorker) return;
+
+    try {
+      const counts = await getGstSyncQueue().getJobCounts("waiting", "active", "delayed");
+      const remaining =
+        (counts.waiting || 0) + (counts.active || 0) + (counts.delayed || 0);
+
+      if (remaining === 0 && activeWorker) {
+        const workerToClose = activeWorker;
+        activeWorker = null;
+        await workerToClose.close();
+        console.log("[gstSyncWorker] Queue drained; worker closed to save Redis calls.");
+      }
+    } catch (err) {
+      console.error("[gstSyncWorker] Error checking queue counts on idle:", err);
+    }
+  }, 5000);
+}
+
+/**
+ * Starts the BullMQ worker ONLY when needed.
+ * Automatically closes itself once all queued jobs finish.
+ */
+export function ensureGstSyncWorkerRunning(): Worker {
+  if (idleCloseTimer) {
+    clearTimeout(idleCloseTimer);
+    idleCloseTimer = null;
+  }
+
+  if (activeWorker) {
+    return activeWorker;
+  }
+
+  console.log("[gstSyncWorker] Starting on-demand worker...");
   const worker = new Worker(
     GST_SYNC_QUEUE_NAME,
     async (job) => {
@@ -76,6 +127,7 @@ export function startGstSyncWorker() {
       console.log(`[gstSyncWorker] Syncing ${total} client(s) for org=${orgId}`);
 
       let completed = 0;
+      let lastReportedProgress = 0;
       let succeeded = 0;
       let failed = 0;
       const failedClients: { name: string; gstin: string; reason: string }[] = [];
@@ -89,8 +141,21 @@ export function startGstSyncWorker() {
       const tasks = validClients.map((client) =>
         limit(async () => {
           const gstin = client.gstNumber!.trim().toUpperCase();
+          let deducted = false;
           try {
-            const raw = await fetchGstReturnsViaSandbox(gstin, financialYear);
+            // Deduct wallet per client sync
+            await deductWallet(orgPrisma, {
+              amountPaise: WALLET_RATES.GST_BULK_SYNC_PER_CLIENT,
+              service: "GST_BULK_SYNC",
+              clientId: client.id,
+              userId,
+              referenceId: gstin,
+              description: `Bulk GST return sync for ${client.name} (${gstin})`,
+              metadata: { gstin, clientName: client.name, financialYear },
+            });
+            deducted = true;
+
+            const raw = await fetchGstReturnsViaGstinApi(gstin, financialYear);
             const rows = normalizeViewReturns(raw);
 
             const filedIndex = new Map<
@@ -126,13 +191,13 @@ export function startGstSyncWorker() {
                         form,
                         status: "FILED",
                         filingDate: filed.filingDate,
-                        provider: "sandbox",
+                        provider: "gstinapi",
                         raw: filed.arn ? { arn: filed.arn } : undefined,
                       },
                       update: {
                         status: "FILED",
                         filingDate: filed.filingDate,
-                        provider: "sandbox",
+                        provider: "gstinapi",
                       },
                     });
                   } else {
@@ -178,13 +243,13 @@ export function startGstSyncWorker() {
                     form: r.form,
                     status: "FILED",
                     filingDate: r.filingDate,
-                    provider: "sandbox",
+                    provider: "gstinapi",
                     raw: r.arn ? { arn: r.arn } : undefined,
                   },
                   update: {
                     status: "FILED",
                     filingDate: r.filingDate,
-                    provider: "sandbox",
+                    provider: "gstinapi",
                   },
                 });
               }
@@ -192,6 +257,21 @@ export function startGstSyncWorker() {
 
             succeeded++;
           } catch (err: any) {
+            if (deducted) {
+              await refundWallet(orgPrisma, {
+                amountPaise: WALLET_RATES.GST_BULK_SYNC_PER_CLIENT,
+                referenceId: gstin,
+                reason: `Bulk GST sync failed for ${client.name}: ${
+                  err?.response?.data?.error || err?.response?.data?.message || err.message
+                }`,
+                metadata: { gstin, clientName: client.name, financialYear },
+              }).catch((refundErr) =>
+                console.error(
+                  `[gstSyncWorker] Failed to refund wallet for GSTIN=${gstin}:`,
+                  refundErr
+                )
+              );
+            }
             console.error(
               `[gstSyncWorker] Error syncing GSTIN=${gstin} (${client.name}):`,
               err?.response?.data || err.message
@@ -205,9 +285,14 @@ export function startGstSyncWorker() {
           } finally {
             completed++;
             const percent = Math.round((completed / total) * 100);
-            await job.updateProgress(percent);
 
-            // Broadcast real-time progress via Socket.io
+            // Throttle Redis progress writes (every 10% or at 100%) to minimize Redis calls
+            if (percent === 100 || percent - lastReportedProgress >= 10) {
+              lastReportedProgress = percent;
+              await job.updateProgress(percent);
+            }
+
+            // Broadcast real-time progress via Socket.io (zero Redis calls)
             const io = getSocketIO();
             if (io) {
               io.to(`org:${orgId}`).emit("gst:sync:progress", {
@@ -273,12 +358,74 @@ export function startGstSyncWorker() {
     {
       ...bullConnection,
       concurrency: 2,
+      // Minimize Redis polling while active
+      stalledInterval: 60_000,
+      drainDelay: 5000,
     }
   );
 
-  worker.on("failed", (job, err) => {
-    console.error(`[gstSyncWorker] Job ${job?.id} failed:`, err);
+  worker.on("drained", () => {
+    scheduleIdleShutdown();
   });
 
+  worker.on("completed", () => {
+    scheduleIdleShutdown();
+  });
+
+  worker.on("failed", (job, err) => {
+    console.error(`[gstSyncWorker] Job ${job?.id} failed:`, err);
+    scheduleIdleShutdown();
+  });
+
+  worker.on("error", (err) => {
+    console.error("[gstSyncWorker] Worker error:", err);
+  });
+
+  activeWorker = worker;
   return worker;
+}
+
+// Keep backward-compatible alias if anything imports startGstSyncWorker
+export const startGstSyncWorker = ensureGstSyncWorkerRunning;
+
+/**
+ * On server boot, check once if there are leftover jobs from a previous run.
+ * If the queue is empty, do NOT start the worker (0 idle Redis polling).
+ */
+export async function initGstSyncWorkerIfNeeded(): Promise<void> {
+  try {
+    const counts = await getGstSyncQueue().getJobCounts("waiting", "active", "delayed");
+    const pending =
+      (counts.waiting || 0) + (counts.active || 0) + (counts.delayed || 0);
+
+    if (pending > 0) {
+      console.log(
+        `[gstSyncWorker] Found ${pending} pending job(s) at startup; starting worker.`
+      );
+      ensureGstSyncWorkerRunning();
+    } else {
+      console.log(
+        "[gstSyncWorker] No pending GST sync jobs at startup; worker stays asleep (0 Redis polling)."
+      );
+    }
+  } catch (err) {
+    console.error("[gstSyncWorker] Failed startup queue check:", err);
+  }
+}
+
+export async function stopGstSyncWorker(): Promise<void> {
+  if (idleCloseTimer) {
+    clearTimeout(idleCloseTimer);
+    idleCloseTimer = null;
+  }
+  if (activeWorker) {
+    const w = activeWorker;
+    activeWorker = null;
+    await w.close();
+  }
+  if (_queue) {
+    const q = _queue;
+    _queue = null;
+    await q.close();
+  }
 }

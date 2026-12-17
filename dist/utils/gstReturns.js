@@ -10,11 +10,17 @@ exports.normalizeFinancialYear = normalizeFinancialYear;
 exports.getPeriodsForFinancialYear = getPeriodsForFinancialYear;
 // src/utils/gstReturns.ts
 const dayjs_1 = __importDefault(require("dayjs"));
+const customParseFormat_1 = __importDefault(require("dayjs/plugin/customParseFormat"));
+dayjs_1.default.extend(customParseFormat_1.default);
 function getEFiledList(payload) {
     if (!payload)
         return [];
     if (Array.isArray(payload))
         return payload;
+    if (Array.isArray(payload.returns))
+        return payload.returns;
+    if (Array.isArray(payload.data?.returns))
+        return payload.data.returns;
     if (Array.isArray(payload.EFiledlist))
         return payload.EFiledlist;
     if (Array.isArray(payload.data?.data?.EFiledlist))
@@ -34,35 +40,49 @@ function normalizeViewReturns(payload) {
     const out = [];
     const list = getEFiledList(payload);
     for (const r of list) {
-        const rawPrd = String(r.ret_prd || r.rtn_prd || "");
+        const statusRaw = String(r.status || "").trim().toLowerCase();
+        if (statusRaw && (statusRaw === "not filed" || statusRaw === "unfiled")) {
+            continue;
+        }
+        const rawPrd = String(r.ret_prd || r.rtn_prd || r.return_period || r.tax_period || r.period || "").trim();
         if (!rawPrd)
             continue;
-        const s = rawPrd.padStart(6, "0");
-        const mm = s.slice(0, 2);
-        const yyyy = s.slice(2);
-        const rawForm = String(r.rtntype || r.ret_typ || r.form || "");
+        let period;
+        if (/^\d{4}-\d{2}$/.test(rawPrd)) {
+            period = rawPrd;
+        }
+        else {
+            const s = rawPrd.padStart(6, "0");
+            const mm = s.slice(0, 2);
+            const yyyy = s.slice(2);
+            period = `${yyyy}-${mm}`;
+        }
+        const rawForm = String(r.rtntype || r.ret_typ || r.return_type || r.form || r.type || "");
         const form = normalizeForm(rawForm);
-        const filingDate = r.dof
-            ? (0, dayjs_1.default)(r.dof, ["DD-MM-YYYY", "YYYY-MM-DD", "DD/MM/YYYY"]).toDate()
+        const rawDate = r.dof || r.date_of_filing || r.filing_date || r.filed_date;
+        const filingDate = rawDate
+            ? (0, dayjs_1.default)(rawDate, ["DD-MM-YYYY", "YYYY-MM-DD", "DD/MM/YYYY"]).toDate()
             : null;
         out.push({
-            period: `${yyyy}-${mm}`,
+            period,
             form,
-            filingDate,
+            filingDate: filingDate && !isNaN(filingDate.getTime()) ? filingDate : null,
             arn: r.arn ? String(r.arn) : undefined,
         });
     }
     return out;
 }
+/**
+ * Normalizes financial year to "YYYY-YY" format (e.g. "2025-26") as expected by gstinapi.in.
+ */
 function normalizeFinancialYear(fy) {
     if (!fy) {
         const now = (0, dayjs_1.default)();
         const currentYear = now.month() >= 3 ? now.year() : now.year() - 1;
         const nextYear = (currentYear + 1).toString().slice(-2);
-        return `FY ${currentYear}-${nextYear}`;
+        return `${currentYear}-${nextYear}`;
     }
-    let s = fy.trim();
-    s = s.replace(/^FY\s*/i, "");
+    let s = fy.trim().replace(/^FY\s*/i, "");
     const parts = s.split("-");
     if (parts.length === 2) {
         const y1 = parts[0].trim();
@@ -70,9 +90,9 @@ function normalizeFinancialYear(fy) {
         if (y2.length === 4) {
             y2 = y2.slice(-2);
         }
-        return `FY ${y1}-${y2}`;
+        return `${y1}-${y2}`;
     }
-    return fy.startsWith("FY") ? fy : `FY ${fy}`;
+    return s;
 }
 function getPeriodsForFinancialYear(fy) {
     const match = fy.match(/(\d{4})-(\d{2})/);

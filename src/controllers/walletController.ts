@@ -1,0 +1,299 @@
+// src/controllers/walletController.ts
+import type { Request, Response } from "express";
+import crypto from "crypto";
+import { razorpay } from "../config/razorpay";
+import { getOrgPrisma, getCorePrisma } from "../di/container";
+import {
+  getWalletBalance,
+  creditWallet,
+  deductWallet,
+} from "../services/walletService";
+import { rupeesToPaise, paiseToRupees } from "../config/walletRates";
+import { getSocketIO } from "../realtime/socket";
+
+async function resolveOrgPrisma(req: Request) {
+  const maybe = (req as any).orgPrisma;
+  if (maybe) return maybe;
+  const orgId = (req.user as any)?.orgId;
+  if (!orgId) throw new Error("Organization ID required");
+  return await getOrgPrisma(orgId);
+}
+
+/**
+ * GET /api/wallet/balance
+ * Returns the current organization's wallet balance
+ */
+export async function getWalletBalanceHandler(req: Request, res: Response) {
+  try {
+    const orgPrisma = await resolveOrgPrisma(req);
+    const balance = await getWalletBalance(orgPrisma);
+    return res.json({ ok: true, ...balance });
+  } catch (err: any) {
+    console.error("getWalletBalanceHandler error:", err);
+    return res.status(500).json({ ok: false, message: err.message || "Failed to get wallet balance" });
+  }
+}
+
+/**
+ * GET /api/wallet/transactions
+ * Returns paginated ledger of wallet transactions
+ */
+export async function getWalletTransactionsHandler(req: Request, res: Response) {
+  try {
+    const orgPrisma = await resolveOrgPrisma(req);
+    const page = Math.max(1, parseInt(req.query.page as string, 10) || 1);
+    const limit = Math.min(100, Math.max(1, parseInt(req.query.limit as string, 10) || 20));
+    const skip = (page - 1) * limit;
+
+    const service = req.query.service as string | undefined;
+    const type = req.query.type as "CREDIT" | "DEBIT" | undefined;
+
+    const where: any = {};
+    if (service) where.service = service;
+    if (type) where.type = type;
+
+    const [total, items] = await Promise.all([
+      orgPrisma.walletTransaction.count({ where }),
+      orgPrisma.walletTransaction.findMany({
+        where,
+        orderBy: { createdAt: "desc" },
+        skip,
+        take: limit,
+      }),
+    ]);
+
+    const formatted = items.map((tx: any) => ({
+      ...tx,
+      amountRupees: paiseToRupees(tx.amountPaise),
+      balanceAfterRupees: paiseToRupees(tx.balanceAfter),
+    }));
+
+    return res.json({
+      ok: true,
+      page,
+      limit,
+      total,
+      totalPages: Math.ceil(total / limit),
+      items: formatted,
+    });
+  } catch (err: any) {
+    console.error("getWalletTransactionsHandler error:", err);
+    return res.status(500).json({ ok: false, message: err.message || "Failed to fetch transactions" });
+  }
+}
+
+/**
+ * POST /api/wallet/recharge/create-order
+ * Initiates Razorpay order for wallet top-up
+ */
+export async function createRechargeOrderHandler(req: Request, res: Response) {
+  try {
+    const orgId = (req.user as any)?.orgId;
+    const userId = (req.user as any)?.id;
+    if (!orgId) return res.status(400).json({ ok: false, message: "Org ID required" });
+
+    const amountInRupees = parseFloat(req.body.amount);
+    if (!amountInRupees || isNaN(amountInRupees) || amountInRupees < 50) {
+      return res.status(400).json({
+        ok: false,
+        message: "Minimum recharge amount is ₹50",
+      });
+    }
+
+    if (amountInRupees > 100000) {
+      return res.status(400).json({
+        ok: false,
+        message: "Maximum single recharge amount is ₹1,00,000",
+      });
+    }
+
+    const amountPaise = rupeesToPaise(amountInRupees);
+
+    const order = await razorpay.orders.create({
+      amount: amountPaise,
+      currency: "INR",
+      receipt: `w_rcg_${orgId.slice(0, 8)}_${Date.now()}`,
+      notes: {
+        orgId,
+        userId: userId || "",
+        purpose: "WALLET_RECHARGE",
+      },
+    });
+
+    return res.json({
+      ok: true,
+      orderId: order.id,
+      amountPaise,
+      amountRupees: amountInRupees,
+      currency: order.currency,
+      keyId: process.env.RAZORPAY_KEY_ID,
+    });
+  } catch (err: any) {
+    console.error("createRechargeOrderHandler error:", err);
+    return res.status(500).json({ ok: false, message: err.message || "Failed to create recharge order" });
+  }
+}
+
+/**
+ * POST /api/wallet/recharge/verify
+ * Verifies Razorpay payment signature and credits the wallet
+ */
+export async function verifyRechargePaymentHandler(req: Request, res: Response) {
+  try {
+    const { razorpayOrderId, razorpayPaymentId, razorpaySignature } = req.body;
+    const orgId = (req.user as any)?.orgId;
+    const userId = (req.user as any)?.id;
+
+    if (!razorpayOrderId || !razorpayPaymentId || !razorpaySignature) {
+      return res.status(400).json({ ok: false, message: "Missing Razorpay payment parameters" });
+    }
+
+    const secret = process.env.RAZORPAY_SECRET as string;
+    const expectedSignature = crypto
+      .createHmac("sha256", secret)
+      .update(`${razorpayOrderId}|${razorpayPaymentId}`)
+      .digest("hex");
+
+    if (expectedSignature !== razorpaySignature) {
+      return res.status(400).json({ ok: false, message: "Invalid payment signature" });
+    }
+
+    // Fetch order from Razorpay to verify exact amount
+    const rzpOrder = await razorpay.orders.fetch(razorpayOrderId);
+    const amountPaise = Number(rzpOrder.amount);
+
+    const orgPrisma = await resolveOrgPrisma(req);
+
+    // 1. Credit the wallet in tenant Org DB
+    const { wallet, balanceRupees } = await creditWallet(orgPrisma, {
+      amountPaise,
+      service: "WALLET_RECHARGE",
+      referenceId: razorpayPaymentId,
+      description: `Recharge of ₹${paiseToRupees(amountPaise)} via Razorpay`,
+      metadata: {
+        razorpayOrderId,
+        razorpayPaymentId,
+        creditedByUserId: userId,
+      },
+    });
+
+    // 2. Also record in Core DB Payment table for accounting/tax invoices
+    try {
+      const corePrisma = getCorePrisma();
+      await corePrisma.payment.create({
+        data: {
+          userId: userId || null,
+          razorpayOrderId,
+          razorpayPaymentId,
+          amount: paiseToRupees(amountPaise),
+          currency: "INR",
+          status: "SUCCESS",
+          meta: {
+            purpose: "WALLET_RECHARGE",
+            orgId,
+          },
+        },
+      });
+    } catch (paymentErr) {
+      console.warn("Failed to record Core DB payment record (non-fatal):", paymentErr);
+    }
+
+    // 3. Broadcast real-time balance update to users in the organization room
+    const io = getSocketIO();
+    if (io) {
+      io.to(`org:${orgId}`).emit("wallet:updated", {
+        orgId,
+        balancePaise: wallet.balancePaise,
+        balanceRupees,
+      });
+    }
+
+    return res.json({
+      ok: true,
+      message: `Wallet recharged successfully by ₹${paiseToRupees(amountPaise)}`,
+      balanceRupees,
+      balancePaise: wallet.balancePaise,
+    });
+  } catch (err: any) {
+    console.error("verifyRechargePaymentHandler error:", err);
+    return res.status(500).json({ ok: false, message: err.message || "Failed to verify recharge" });
+  }
+}
+
+/**
+ * Super Admin Endpoint: View any organization's wallet & transactions
+ * GET /api/wallet/super-admin/org/:orgId
+ */
+export async function superAdminGetOrgWalletHandler(req: Request, res: Response) {
+  try {
+    const orgId = req.params.orgId;
+    if (!orgId) return res.status(400).json({ ok: false, message: "orgId required" });
+
+    const orgPrisma = (await getOrgPrisma(orgId)) as any;
+    const balance = await getWalletBalance(orgPrisma);
+
+    const recentTransactions = await orgPrisma.walletTransaction.findMany({
+      orderBy: { createdAt: "desc" },
+      take: 50,
+    });
+
+    const formatted = recentTransactions.map((tx: any) => ({
+      ...tx,
+      amountRupees: paiseToRupees(tx.amountPaise),
+      balanceAfterRupees: paiseToRupees(tx.balanceAfter),
+    }));
+
+    return res.json({
+      ok: true,
+      orgId,
+      balance,
+      recentTransactions: formatted,
+    });
+  } catch (err: any) {
+    console.error("superAdminGetOrgWalletHandler error:", err);
+    return res.status(500).json({ ok: false, message: err.message || "Failed to fetch org wallet" });
+  }
+}
+
+/**
+ * Super Admin Endpoint: Manual credit or adjustment
+ * POST /api/wallet/super-admin/adjust
+ */
+export async function superAdminAdjustWalletHandler(req: Request, res: Response) {
+  try {
+    const { orgId, amountRupees, type, reason } = req.body;
+    if (!orgId || !amountRupees || !type || !reason) {
+      return res.status(400).json({ ok: false, message: "Missing required adjustment fields" });
+    }
+
+    const orgPrisma = (await getOrgPrisma(orgId)) as any;
+    const amountPaise = rupeesToPaise(Number(amountRupees));
+    const adminEmail = (req.user as any)?.email;
+
+    let result;
+    if (type === "CREDIT") {
+      result = await creditWallet(orgPrisma, {
+        amountPaise,
+        service: "ADMIN_ADJUSTMENT",
+        description: `Admin Credit: ${reason} (by ${adminEmail})`,
+        metadata: { adminEmail, reason },
+      });
+    } else {
+      result = await deductWallet(orgPrisma, {
+        amountPaise,
+        service: "ADMIN_ADJUSTMENT",
+        description: `Admin Debit: ${reason} (by ${adminEmail})`,
+        metadata: { adminEmail, reason },
+      });
+    }
+
+    return res.json({
+      ok: true,
+      message: `Wallet adjustment of ₹${amountRupees} applied.`,
+      newBalanceRupees: result.balanceRupees,
+    });
+  } catch (err: any) {
+    console.error("superAdminAdjustWalletHandler error:", err);
+    return res.status(500).json({ ok: false, message: err.message || "Failed to adjust wallet" });
+  }
+}

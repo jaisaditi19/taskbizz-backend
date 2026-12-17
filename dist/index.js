@@ -39,6 +39,9 @@ const report_1 = __importDefault(require("./routes/report"));
 const department_1 = __importDefault(require("./routes/department"));
 // import taskOccurrenceRoutes from "./routes/taskOccurrence";
 const documentRoutes_1 = __importDefault(require("./routes/documentRoutes"));
+const wallet_1 = __importDefault(require("./routes/wallet"));
+const clientGroup_1 = __importDefault(require("./routes/clientGroup"));
+const invoice_1 = __importDefault(require("./routes/invoice"));
 // Jobs / other middlewares
 require("./jobs/cleanup");
 require("./jobs/cronMailer");
@@ -138,6 +141,9 @@ app.use("/api/reports", report_1.default);
 app.use("/api/departments", department_1.default);
 // app.use("/api/task/occurrence", taskOccurrenceRoutes);
 app.use("/api/documents", documentRoutes_1.default);
+app.use("/api/wallet", wallet_1.default);
+app.use("/api/client-groups", clientGroup_1.default);
+app.use("/api/invoices", invoice_1.default);
 // ---------- Start server & graceful shutdown ----------
 const PORT = process.env.PORT || 8080;
 initPrismaAndFactories()
@@ -145,11 +151,17 @@ initPrismaAndFactories()
     (0, dailyReportMailer_1.startDailyReportMailer)();
     (0, subscriptionExpiryCron_1.startSubscriptionExpiryCron)();
     // startLicenseMailer();
-    (0, gstSyncWorker_1.startGstSyncWorker)();
+    // GST sync worker starts strictly on-demand when a sync job is queued (0 startup Redis calls)
     server.listen(PORT, () => console.log(`Server running on port ${PORT} (pid=${process.pid})`));
     const shutdown = async () => {
         console.log("Shutting down server...");
         server.close();
+        try {
+            await (0, gstSyncWorker_1.stopGstSyncWorker)();
+        }
+        catch (e) {
+            console.error("Error stopping gst sync worker", e);
+        }
         try {
             await corePrisma.$disconnect();
         }

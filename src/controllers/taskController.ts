@@ -167,7 +167,9 @@ export const createTask = [
   uploadTaskFiles,
   requireDocsFeatureIfDocOps,
   async (req: Request & { user?: any }, res: Response) => {
+    
     try {
+      console.log("🚀🚀🚀 [CREATE_TASK ENDPOINT HIT] Title:", req.body?.title);
       const orgId = req.user?.orgId;
       if (!orgId) return res.status(400).json({ message: "Org ID required" });
 
@@ -291,6 +293,13 @@ export const createTask = [
           });
         }
       }
+
+       console.log(
+         "👉 [ABOUT TO CALL createTaskWithSchedule] isRecurring:",
+         !!simpleRule,
+         "rule:",
+         simpleRule,
+       );
 
       // Create Task (no task-level assignees; no task.assignedToId)
       const createdTask = await createTaskWithSchedule(orgPrisma, {
@@ -3530,6 +3539,10 @@ export async function sendTaskToClient(
       dueDate: new Date(occurrence.dueDate!).toLocaleDateString("en-IN"),
       assignedTo: normalizedAssignees[0]?.name ?? "Team",
       status: occurrence.status ?? "OPEN",
+      orgPrisma,
+      clientId: client.id,
+      taskId: occurrence.taskId ?? undefined,
+      userId: (req.user as any)?.id,
     });
 
 
@@ -5322,6 +5335,9 @@ export async function notifyOccurrenceAssigneesAndClient(
            assignedTo: primaryAssigneeName,
            status: occurrence.status ?? "OPEN",
            refId: `OCC-${Date.now()}`,
+           orgPrisma,
+           clientId: client.id,
+           taskId: occurrence.taskId ?? undefined,
          });
        } catch (e) {
          console.warn("[WA] Client send failed:", (e as any)?.message ?? e);

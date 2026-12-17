@@ -36,6 +36,9 @@ import reportRoutes from "./routes/report";
 import deparmentRoutes from "./routes/department";
 // import taskOccurrenceRoutes from "./routes/taskOccurrence";
 import documentRoutes from "./routes/documentRoutes";
+import walletRoutes from "./routes/wallet";
+import clientGroupRoutes from "./routes/clientGroup";
+import invoiceRoutes from "./routes/invoice";
 
 // Jobs / other middlewares
 import "./jobs/cleanup";
@@ -43,7 +46,10 @@ import "./jobs/cronMailer";
 import { startDailyReportMailer } from "./jobs/dailyReportMailer";
 import { startSubscriptionExpiryCron } from "./jobs/subscriptionExpiryCron";
 // import { startLicenseMailer } from "./jobs/licenseMailer";
-// import { startGstSyncWorker } from "./workers/gstSyncWorker";
+import {
+  initGstSyncWorkerIfNeeded,
+  stopGstSyncWorker,
+} from "./workers/gstSyncWorker";
 
 import { attachSubscriptionContext } from "./middlewares/subscription";
 
@@ -176,6 +182,9 @@ app.use("/api/reports", reportRoutes);
 app.use("/api/departments", deparmentRoutes);
 // app.use("/api/task/occurrence", taskOccurrenceRoutes);
 app.use("/api/documents", documentRoutes);
+app.use("/api/wallet", walletRoutes);
+app.use("/api/client-groups", clientGroupRoutes);
+app.use("/api/invoices", invoiceRoutes);
 
 // ---------- Start server & graceful shutdown ----------
 const PORT = process.env.PORT || 8080;
@@ -183,11 +192,11 @@ const PORT = process.env.PORT || 8080;
 initPrismaAndFactories()
   .then(({ orgFactory }) => {
     startDailyReportMailer();
-    
+
     startSubscriptionExpiryCron();
     // startLicenseMailer();
-    // startGstSyncWorker();
-    
+    // GST sync worker starts strictly on-demand when a sync job is queued (0 startup Redis calls)
+
     server.listen(PORT, () =>
       console.log(`Server running on port ${PORT} (pid=${process.pid})`)
     );
@@ -195,6 +204,12 @@ initPrismaAndFactories()
     const shutdown = async () => {
       console.log("Shutting down server...");
       server.close();
+
+      try {
+        await stopGstSyncWorker();
+      } catch (e) {
+        console.error("Error stopping gst sync worker", e);
+      }
 
       try {
         await corePrisma.$disconnect();

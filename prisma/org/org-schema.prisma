@@ -25,6 +25,14 @@ model Client {
   createdAt           DateTime @default(now())
   updatedAt           DateTime @updatedAt
   status ClientStatus @default(ACTIVE)
+
+  groupId             String?
+  group               ClientGroup?  @relation("GroupMembers", fields: [groupId], references: [id], onDelete: SetNull)
+  primaryForGroups    ClientGroup[] @relation("GroupPrimaryClient")
+  invoices            Invoice[]     @relation("InvoiceClient")
+  invoiceItems        InvoiceItem[]
+
+  @@index([groupId])
 }
 
 enum ClientStatus {
@@ -36,10 +44,21 @@ model Project {
   id       String   @id @default(uuid())
   name     String
   head     String?  // userId from core DB (optional)
+  heads     ProjectHead[]
   taskId   String?  // optional task reference if needed
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   tasks     Task[]   @relation("ProjectTasks")
+}
+
+model ProjectHead {
+  id        String @id @default(uuid())
+  projectId String
+  userId    String
+
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId, userId]) // prevent duplicates
 }
 
 enum TaskStatus {
@@ -98,6 +117,8 @@ model Task {
   customValues       TaskCustomValue[]
   clientMailSendCount Int        @default(0)
   emailLogs          EmailLog[]
+  isBilled           Boolean     @default(false)
+  invoiceItems       InvoiceItem[]
 
   @@unique([projectId, taskId]) // ensures sequential uniqueness inside a project
 }
@@ -337,6 +358,7 @@ model ConversationMember {
 
   conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
   user           DirectoryUser @relation(fields: [userId], references: [userId], onDelete: Cascade)
+  lastReadAt DateTime?
 
   @@unique([conversationId, userId])
   @@index([userId])
@@ -353,8 +375,21 @@ model Message {
   conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
   sender         DirectoryUser @relation("MessageSender",fields: [senderId], references: [userId], onDelete: Cascade) // ✅ new relation
   reads          MessageRead[]
+  deliveries     MessageDelivery[]
 
   @@index([conversationId, createdAt])
+}
+
+model MessageDelivery {
+  id          String   @id @default(cuid())
+  messageId   String
+  userId      String
+  deliveredAt DateTime @default(now())
+
+  message     Message  @relation(fields: [messageId], references: [id], onDelete: Cascade)
+
+  @@unique([messageId, userId], name: "messageId_userId_delivery")
+  @@index([messageId])
 }
 
 model MessageRead {
@@ -586,4 +621,250 @@ model GstReturnStatus {
 
   @@unique([gstin, period, form])
   @@index([gstin, period])
+}
+
+/* ==========================================================================
+   Wallet & Consumption Ledger (Org DB)
+   ========================================================================== */
+
+model Wallet {
+  id                String              @id @default(uuid())
+  balancePaise      Int                 @default(0) // Stored in paise (e.g. 50000 = ₹500.00)
+  currency          String              @default("INR")
+  lowBalanceAlertAt Int                 @default(5000) // Alert threshold: ₹50.00
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+
+  transactions      WalletTransaction[]
+}
+
+enum WalletTxType {
+  CREDIT
+  DEBIT
+}
+
+enum WalletServiceType {
+  WALLET_RECHARGE
+  GST_LOOKUP
+  GST_RETURNS_FETCH
+  GST_BULK_SYNC
+  WHATSAPP_NOTIFICATION
+  REFUND
+  ADMIN_ADJUSTMENT
+}
+
+model WalletTransaction {
+  id           String            @id @default(uuid())
+  walletId     String
+  wallet       Wallet            @relation(fields: [walletId], references: [id], onDelete: Cascade)
+
+  type         WalletTxType      // CREDIT | DEBIT
+  service      WalletServiceType
+  amountPaise  Int               // Amount in paise
+  balanceAfter Int               // Balance snapshot after this transaction
+
+  clientId     String?
+  taskId       String?
+  userId       String?           // User who triggered this action
+
+  referenceId  String?           // Razorpay Payment ID, GSTIN, ARN, or WhatsApp message ID
+  description  String?
+  metadata     Json?             // Snapshot details (clientName, gstin, taskTitle, etc.)
+
+  createdAt    DateTime          @default(now())
+
+  @@index([walletId, createdAt])
+  @@index([service])
+  @@index([clientId])
+  @@index([taskId])
+}
+
+/* ==========================================================================
+   Client Groups & Client Invoicing (Org DB)
+   ========================================================================== */
+
+model ClientGroup {
+  id              String    @id @default(uuid())
+  name            String    // e.g. "Sharma Family", "Apex Group"
+  primaryClientId String?
+  primaryClient   Client?   @relation("GroupPrimaryClient", fields: [primaryClientId], references: [id], onDelete: SetNull)
+
+  // Optional billing contact overrides if different from primaryClient
+  billingName     String?
+  billingEmail    String?
+  billingMobile   String?
+  billingAddress  String?
+  billingGstin    String?
+  billingState    String?
+  notes           String?
+
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  members         Client[]  @relation("GroupMembers")
+  invoices        Invoice[]
+}
+
+model InvoiceSettings {
+  id             String   @id @default(uuid())
+  firmName       String
+  gstin          String?
+  pan            String?
+  address        String?
+  city           String?
+  state          String?
+  pincode        String?
+  email          String?
+  phone          String?
+  logoUrl        String?
+
+  prefix         String   @default("INV")
+  nextNumber     Int      @default(1)
+  padding        Int      @default(4)
+
+  gstEnabled     Boolean  @default(true)
+  defaultTaxRate Float    @default(18)
+  defaultSacCode String   @default("998231")
+
+  bankName       String?
+  accountName    String?
+  accountNumber  String?
+  ifscCode       String?
+  upiId          String?
+
+  defaultDueDays Int      @default(15)
+  defaultNotes   String?
+  defaultTerms   String?
+
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+enum InvoiceType {
+  TAX_INVOICE
+  PROFORMA
+  CREDIT_NOTE
+}
+
+enum InvoiceStatus {
+  DRAFT
+  SENT
+  PARTIALLY_PAID
+  PAID
+  OVERDUE
+  CANCELLED
+}
+
+enum InvoicePaymentMethod {
+  CASH
+  BANK_TRANSFER
+  UPI
+  CHEQUE
+  RAZORPAY
+  OTHER
+}
+
+model Invoice {
+  id             String        @id @default(uuid())
+  invoiceNumber  String        @unique
+  type           InvoiceType   @default(TAX_INVOICE)
+  status         InvoiceStatus @default(DRAFT)
+
+  clientId       String?
+  client         Client?       @relation("InvoiceClient", fields: [clientId], references: [id], onDelete: SetNull)
+  clientGroupId  String?
+  clientGroup    ClientGroup?  @relation(fields: [clientGroupId], references: [id], onDelete: SetNull)
+  isGroupInvoice Boolean       @default(false)
+
+  // Billing snapshot
+  billToName     String
+  billToGstin    String?
+  billToPan      String?
+  billToAddress  String?
+  billToState    String?
+  billToEmail    String?
+  billToMobile   String?
+
+  issueDate      DateTime      @default(now())
+  dueDate        DateTime
+
+  placeOfSupply  String?
+  isInterState   Boolean       @default(false)
+
+  // Monetary totals stored in paise (integer)
+  subtotalPaise  Int           @default(0)
+  discountPaise  Int           @default(0)
+  cgstPaise      Int           @default(0)
+  sgstPaise      Int           @default(0)
+  igstPaise      Int           @default(0)
+  totalPaise     Int           @default(0)
+  paidPaise      Int           @default(0)
+  balancePaise   Int           @default(0)
+
+  notes          String?
+  terms          String?
+
+  pdfKey         String?
+  pdfUrl         String?
+  sentAt         DateTime?
+  createdById    String?
+
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  items          InvoiceItem[]
+  payments       InvoicePayment[]
+
+  @@index([clientId])
+  @@index([clientGroupId])
+  @@index([status])
+  @@index([issueDate])
+}
+
+model InvoiceItem {
+  id            String   @id @default(uuid())
+  invoiceId     String
+  invoice       Invoice  @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  // Member client & task linkage (allows consolidated group invoices!)
+  clientId      String?
+  client        Client?  @relation(fields: [clientId], references: [id], onDelete: SetNull)
+  memberName    String?
+  memberPan     String?
+
+  taskId        String?
+  task          Task?    @relation(fields: [taskId], references: [id], onDelete: SetNull)
+
+  description   String
+  sacCode       String?
+  quantity      Float    @default(1)
+  ratePaise     Int
+  discountPaise Int      @default(0)
+  taxRate       Float    @default(0)
+  taxablePaise  Int
+  taxPaise      Int
+  totalPaise    Int
+
+  createdAt     DateTime @default(now())
+
+  @@index([invoiceId])
+  @@index([clientId])
+  @@index([taskId])
+}
+
+model InvoicePayment {
+  id           String               @id @default(uuid())
+  invoiceId    String
+  invoice      Invoice              @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  amountPaise  Int
+  method       InvoicePaymentMethod @default(BANK_TRANSFER)
+  referenceNo  String?
+  paidAt       DateTime             @default(now())
+  notes        String?
+  recordedById String?
+
+  createdAt    DateTime             @default(now())
+
+  @@index([invoiceId])
 }

@@ -172,6 +172,7 @@ exports.createTask = [
     featureGates_1.requireDocsFeatureIfDocOps,
     async (req, res) => {
         try {
+            console.log("🚀🚀🚀 [CREATE_TASK ENDPOINT HIT] Title:", req.body?.title);
             const orgId = req.user?.orgId;
             if (!orgId)
                 return res.status(400).json({ message: "Org ID required" });
@@ -266,6 +267,7 @@ exports.createTask = [
                     });
                 }
             }
+            console.log("👉 [ABOUT TO CALL createTaskWithSchedule] isRecurring:", !!simpleRule, "rule:", simpleRule);
             // Create Task (no task-level assignees; no task.assignedToId)
             const createdTask = await (0, taskRecurrenceService_1.createTaskWithSchedule)(orgPrisma, {
                 clientId: normalizedClientId,
@@ -2975,6 +2977,10 @@ async function sendTaskToClient(req, res) {
             dueDate: new Date(occurrence.dueDate).toLocaleDateString("en-IN"),
             assignedTo: normalizedAssignees[0]?.name ?? "Team",
             status: occurrence.status ?? "OPEN",
+            orgPrisma,
+            clientId: client.id,
+            taskId: occurrence.taskId ?? undefined,
+            userId: req.user?.id,
         });
         return res.json({
             success: true,
@@ -4409,6 +4415,9 @@ notificationPayload, opts = {}) {
                             assignedTo: primaryAssigneeName,
                             status: occurrence.status ?? "OPEN",
                             refId: `OCC-${Date.now()}`,
+                            orgPrisma,
+                            clientId: client.id,
+                            taskId: occurrence.taskId ?? undefined,
                         });
                     }
                     catch (e) {
