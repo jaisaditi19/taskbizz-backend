@@ -39,6 +39,7 @@ import documentRoutes from "./routes/documentRoutes";
 import walletRoutes from "./routes/wallet";
 import clientGroupRoutes from "./routes/clientGroup";
 import invoiceRoutes from "./routes/invoice";
+import clientPortalRoutes from "./routes/clientPortal";
 
 // Jobs / other middlewares
 import "./jobs/cleanup";
@@ -155,6 +156,7 @@ app.get("/health", (_req, res) => {
 // ---------- Routes (public) ----------
 app.use("/api/auth", authRoutes);
 app.use("/api/pincode", pincodeRoute);
+app.use("/api/client-portal", clientPortalRoutes);
 
 // ---------- Auth + Subscription (protected) ----------
 app.use(authenticate);

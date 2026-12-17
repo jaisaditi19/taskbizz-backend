@@ -33,7 +33,12 @@ export const authenticate = async (
       password: string;
       phone: string | null;
       orgId: string | null;
+      type?: string;
     };
+
+    if (decoded.type === "CLIENT") {
+      return res.status(403).json({ message: "Forbidden: client token" });
+    }
 
     req.user = decoded;
 

@@ -42,6 +42,7 @@ const documentRoutes_1 = __importDefault(require("./routes/documentRoutes"));
 const wallet_1 = __importDefault(require("./routes/wallet"));
 const clientGroup_1 = __importDefault(require("./routes/clientGroup"));
 const invoice_1 = __importDefault(require("./routes/invoice"));
+const clientPortal_1 = __importDefault(require("./routes/clientPortal"));
 // Jobs / other middlewares
 require("./jobs/cleanup");
 require("./jobs/cronMailer");
@@ -116,6 +117,7 @@ app.get("/health", (_req, res) => {
 // ---------- Routes (public) ----------
 app.use("/api/auth", auth_2.default);
 app.use("/api/pincode", pincode_1.default);
+app.use("/api/client-portal", clientPortal_1.default);
 // ---------- Auth + Subscription (protected) ----------
 app.use(auth_1.authenticate);
 app.use(orgMiddleware_1.orgMiddleware);

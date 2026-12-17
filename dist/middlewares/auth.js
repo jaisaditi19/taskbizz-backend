@@ -21,6 +21,9 @@ const authenticate = async (req, res, next) => {
                 .json({ message: "Token is invalidated (logged out)" });
         }
         const decoded = jsonwebtoken_1.default.verify(token, process.env.JWT_SECRET);
+        if (decoded.type === "CLIENT") {
+            return res.status(403).json({ message: "Forbidden: client token" });
+        }
         req.user = decoded;
         // console.log("Authenticated user:", req.user);
         next();

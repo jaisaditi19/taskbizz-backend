@@ -301,10 +301,12 @@ async function processTenant(org) {
         const now = new Date();
         const dayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
         const dayEnd = new Date(dayStart.getTime() + 24 * 60 * 60 * 1000);
-        // Occurrences that start today, not sent, and have a client
+        // Occurrences that start today, not sent, active (not completed/cancelled), and have a client
         const occurrences = await tenant.taskOccurrence.findMany({
             where: {
                 startEmailSent: false,
+                isCompleted: false,
+                status: { notIn: ["CANCELLED", "COMPLETED"] },
                 clientId: { not: null },
                 startDate: { gte: dayStart, lt: dayEnd },
             },

@@ -32,6 +32,14 @@ model Client {
   invoices            Invoice[]     @relation("InvoiceClient")
   invoiceItems        InvoiceItem[]
 
+  // Client Portal auth & docs
+  portalEnabled       Boolean       @default(true)
+  portalOtpHash       String?
+  portalOtpExpires    DateTime?
+  portalOtpSentAt     DateTime?
+  portalLastLoginAt   DateTime?
+  portalDocuments     ClientDocument[]
+
   @@index([groupId])
 }
 
@@ -867,4 +875,26 @@ model InvoicePayment {
   createdAt    DateTime             @default(now())
 
   @@index([invoiceId])
+}
+
+/* ==========================================================================
+   Client Portal Documents (Org DB)
+   ========================================================================== */
+
+model ClientDocument {
+  id         String   @id @default(uuid())
+  clientId   String
+  client     Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  taskId     String?
+  fileName   String
+  fileSize   Int
+  mimeType   String
+  spacesKey  String
+  uploadedBy String   @default("CLIENT") // "CLIENT" | "FIRM"
+  category   String?
+  notes      String?
+  createdAt  DateTime @default(now())
+
+  @@index([clientId, createdAt])
+  @@index([taskId])
 }
