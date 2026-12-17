@@ -8,9 +8,9 @@
   },
   "scripts": {
     "dev": "ts-node-dev --respawn src/index.ts",
-    "build": "tsc",
+    "build": "npm run prisma:gen:core && npm run prisma:gen:org && tsc",
     "start": "node dist/index.js",
-    "postinstall": "prisma generate",
+    "postinstall": "prisma generate --schema prisma/schema.prisma && prisma generate --schema prisma/org/org-schema.prisma",
     "migrate:core": "node scripts/migrate-core.js",
     "migrate:orgs": "node scripts/migrate-orgs.js",
     "prisma:gen:core": "prisma generate --schema prisma/schema.prisma",
