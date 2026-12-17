@@ -9,6 +9,7 @@ import {
   getWalletTransactionsHandler,
   createRechargeOrderHandler,
   verifyRechargePaymentHandler,
+  checkRechargeOrderStatusHandler,
   superAdminGetOrgWalletHandler,
   superAdminAdjustWalletHandler,
 } from "../controllers/walletController";
@@ -31,6 +32,13 @@ router.post(
   orgMiddleware,
   authorize("ADMIN"),
   verifyRechargePaymentHandler
+);
+router.get(
+  "/recharge/status/:orderId",
+  authenticate,
+  orgMiddleware,
+  authorize("ADMIN"),
+  checkRechargeOrderStatusHandler
 );
 
 // ---------- Super Admin Wallet Routes ----------

@@ -7,6 +7,7 @@ exports.getWalletBalanceHandler = getWalletBalanceHandler;
 exports.getWalletTransactionsHandler = getWalletTransactionsHandler;
 exports.createRechargeOrderHandler = createRechargeOrderHandler;
 exports.verifyRechargePaymentHandler = verifyRechargePaymentHandler;
+exports.checkRechargeOrderStatusHandler = checkRechargeOrderStatusHandler;
 exports.superAdminGetOrgWalletHandler = superAdminGetOrgWalletHandler;
 exports.superAdminAdjustWalletHandler = superAdminAdjustWalletHandler;
 const crypto_1 = __importDefault(require("crypto"));
@@ -138,7 +139,9 @@ async function createRechargeOrderHandler(req, res) {
  */
 async function verifyRechargePaymentHandler(req, res) {
     try {
-        const { razorpayOrderId, razorpayPaymentId, razorpaySignature } = req.body;
+        const razorpayOrderId = req.body.razorpayOrderId || req.body.razorpay_order_id;
+        const razorpayPaymentId = req.body.razorpayPaymentId || req.body.razorpay_payment_id;
+        const razorpaySignature = req.body.razorpaySignature || req.body.razorpay_signature;
         const orgId = req.user?.orgId;
         const userId = req.user?.id;
         if (!razorpayOrderId || !razorpayPaymentId || !razorpaySignature) {
@@ -156,6 +159,19 @@ async function verifyRechargePaymentHandler(req, res) {
         const rzpOrder = await razorpay_1.razorpay.orders.fetch(razorpayOrderId);
         const amountPaise = Number(rzpOrder.amount);
         const orgPrisma = await resolveOrgPrisma(req);
+        // Idempotency guard: avoid double-crediting if status polling already credited this payment
+        const existingTx = await orgPrisma.walletTransaction.findFirst({
+            where: { referenceId: razorpayPaymentId, service: "WALLET_RECHARGE" },
+        });
+        if (existingTx) {
+            const current = await (0, walletService_1.getWalletBalance)(orgPrisma);
+            return res.json({
+                ok: true,
+                message: "Wallet already credited for this payment",
+                balanceRupees: current.balanceRupees,
+                balancePaise: current.balancePaise,
+            });
+        }
         // 1. Credit the wallet in tenant Org DB
         const { wallet, balanceRupees } = await (0, walletService_1.creditWallet)(orgPrisma, {
             amountPaise,
@@ -208,6 +224,98 @@ async function verifyRechargePaymentHandler(req, res) {
     catch (err) {
         console.error("verifyRechargePaymentHandler error:", err);
         return res.status(500).json({ ok: false, message: err.message || "Failed to verify recharge" });
+    }
+}
+/**
+ * GET /api/wallet/recharge/status/:orderId
+ * Fallback poll endpoint for UPI QR payments when Razorpay's frontend modal hangs.
+ * Checks Razorpay directly and credits the wallet idempotently if captured/paid.
+ */
+async function checkRechargeOrderStatusHandler(req, res) {
+    try {
+        const { orderId } = req.params;
+        const orgId = req.user?.orgId;
+        const userId = req.user?.id;
+        if (!orderId) {
+            return res.status(400).json({ ok: false, message: "orderId is required" });
+        }
+        const rzpOrder = await razorpay_1.razorpay.orders.fetch(orderId);
+        const paymentsResp = await razorpay_1.razorpay.orders.fetchPayments(orderId);
+        const payments = paymentsResp?.items || [];
+        const capturedPayment = payments.find((p) => p.status === "captured" || p.status === "authorized");
+        if (!capturedPayment && rzpOrder.status !== "paid") {
+            return res.json({
+                ok: true,
+                paid: false,
+                orderStatus: rzpOrder.status,
+            });
+        }
+        const orgPrisma = await resolveOrgPrisma(req);
+        const paymentId = capturedPayment?.id || `order_${orderId}`;
+        const amountPaise = Number(capturedPayment?.amount ?? rzpOrder.amount);
+        const existingTx = await orgPrisma.walletTransaction.findFirst({
+            where: { referenceId: paymentId, service: "WALLET_RECHARGE" },
+        });
+        if (existingTx) {
+            const current = await (0, walletService_1.getWalletBalance)(orgPrisma);
+            return res.json({
+                ok: true,
+                paid: true,
+                alreadyCredited: true,
+                balanceRupees: current.balanceRupees,
+                balancePaise: current.balancePaise,
+            });
+        }
+        const { wallet, balanceRupees } = await (0, walletService_1.creditWallet)(orgPrisma, {
+            amountPaise,
+            service: "WALLET_RECHARGE",
+            referenceId: paymentId,
+            description: `Recharge of ₹${(0, walletRates_1.paiseToRupees)(amountPaise)} via Razorpay`,
+            metadata: {
+                razorpayOrderId: orderId,
+                razorpayPaymentId: paymentId,
+                creditedByUserId: userId,
+                source: "status_poll",
+            },
+        });
+        try {
+            const corePrisma = (0, container_1.getCorePrisma)();
+            await corePrisma.payment.create({
+                data: {
+                    userId: userId || null,
+                    razorpayOrderId: orderId,
+                    razorpayPaymentId: paymentId,
+                    amount: (0, walletRates_1.paiseToRupees)(amountPaise),
+                    currency: "INR",
+                    status: "SUCCESS",
+                    meta: {
+                        purpose: "WALLET_RECHARGE",
+                        orgId,
+                    },
+                },
+            });
+        }
+        catch (paymentErr) {
+            console.warn("Failed to record Core DB payment record (non-fatal):", paymentErr);
+        }
+        const io = (0, socket_1.getSocketIO)();
+        if (io) {
+            io.to(`org:${orgId}`).emit("wallet:updated", {
+                orgId,
+                balancePaise: wallet.balancePaise,
+                balanceRupees,
+            });
+        }
+        return res.json({
+            ok: true,
+            paid: true,
+            balanceRupees,
+            balancePaise: wallet.balancePaise,
+        });
+    }
+    catch (err) {
+        console.error("checkRechargeOrderStatusHandler error:", err);
+        return res.status(500).json({ ok: false, message: err.message || "Failed to check recharge status" });
     }
 }
 /**
