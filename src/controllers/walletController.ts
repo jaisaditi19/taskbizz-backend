@@ -93,10 +93,10 @@ export async function createRechargeOrderHandler(req: Request, res: Response) {
     if (!orgId) return res.status(400).json({ ok: false, message: "Org ID required" });
 
     const amountInRupees = parseFloat(req.body.amount);
-    if (!amountInRupees || isNaN(amountInRupees) || amountInRupees < 50) {
+    if (!amountInRupees || isNaN(amountInRupees) || amountInRupees < 1) {
       return res.status(400).json({
         ok: false,
-        message: "Minimum recharge amount is ₹50",
+        message: "Minimum recharge amount is ₹1",
       });
     }
 
