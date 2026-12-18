@@ -11,8 +11,20 @@ import {
 } from "../controllers/clientController";
 import { authorize } from "../middlewares/authorize";
 import { requireWriteAccess } from "../middlewares/subscription";
+import {
+  toggleClientPortalAccess,
+  sendClientPortalInvite,
+  listClientPortalAuditLogs,
+  getClientPortalAuditLogsByClient,
+} from "../controllers/clientPortalAdminController";
 
 const router = Router();
+
+// Admin Client Portal Controls & Audit Logs
+router.get("/portal/audit-logs", authenticate, authorize("ADMIN"), listClientPortalAuditLogs);
+router.get("/:id/portal-audit-logs", authenticate, authorize("ADMIN"), getClientPortalAuditLogsByClient);
+router.patch("/:id/portal-access", authenticate, authorize("ADMIN"), requireWriteAccess, toggleClientPortalAccess);
+router.post("/:id/portal-invite", authenticate, authorize("ADMIN"), requireWriteAccess, sendClientPortalInvite);
 
 router.post("/", authenticate, authorize("ADMIN"),requireWriteAccess, createClient);
 router.get("/", authenticate, getClients);

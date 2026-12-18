@@ -10,6 +10,7 @@ import {
   uploadFileToSpaces,
   getCachedFileUrlFromSpaces,
 } from "../utils/spacesUtils";
+import { logClientPortalActivity } from "../utils/clientPortalAudit";
 
 function hashOtp(otp: string): string {
   return crypto.createHash("sha256").update(otp).digest("hex");
@@ -213,6 +214,14 @@ export async function requestClientOtp(req: Request, res: Response) {
         `${a}${"*".repeat(Math.min(5, Math.max(1, b.length)))}${c}`
     );
 
+    await logClientPortalActivity(orgPrisma, {
+      clientId: client.id,
+      action: "LOGIN_OTP_REQUESTED",
+      resourceType: "AUTH",
+      details: { maskedEmail },
+      req,
+    });
+
     return res.json({
       ok: true,
       message: `OTP sent to ${maskedEmail}`,
@@ -266,6 +275,13 @@ export async function verifyClientOtp(req: Request, res: Response) {
     }
 
     if (new Date(client.portalOtpExpires).getTime() < Date.now()) {
+      await logClientPortalActivity(orgPrisma, {
+        clientId: client.id,
+        action: "LOGIN_FAILED",
+        resourceType: "AUTH",
+        details: { reason: "OTP_EXPIRED" },
+        req,
+      });
       return res.status(400).json({
         ok: false,
         message: "OTP has expired. Please request a new one.",
@@ -273,6 +289,13 @@ export async function verifyClientOtp(req: Request, res: Response) {
     }
 
     if (hashOtp(String(otp).trim()) !== client.portalOtpHash) {
+      await logClientPortalActivity(orgPrisma, {
+        clientId: client.id,
+        action: "LOGIN_FAILED",
+        resourceType: "AUTH",
+        details: { reason: "INVALID_OTP" },
+        req,
+      });
       return res.status(400).json({ ok: false, message: "Invalid OTP" });
     }
 
@@ -283,6 +306,13 @@ export async function verifyClientOtp(req: Request, res: Response) {
         portalOtpExpires: null,
         portalLastLoginAt: new Date(),
       },
+    });
+
+    await logClientPortalActivity(orgPrisma, {
+      clientId: client.id,
+      action: "LOGIN_SUCCESS",
+      resourceType: "AUTH",
+      req,
     });
 
     const token = jwt.sign(
@@ -517,6 +547,14 @@ export async function getClientTasks(req: Request, res: Response) {
       })
     );
 
+    await logClientPortalActivity(cu.orgPrisma, {
+      clientId: cu.clientId,
+      action: "TASKS_VIEWED",
+      resourceType: "TASK",
+      details: { count: items.length },
+      req,
+    });
+
     return res.json({ ok: true, tasks: items });
   } catch (err: any) {
     console.error("getClientTasks error:", err);
@@ -560,6 +598,14 @@ export async function getClientInvoices(req: Request, res: Response) {
       balanceRupees: paiseToRupees(inv.balancePaise),
     }));
 
+    await logClientPortalActivity(cu.orgPrisma, {
+      clientId: cu.clientId,
+      action: "INVOICES_VIEWED",
+      resourceType: "INVOICE",
+      details: { count: formatted.length },
+      req,
+    });
+
     return res.json({ ok: true, invoices: formatted });
   } catch (err: any) {
     console.error("getClientInvoices error:", err);
@@ -602,6 +648,16 @@ export async function downloadClientPortalInvoicePdf(req: Request, res: Response
     }
 
     const buffer = await generateClientInvoiceBuffer({ invoice, settings });
+
+    await logClientPortalActivity(cu.orgPrisma, {
+      clientId: cu.clientId,
+      action: "INVOICE_PDF_DOWNLOADED",
+      resourceType: "INVOICE",
+      resourceId: invoice.id,
+      details: { invoiceNumber: invoice.invoiceNumber },
+      req,
+    });
+
     const filename = `${invoice.invoiceNumber.replace(/[^a-zA-Z0-9_-]/g, "_")}.pdf`;
     res.setHeader("Content-Type", "application/pdf");
     res.setHeader("Content-Disposition", `inline; filename="${filename}"`);
@@ -637,6 +693,14 @@ export async function getClientDocuments(req: Request, res: Response) {
         return { ...d, downloadUrl };
       })
     );
+
+    await logClientPortalActivity(cu.orgPrisma, {
+      clientId: cu.clientId,
+      action: "DOCUMENTS_VIEWED",
+      resourceType: "DOCUMENT",
+      details: { count: withUrls.length },
+      req,
+    });
 
     return res.json({ ok: true, documents: withUrls });
   } catch (err: any) {
@@ -680,6 +744,20 @@ export async function uploadClientDocument(req: Request, res: Response) {
       },
     });
 
+    await logClientPortalActivity(cu.orgPrisma, {
+      clientId: cu.clientId,
+      action: "DOCUMENT_UPLOADED",
+      resourceType: "DOCUMENT",
+      resourceId: doc.id,
+      details: {
+        fileName: doc.fileName,
+        fileSize: doc.fileSize,
+        targetClientId,
+        category: doc.category,
+      },
+      req,
+    });
+
     return res.status(201).json({ ok: true, document: doc });
   } catch (err: any) {
     console.error("uploadClientDocument error:", err);
@@ -713,6 +791,14 @@ export async function getClientGstReturns(req: Request, res: Response) {
       where: { gstin: { in: gstins } },
       orderBy: [{ period: "desc" }, { form: "asc" }],
       take: 240,
+    });
+
+    await logClientPortalActivity(cu.orgPrisma, {
+      clientId: cu.clientId,
+      action: "GST_RETURNS_VIEWED",
+      resourceType: "GST",
+      details: { gstins, count: rows.length },
+      req,
     });
 
     return res.json({ ok: true, gstins, returns: rows });
@@ -751,6 +837,14 @@ export async function getClientLicenses(req: Request, res: Response) {
       name: l.title,
       issuedOn: l.issuedOn ?? l.validFrom,
     }));
+
+    await logClientPortalActivity(cu.orgPrisma, {
+      clientId: cu.clientId,
+      action: "LICENSES_VIEWED",
+      resourceType: "LICENSE",
+      details: { count: licenses.length },
+      req,
+    });
 
     return res.json({ ok: true, licenses });
   } catch (err: any) {

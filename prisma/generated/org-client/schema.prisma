@@ -33,12 +33,13 @@ model Client {
   invoiceItems     InvoiceItem[]
 
   // Client Portal auth & docs
-  portalEnabled     Boolean          @default(true)
+  portalEnabled     Boolean                @default(true)
   portalOtpHash     String?
   portalOtpExpires  DateTime?
   portalOtpSentAt   DateTime?
   portalLastLoginAt DateTime?
   portalDocuments   ClientDocument[]
+  portalAuditLogs   ClientPortalAuditLog[]
 
   @@index([groupId])
 }
@@ -903,4 +904,22 @@ model ClientDocument {
 
   @@index([clientId, createdAt])
   @@index([taskId])
+}
+
+model ClientPortalAuditLog {
+  id       String @id @default(uuid())
+  clientId String
+  client   Client @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  action       String // e.g. LOGIN_SUCCESS, INVOICE_PDF_DOWNLOADED, DOCUMENT_UPLOADED
+  resourceType String? // AUTH | INVOICE | DOCUMENT | TASK | GST | LICENSE | PORTAL_ACCESS
+  resourceId   String?
+  details      Json?
+  ipAddress    String?
+  userAgent    String?
+
+  createdAt DateTime @default(now())
+
+  @@index([clientId, createdAt])
+  @@index([action, createdAt])
 }
