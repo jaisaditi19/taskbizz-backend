@@ -758,10 +758,10 @@ export async function updateInvoice(req: Request, res: Response) {
     if (!existing) {
       return res.status(404).json({ ok: false, message: "Invoice not found" });
     }
-    if (existing.status === "PAID" || existing.status === "CANCELLED") {
+    if (existing.status !== "DRAFT") {
       return res.status(400).json({
         ok: false,
-        message: `Cannot edit an invoice with status ${existing.status}`,
+        message: `Only DRAFT invoices can be edited (current status: ${existing.status})`,
       });
     }
 
