@@ -40,6 +40,7 @@ model Client {
   portalLastLoginAt   DateTime?
   portalDocuments     ClientDocument[]
   portalAuditLogs     ClientPortalAuditLog[]
+  documentRequests    DocumentRequest[]
 
   @@index([groupId])
 }
@@ -128,6 +129,7 @@ model Task {
   emailLogs          EmailLog[]
   isBilled           Boolean     @default(false)
   invoiceItems       InvoiceItem[]
+  documentRequests   DocumentRequest[]
 
   @@unique([projectId, taskId]) // ensures sequential uniqueness inside a project
 }
@@ -187,6 +189,7 @@ model TaskOccurrence {
 
   // Relations
   task               Task        @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  documentRequests   DocumentRequest[]
   attachments        TaskOccurrenceAttachment[]
   sequentialId             Int         @default(autoincrement())
   clientMailSendCount Int        @default(0)
@@ -896,6 +899,8 @@ model ClientDocument {
   notes      String?
   createdAt  DateTime @default(now())
 
+  documentRequests DocumentRequest[]
+
   @@index([clientId, createdAt])
   @@index([taskId])
 }
@@ -916,4 +921,49 @@ model ClientPortalAuditLog {
 
   @@index([clientId, createdAt])
   @@index([action, createdAt])
+}
+
+/* ==========================================================================
+   Document Request Checklist (Firm -> Client)
+   ========================================================================== */
+
+enum DocumentRequestStatus {
+  PENDING
+  UPLOADED
+  APPROVED
+  REJECTED
+}
+
+model DocumentRequest {
+  id            String                @id @default(uuid())
+  clientId      String
+  client        Client                @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  taskId        String?
+  task          Task?                 @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  occurrenceId  String?
+  occurrence    TaskOccurrence?       @relation(fields: [occurrenceId], references: [id], onDelete: SetNull)
+
+  title         String
+  description   String?
+  status        DocumentRequestStatus @default(PENDING)
+
+  requestedById String?
+  assignedToId  String?
+
+  documentId    String?
+  document      ClientDocument?       @relation(fields: [documentId], references: [id], onDelete: SetNull)
+
+  reviewNote    String?
+  dueDate       DateTime?
+  uploadedAt    DateTime?
+  reviewedAt    DateTime?
+  reviewedById  String?
+
+  createdAt     DateTime              @default(now())
+  updatedAt     DateTime              @updatedAt
+
+  @@index([clientId, status])
+  @@index([taskId])
+  @@index([occurrenceId])
 }

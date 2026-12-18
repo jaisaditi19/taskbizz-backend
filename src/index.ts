@@ -40,6 +40,7 @@ import walletRoutes from "./routes/wallet";
 import clientGroupRoutes from "./routes/clientGroup";
 import invoiceRoutes from "./routes/invoice";
 import clientPortalRoutes from "./routes/clientPortal";
+import documentRequestRoutes from "./routes/documentRequest";
 
 // Jobs / other middlewares
 import "./jobs/cleanup";
@@ -187,6 +188,7 @@ app.use("/api/documents", documentRoutes);
 app.use("/api/wallet", walletRoutes);
 app.use("/api/client-groups", clientGroupRoutes);
 app.use("/api/invoices", invoiceRoutes);
+app.use("/api/document-requests", documentRequestRoutes);
 
 // ---------- Start server & graceful shutdown ----------
 const PORT = process.env.PORT || 8080;

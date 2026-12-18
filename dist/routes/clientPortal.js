@@ -33,6 +33,8 @@ router.get("/invoices", clientPortalController_1.getClientInvoices);
 router.get("/invoices/:id/pdf", clientPortalController_1.downloadClientPortalInvoicePdf);
 router.get("/documents", clientPortalController_1.getClientDocuments);
 router.post("/documents/upload", upload.single("file"), clientPortalController_1.uploadClientDocument);
+router.get("/document-requests", clientPortalController_1.getClientDocumentRequests);
+router.post("/document-requests/:id/upload", upload.single("file"), clientPortalController_1.uploadForDocumentRequest);
 router.get("/gst-returns", clientPortalController_1.getClientGstReturns);
 router.get("/licenses", clientPortalController_1.getClientLicenses);
 exports.default = router;

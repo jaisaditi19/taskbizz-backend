@@ -43,6 +43,7 @@ const wallet_1 = __importDefault(require("./routes/wallet"));
 const clientGroup_1 = __importDefault(require("./routes/clientGroup"));
 const invoice_1 = __importDefault(require("./routes/invoice"));
 const clientPortal_1 = __importDefault(require("./routes/clientPortal"));
+const documentRequest_1 = __importDefault(require("./routes/documentRequest"));
 // Jobs / other middlewares
 require("./jobs/cleanup");
 require("./jobs/cronMailer");
@@ -146,6 +147,7 @@ app.use("/api/documents", documentRoutes_1.default);
 app.use("/api/wallet", wallet_1.default);
 app.use("/api/client-groups", clientGroup_1.default);
 app.use("/api/invoices", invoice_1.default);
+app.use("/api/document-requests", documentRequest_1.default);
 // ---------- Start server & graceful shutdown ----------
 const PORT = process.env.PORT || 8080;
 initPrismaAndFactories()

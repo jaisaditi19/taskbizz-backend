@@ -11,6 +11,8 @@ import {
   getCachedFileUrlFromSpaces,
 } from "../utils/spacesUtils";
 import { logClientPortalActivity } from "../utils/clientPortalAudit";
+import { notifyUsers } from "../utils/notify";
+import { getSocketIO } from "../realtime/socket";
 
 function hashOtp(otp: string): string {
   return crypto.createHash("sha256").update(otp).digest("hex");
@@ -850,5 +852,228 @@ export async function getClientLicenses(req: Request, res: Response) {
   } catch (err: any) {
     console.error("getClientLicenses error:", err);
     return res.status(500).json({ ok: false, message: "Failed to load licenses" });
+  }
+}
+
+/* ==========================================================================
+   3. Client Portal Document Request Checklist
+   ========================================================================== */
+
+/**
+ * GET /api/client-portal/document-requests
+ * Query: ?status=PENDING&taskId=...
+ */
+export async function getClientDocumentRequests(req: Request, res: Response) {
+  try {
+    const cu = req.clientUser!;
+    const status = req.query.status as string | undefined;
+    const taskId = req.query.taskId as string | undefined;
+
+    const where: any = {
+      clientId: { in: cu.allowedClientIds },
+    };
+    if (status) where.status = status;
+    if (taskId) where.taskId = taskId;
+
+    const rows = await cu.orgPrisma.documentRequest.findMany({
+      where,
+      orderBy: [{ status: "asc" }, { createdAt: "desc" }],
+      include: {
+        client: { select: { id: true, name: true } },
+        task: { select: { id: true, title: true } },
+        occurrence: { select: { id: true, title: true, dueDate: true } },
+        document: true,
+      },
+    });
+
+    const enriched = await Promise.all(
+      rows.map(async (r: any) => {
+        if (r.document?.spacesKey && process.env.SPACES_BUCKET) {
+          try {
+            const downloadUrl = await getCachedFileUrlFromSpaces(
+              r.document.spacesKey,
+              cu.orgId
+            );
+            return { ...r, document: { ...r.document, downloadUrl } };
+          } catch {
+            // ignore
+          }
+        }
+        return r;
+      })
+    );
+
+    await logClientPortalActivity(cu.orgPrisma, {
+      clientId: cu.clientId,
+      action: "DOCUMENT_REQUESTS_VIEWED",
+      resourceType: "DOCUMENT_REQUEST",
+      details: { count: enriched.length },
+      req,
+    });
+
+    return res.json({ ok: true, documentRequests: enriched });
+  } catch (err: any) {
+    console.error("getClientDocumentRequests error:", err);
+    return res.status(500).json({
+      ok: false,
+      message: "Failed to load document requests",
+    });
+  }
+}
+
+/**
+ * POST /api/client-portal/document-requests/:id/upload
+ * Client uploads a file directly against a requested checklist item and notifies assigned staff.
+ */
+export async function uploadForDocumentRequest(req: Request, res: Response) {
+  try {
+    const cu = req.clientUser!;
+    const { id } = req.params;
+    const file = (req as any).file as Express.Multer.File | undefined;
+
+    if (!file) {
+      return res.status(400).json({ ok: false, message: "No file uploaded" });
+    }
+
+    const docReq = await cu.orgPrisma.documentRequest.findUnique({
+      where: { id },
+      include: {
+        client: { select: { id: true, name: true } },
+        task: {
+          select: {
+            id: true,
+            title: true,
+            assignedToId: true,
+            assignees: { select: { userId: true } },
+          },
+        },
+        occurrence: {
+          select: {
+            id: true,
+            title: true,
+            assignedToId: true,
+            assignees: { select: { userId: true } },
+          },
+        },
+      },
+    });
+
+    if (!docReq || !cu.allowedClientIds.includes(docReq.clientId)) {
+      return res.status(404).json({ ok: false, message: "Document request not found" });
+    }
+
+    const spacesKey = await uploadFileToSpaces(file, cu.orgId);
+
+    const { doc, updatedReq } = await cu.orgPrisma.$transaction(async (tx: any) => {
+      const createdDoc = await tx.clientDocument.create({
+        data: {
+          clientId: docReq.clientId,
+          taskId: docReq.taskId || null,
+          fileName: file.originalname,
+          fileSize: file.size,
+          mimeType: file.mimetype || "application/octet-stream",
+          spacesKey,
+          uploadedBy: "CLIENT",
+          category: docReq.title,
+          notes: (req.body?.notes as string) || null,
+        },
+      });
+
+      const updated = await tx.documentRequest.update({
+        where: { id: docReq.id },
+        data: {
+          status: "UPLOADED",
+          documentId: createdDoc.id,
+          uploadedAt: new Date(),
+          reviewNote: null,
+        },
+        include: {
+          document: true,
+          task: { select: { id: true, title: true } },
+          occurrence: { select: { id: true, title: true } },
+        },
+      });
+
+      return { doc: createdDoc, updatedReq: updated };
+    });
+
+    // Collect assigned staff recipients to notify
+    const recipientSet = new Set<string>();
+    if (docReq.assignedToId) recipientSet.add(docReq.assignedToId);
+    if (docReq.requestedById) recipientSet.add(docReq.requestedById);
+    if (docReq.occurrence?.assignedToId) recipientSet.add(docReq.occurrence.assignedToId);
+    if (docReq.task?.assignedToId) recipientSet.add(docReq.task.assignedToId);
+    for (const a of docReq.occurrence?.assignees || []) {
+      if (a.userId) recipientSet.add(a.userId);
+    }
+    for (const a of docReq.task?.assignees || []) {
+      if (a.userId) recipientSet.add(a.userId);
+    }
+
+    const recipients = Array.from(recipientSet).filter(Boolean);
+    if (recipients.length > 0) {
+      const io = getSocketIO();
+      const clientLabel = docReq.client?.name || cu.clientName;
+      const taskLabel = docReq.occurrence?.title || docReq.task?.title;
+      const title = "Client Uploaded Requested Document";
+      const body = taskLabel
+        ? `${clientLabel} uploaded "${file.originalname}" for "${docReq.title}" (${taskLabel}).`
+        : `${clientLabel} uploaded "${file.originalname}" for "${docReq.title}".`;
+
+      if (io) {
+        await notifyUsers({
+          orgPrisma: cu.orgPrisma,
+          io,
+          orgId: cu.orgId,
+          recipients,
+          payload: {
+            type: "DOCUMENT_REQUEST_UPLOADED",
+            title,
+            body,
+            taskId: docReq.taskId ?? null,
+            occurrenceId: docReq.occurrenceId ?? null,
+          },
+        }).catch((e) => console.warn("[docRequest] notifyUsers failed:", e));
+      } else {
+        await cu.orgPrisma.notification
+          .createMany({
+            data: recipients.map((r) => ({
+              recipientId: String(r),
+              type: "DOCUMENT_REQUEST_UPLOADED",
+              title,
+              body,
+              taskId: docReq.taskId ?? null,
+              occurrenceId: docReq.occurrenceId ?? null,
+            })),
+          })
+          .catch(() => {});
+      }
+    }
+
+    await logClientPortalActivity(cu.orgPrisma, {
+      clientId: cu.clientId,
+      action: "DOCUMENT_REQUEST_UPLOADED",
+      resourceType: "DOCUMENT_REQUEST",
+      resourceId: docReq.id,
+      details: {
+        requestTitle: docReq.title,
+        documentId: doc.id,
+        fileName: doc.fileName,
+        notifiedStaffCount: recipients.length,
+      },
+      req,
+    });
+
+    return res.status(201).json({
+      ok: true,
+      documentRequest: updatedReq,
+      document: doc,
+    });
+  } catch (err: any) {
+    console.error("uploadForDocumentRequest error:", err);
+    return res.status(500).json({
+      ok: false,
+      message: "Failed to upload requested document",
+    });
   }
 }

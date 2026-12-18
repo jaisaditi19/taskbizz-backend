@@ -15,6 +15,8 @@ import {
   uploadClientDocument,
   getClientGstReturns,
   getClientLicenses,
+  getClientDocumentRequests,
+  uploadForDocumentRequest,
 } from "../controllers/clientPortalController";
 
 const router = Router();
@@ -45,6 +47,8 @@ router.get("/invoices", getClientInvoices);
 router.get("/invoices/:id/pdf", downloadClientPortalInvoicePdf);
 router.get("/documents", getClientDocuments);
 router.post("/documents/upload", upload.single("file"), uploadClientDocument);
+router.get("/document-requests", getClientDocumentRequests);
+router.post("/document-requests/:id/upload", upload.single("file"), uploadForDocumentRequest);
 router.get("/gst-returns", getClientGstReturns);
 router.get("/licenses", getClientLicenses);
 

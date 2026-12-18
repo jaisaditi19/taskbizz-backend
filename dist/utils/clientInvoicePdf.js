@@ -13,6 +13,9 @@ const s3_request_presigner_1 = require("@aws-sdk/s3-request-presigner");
 const spaces_1 = require("../config/spaces");
 const mailerSend_1 = require("./mailerSend");
 const walletRates_1 = require("../config/walletRates");
+function formatPdfCurrency(paise) {
+    return `Rs. ${(0, walletRates_1.paiseToRupees)(paise).toFixed(2)}`;
+}
 const SPACES_BUCKET = process.env.SPACES_BUCKET;
 const PRESIGN_MAX = 60 * 60 * 24 * 7; // 7 days
 function fmtDate(d) {
@@ -186,7 +189,7 @@ async function generateClientInvoiceBuffer(data) {
                         width: 30,
                         align: "right",
                     });
-                    doc.text((0, walletRates_1.formatRupees)(item.ratePaise), left + 330, y, {
+                    doc.text(formatPdfCurrency(item.ratePaise), left + 330, y, {
                         width: 58,
                         align: "right",
                     });
@@ -194,7 +197,7 @@ async function generateClientInvoiceBuffer(data) {
                         width: 42,
                         align: "right",
                     });
-                    doc.text((0, walletRates_1.formatRupees)(item.totalPaise), left + 438, y, {
+                    doc.text(formatPdfCurrency(item.totalPaise), left + 438, y, {
                         width: 63,
                         align: "right",
                     });
@@ -208,7 +211,7 @@ async function generateClientInvoiceBuffer(data) {
                         width: 30,
                         align: "right",
                     });
-                    doc.text((0, walletRates_1.formatRupees)(item.ratePaise), left + 346, y, {
+                    doc.text(formatPdfCurrency(item.ratePaise), left + 346, y, {
                         width: 56,
                         align: "right",
                     });
@@ -216,7 +219,7 @@ async function generateClientInvoiceBuffer(data) {
                         width: 38,
                         align: "right",
                     });
-                    doc.text((0, walletRates_1.formatRupees)(item.totalPaise), left + 448, y, {
+                    doc.text(formatPdfCurrency(item.totalPaise), left + 448, y, {
                         width: 53,
                         align: "right",
                     });
@@ -246,19 +249,19 @@ async function generateClientInvoiceBuffer(data) {
                     .text(val, valX, y, { width: valW, align: "right" });
                 y += bold ? 16 : 14;
             };
-            addTotalRow("Subtotal:", (0, walletRates_1.formatRupees)(invoice.subtotalPaise));
+            addTotalRow("Subtotal:", formatPdfCurrency(invoice.subtotalPaise));
             if (invoice.discountPaise > 0) {
-                addTotalRow("Discount:", `-${(0, walletRates_1.formatRupees)(invoice.discountPaise)}`);
+                addTotalRow("Discount:", `-${formatPdfCurrency(invoice.discountPaise)}`);
             }
             if (invoice.isInterState && invoice.igstPaise > 0) {
-                addTotalRow("IGST:", (0, walletRates_1.formatRupees)(invoice.igstPaise));
+                addTotalRow("IGST:", formatPdfCurrency(invoice.igstPaise));
             }
             else {
                 if (invoice.cgstPaise > 0) {
-                    addTotalRow("CGST:", (0, walletRates_1.formatRupees)(invoice.cgstPaise));
+                    addTotalRow("CGST:", formatPdfCurrency(invoice.cgstPaise));
                 }
                 if (invoice.sgstPaise > 0) {
-                    addTotalRow("SGST:", (0, walletRates_1.formatRupees)(invoice.sgstPaise));
+                    addTotalRow("SGST:", formatPdfCurrency(invoice.sgstPaise));
                 }
             }
             doc
@@ -267,10 +270,10 @@ async function generateClientInvoiceBuffer(data) {
                 .strokeColor("#9CA3AF")
                 .stroke();
             y += 4;
-            addTotalRow("Total:", (0, walletRates_1.formatRupees)(invoice.totalPaise), true);
+            addTotalRow("Total:", formatPdfCurrency(invoice.totalPaise), true);
             if (invoice.paidPaise > 0) {
-                addTotalRow("Paid:", (0, walletRates_1.formatRupees)(invoice.paidPaise));
-                addTotalRow("Balance Due:", (0, walletRates_1.formatRupees)(invoice.balancePaise), true);
+                addTotalRow("Paid:", formatPdfCurrency(invoice.paidPaise));
+                addTotalRow("Balance Due:", formatPdfCurrency(invoice.balancePaise), true);
             }
             // ---- Bank Details & Notes ----
             y += 14;
