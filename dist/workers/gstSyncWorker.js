@@ -30,6 +30,35 @@ function getGstSyncQueue() {
 }
 let activeWorker = null;
 let idleCloseTimer = null;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const SYNC_DELAY_MS = Number(process.env.GSTINAPI_SYNC_DELAY_MS ?? 1200);
+async function fetchReturnsWithRetry(gstin, financialYear, maxRetries = 2) {
+    let attempt = 0;
+    while (true) {
+        try {
+            return await (0, gstinService_1.fetchGstReturnsViaGstinApi)(gstin, financialYear);
+        }
+        catch (err) {
+            const status = err?.response?.status;
+            const msg = String(err?.response?.data?.error || err?.response?.data?.message || err?.message || "").toLowerCase();
+            const isRateLimit = status === 429 || msg.includes("rate limit");
+            if (isRateLimit && attempt < maxRetries) {
+                attempt++;
+                const retryAfterSec = Number(err?.response?.headers?.["retry-after"]);
+                const resetSec = Number(err?.response?.headers?.["ratelimit-reset"]);
+                const waitMs = !isNaN(retryAfterSec) && retryAfterSec > 0
+                    ? Math.min(retryAfterSec * 1000, 65000)
+                    : !isNaN(resetSec) && resetSec > 0 && resetSec <= 65
+                        ? resetSec * 1000
+                        : attempt * 6000;
+                console.warn(`[gstSyncWorker] Rate limited for GSTIN=${gstin}, retrying in ${waitMs}ms (attempt ${attempt}/${maxRetries})`);
+                await sleep(waitMs);
+                continue;
+            }
+            throw err;
+        }
+    }
+}
 function scheduleIdleShutdown() {
     if (idleCloseTimer) {
         clearTimeout(idleCloseTimer);
@@ -107,9 +136,12 @@ function ensureGstSyncWorkerRunning() {
         const failedClients = [];
         const periods = (0, gstReturns_1.getPeriodsForFinancialYear)(financialYear);
         const forms = ["GSTR1", "GSTR3B"];
-        // Concurrency limit = 3 parallel requests
-        const limit = (0, p_limit_1.default)(3);
-        const tasks = validClients.map((client) => limit(async () => {
+        // Sequential execution with gentle delay to respect gstinapi.in rate limits
+        const limit = (0, p_limit_1.default)(1);
+        const tasks = validClients.map((client, idx) => limit(async () => {
+            if (idx > 0 && SYNC_DELAY_MS > 0) {
+                await sleep(SYNC_DELAY_MS);
+            }
             const gstin = client.gstNumber.trim().toUpperCase();
             let deducted = false;
             try {
@@ -124,7 +156,7 @@ function ensureGstSyncWorkerRunning() {
                     metadata: { gstin, clientName: client.name, financialYear },
                 });
                 deducted = true;
-                const raw = await (0, gstinService_1.fetchGstReturnsViaGstinApi)(gstin, financialYear);
+                const raw = await fetchReturnsWithRetry(gstin, financialYear);
                 const rows = (0, gstReturns_1.normalizeViewReturns)(raw);
                 const filedIndex = new Map();
                 for (const r of rows) {

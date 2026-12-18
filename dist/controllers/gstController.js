@@ -381,8 +381,8 @@ const syncAllClientsGstReturns = async (req, res) => {
             });
         }
         const financialYear = (0, gstReturns_1.normalizeFinancialYear)(req.body?.financialYear);
-        // Estimate time: ~1.2s per client with concurrency 3
-        const estimatedSeconds = Math.max(5, Math.ceil((validClients.length / 3) * 1.2));
+        // Estimate time: ~1.5s per client (sequential with rate-limit pacing)
+        const estimatedSeconds = Math.max(5, Math.ceil(validClients.length * 1.5));
         const estimatedTimeFormatted = estimatedSeconds >= 60
             ? `~${Math.ceil(estimatedSeconds / 60)} minute(s)`
             : `~${estimatedSeconds} seconds`;
