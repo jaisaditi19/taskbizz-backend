@@ -1,4 +1,5 @@
 import { Router } from "express";
+import rateLimit from "express-rate-limit";
 import {
   registerUser,
   verifyOtp,
@@ -16,23 +17,39 @@ import { authenticate } from "../middlewares/auth";
 
 const router = Router();
 
-router.post("/register", registerUser);
-router.post("/verify-otp", verifyOtp);
-router.get("/me", authenticate, getMe);
-router.post("/login", loginUser);
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 20,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { ok: false, message: "Too many authentication attempts. Please try again later." },
+});
 
-router.post("/resend-otp", resendOtp);
+const otpLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { ok: false, message: "Too many OTP requests. Please try again later." },
+});
+
+router.post("/register", authLimiter, registerUser);
+router.post("/verify-otp", otpLimiter, verifyOtp);
+router.get("/me", authenticate, getMe);
+router.post("/login", authLimiter, loginUser);
+
+router.post("/resend-otp", otpLimiter, resendOtp);
 
 // Send OTP for forgot password flow
-router.post("/forgot-password", sendForgotPasswordOtp);
+router.post("/forgot-password", otpLimiter, sendForgotPasswordOtp);
 
 // Reset password using OTP
-router.post("/reset-password", resetPasswordWithOtp);
+router.post("/reset-password", otpLimiter, resetPasswordWithOtp);
 
-router.post("/verify-forgot-otp", verifyForgotPasswordOtp);
+router.post("/verify-forgot-otp", otpLimiter, verifyForgotPasswordOtp);
 
 router.post("/logout", logoutUser);
-router.post("/google-login", googleLogin);
+router.post("/google-login", authLimiter, googleLogin);
 router.post("/refresh-token", refreshToken);
 
 

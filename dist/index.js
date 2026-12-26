@@ -44,6 +44,7 @@ const clientGroup_1 = __importDefault(require("./routes/clientGroup"));
 const invoice_1 = __importDefault(require("./routes/invoice"));
 const clientPortal_1 = __importDefault(require("./routes/clientPortal"));
 const documentRequest_1 = __importDefault(require("./routes/documentRequest"));
+const superAdmin_1 = __importDefault(require("./routes/superAdmin"));
 // Jobs / other middlewares
 require("./jobs/cleanup");
 require("./jobs/cronMailer");
@@ -54,6 +55,19 @@ const gstSyncWorker_1 = require("./workers/gstSyncWorker");
 const subscription_1 = require("./middlewares/subscription");
 dotenv_1.default.config();
 const app = (0, express_1.default)();
+app.disable("x-powered-by");
+// ---------- Security Headers ----------
+app.use((_req, res, next) => {
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("X-Frame-Options", "DENY");
+    res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+    res.setHeader("X-DNS-Prefetch-Control", "off");
+    res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+    if (process.env.NODE_ENV === "production") {
+        res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+    }
+    next();
+});
 // ---------- CORS ----------
 const allowedOrigins = process.env.WEB_ORIGIN?.split(",").map((o) => o.trim()) ?? ["http://localhost:5173", "https://portal.taskbizz.com"];
 const corsOptions = {
@@ -69,8 +83,12 @@ app.use((0, cookie_parser_1.default)());
 // ---------- Manual catch-all for OPTIONS (Express 5 safe) ----------
 app.use((req, res, next) => {
     if (req.method === "OPTIONS") {
-        res.header("Access-Control-Allow-Origin", req.headers.origin || "");
-        res.header("Access-Control-Allow-Credentials", "true");
+        const origin = req.headers.origin;
+        if (origin && allowedOrigins.includes(origin)) {
+            res.header("Access-Control-Allow-Origin", origin);
+            res.header("Access-Control-Allow-Credentials", "true");
+            res.header("Vary", "Origin");
+        }
         res.header("Access-Control-Allow-Headers", "Content-Type, Authorization, Cache-Control");
         res.header("Access-Control-Allow-Methods", "GET,POST,PUT,PATCH,DELETE,OPTIONS");
         return res.sendStatus(204);
@@ -119,6 +137,7 @@ app.get("/health", (_req, res) => {
 app.use("/api/auth", auth_2.default);
 app.use("/api/pincode", pincode_1.default);
 app.use("/api/client-portal", clientPortal_1.default);
+app.use("/api/super-admin", superAdmin_1.default);
 // ---------- Auth + Subscription (protected) ----------
 app.use(auth_1.authenticate);
 app.use(orgMiddleware_1.orgMiddleware);

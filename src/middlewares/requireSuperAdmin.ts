@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from "express";
+import { getCorePrisma } from "../di/container";
 
-export function requireSuperAdmin(
+export async function requireSuperAdmin(
   req: Request & { user?: any },
   res: Response,
   next: NextFunction
@@ -9,7 +10,27 @@ export function requireSuperAdmin(
     return res.status(401).json({ message: "Unauthorized" });
   }
 
-  if (req.user.email !== process.env.SUPER_ADMIN_EMAIL) {
+  const superAdminEmail = process.env.SUPER_ADMIN_EMAIL?.trim().toLowerCase();
+  if (!superAdminEmail) {
+    return res.status(403).json({ message: "Forbidden" });
+  }
+
+  let email = req.user.email ? String(req.user.email).trim().toLowerCase() : "";
+
+  if (!email && req.user.id) {
+    try {
+      const core = getCorePrisma();
+      const user = await core.user.findUnique({
+        where: { id: String(req.user.id) },
+        select: { email: true },
+      });
+      email = user?.email ? user.email.trim().toLowerCase() : "";
+    } catch {
+      email = "";
+    }
+  }
+
+  if (!email || email !== superAdminEmail) {
     return res.status(403).json({ message: "Forbidden" });
   }
 

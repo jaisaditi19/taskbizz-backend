@@ -784,6 +784,12 @@ export const loginUser = async (req: Request, res: Response) => {
       maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
     });
 
+    const isSuperAdmin = Boolean(
+      process.env.SUPER_ADMIN_EMAIL &&
+        user.email.toLowerCase() ===
+          process.env.SUPER_ADMIN_EMAIL.trim().toLowerCase()
+    );
+
     return res.status(200).json({
       token: accessToken,
       user: {
@@ -791,6 +797,7 @@ export const loginUser = async (req: Request, res: Response) => {
         name: user.name,
         email: user.email,
         role: user.role,
+        isSuperAdmin,
         phone: user.phone || null,
         orgId: user.orgId || null,
       },

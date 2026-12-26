@@ -41,6 +41,7 @@ import clientGroupRoutes from "./routes/clientGroup";
 import invoiceRoutes from "./routes/invoice";
 import clientPortalRoutes from "./routes/clientPortal";
 import documentRequestRoutes from "./routes/documentRequest";
+import superAdminRoutes from "./routes/superAdmin";
 
 // Jobs / other middlewares
 import "./jobs/cleanup";
@@ -57,6 +58,23 @@ import { attachSubscriptionContext } from "./middlewares/subscription";
 
 dotenv.config();
 const app = express();
+app.disable("x-powered-by");
+
+// ---------- Security Headers ----------
+app.use((_req, res, next) => {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("X-Frame-Options", "DENY");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.setHeader("X-DNS-Prefetch-Control", "off");
+  res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  if (process.env.NODE_ENV === "production") {
+    res.setHeader(
+      "Strict-Transport-Security",
+      "max-age=31536000; includeSubDomains"
+    );
+  }
+  next();
+});
 
 // ---------- CORS ----------
 const allowedOrigins = process.env.WEB_ORIGIN?.split(",").map((o) =>
@@ -78,8 +96,12 @@ app.use(cookieParser());
 // ---------- Manual catch-all for OPTIONS (Express 5 safe) ----------
 app.use((req, res, next) => {
   if (req.method === "OPTIONS") {
-    res.header("Access-Control-Allow-Origin", req.headers.origin || "");
-    res.header("Access-Control-Allow-Credentials", "true");
+    const origin = req.headers.origin;
+    if (origin && allowedOrigins.includes(origin)) {
+      res.header("Access-Control-Allow-Origin", origin);
+      res.header("Access-Control-Allow-Credentials", "true");
+      res.header("Vary", "Origin");
+    }
     res.header(
       "Access-Control-Allow-Headers",
       "Content-Type, Authorization, Cache-Control"
@@ -158,6 +180,7 @@ app.get("/health", (_req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/pincode", pincodeRoute);
 app.use("/api/client-portal", clientPortalRoutes);
+app.use("/api/super-admin", superAdminRoutes);
 
 // ---------- Auth + Subscription (protected) ----------
 app.use(authenticate);
