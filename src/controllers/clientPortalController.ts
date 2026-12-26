@@ -328,6 +328,14 @@ export async function verifyClientOtp(req: Request, res: Response) {
       { expiresIn: "7d" }
     );
 
+    res.cookie("clientPortalToken", token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+      path: "/",
+    });
+
     const signedLogoUrl = await resolveSignedLogoUrl(org.logoUrl, org.id);
     return res.json({
       ok: true,
@@ -352,6 +360,16 @@ export async function verifyClientOtp(req: Request, res: Response) {
     console.error("verifyClientOtp error:", err);
     return res.status(500).json({ ok: false, message: "Failed to verify OTP" });
   }
+}
+
+export async function logoutClientPortal(_req: Request, res: Response) {
+  res.clearCookie("clientPortalToken", {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    path: "/",
+  });
+  return res.json({ ok: true, message: "Logged out" });
 }
 
 /* ==========================================================================

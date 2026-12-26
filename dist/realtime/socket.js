@@ -47,7 +47,16 @@ function attachSocket(server) {
     // ─────────────── JWT handshake ───────────────
     io.use(async (socket, next) => {
         try {
-            const token = socket.handshake.auth?.token;
+            let token = socket.handshake.auth?.token;
+            if (!token && socket.handshake.headers.cookie) {
+                const match = socket.handshake.headers.cookie
+                    .split(";")
+                    .map((c) => c.trim())
+                    .find((c) => c.startsWith("accessToken="));
+                if (match) {
+                    token = decodeURIComponent(match.slice("accessToken=".length));
+                }
+            }
             if (!token) {
                 console.warn("[socket:handshake] token missing, rejecting socket");
                 return next(new Error("Unauthorized"));

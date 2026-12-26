@@ -8,10 +8,14 @@ const jsonwebtoken_1 = __importDefault(require("jsonwebtoken"));
 const redisClient_1 = __importDefault(require("../config/redisClient"));
 const authenticate = async (req, res, next) => {
     const authHeader = req.headers.authorization;
-    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    const cookieToken = req.cookies?.accessToken;
+    const headerToken = authHeader && authHeader.startsWith("Bearer ")
+        ? authHeader.split(" ")[1]
+        : undefined;
+    const token = cookieToken || headerToken;
+    if (!token) {
         return res.status(401).json({ message: "No token provided" });
     }
-    const token = authHeader.split(" ")[1];
     try {
         // Check if token is blacklisted
         const isBlacklisted = await redisClient_1.default.get(`blacklist_${token}`);

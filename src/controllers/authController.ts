@@ -20,6 +20,16 @@ function signAccessToken(payload: object) {
   return jwt.sign(payload, process.env.JWT_SECRET!, { expiresIn: "1d" });
 }
 
+function setAccessTokenCookie(res: Response, accessToken: string) {
+  res.cookie("accessToken", accessToken, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    maxAge: 24 * 60 * 60 * 1000, // 1 day
+    path: "/",
+  });
+}
+
 // Helper to sign Refresh Token (longer-lived)
 function signRefreshToken(payload: object) {
   return jwt.sign(
@@ -152,6 +162,7 @@ export const verifyOtp = async (req: Request, res: Response) => {
       sameSite: "lax",
       maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
     });
+    setAccessTokenCookie(res, accessToken);
 
     await cacheUserOrgPointer(user.id, user.orgId ?? null);
     if (user.orgId) await primeOrgSnapshot(user.orgId);
@@ -503,6 +514,7 @@ export const googleLogin = async (req: Request, res: Response) => {
       sameSite: "lax",
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
+    setAccessTokenCookie(res, accessToken);
 
     return res.status(200).json({
       message: "Login successful",
@@ -580,6 +592,7 @@ export const refreshToken = async (req: Request, res: Response) => {
       role: decoded.role,
       orgId: decoded.orgId,
     });
+    setAccessTokenCookie(res, accessToken);
 
     return res.status(200).json({ token: accessToken });
   } catch (err) {
@@ -588,29 +601,28 @@ export const refreshToken = async (req: Request, res: Response) => {
   }
 };
 
-// Logout user by blacklisting access token and clearing refresh token cookie
+// Logout user by blacklisting access token and clearing auth cookies
 export const logoutUser = async (req: Request, res: Response) => {
   try {
     const authHeader = req.headers.authorization;
-    if (!authHeader)
-      return res.status(401).json({ message: "Authorization header missing" });
+    const headerToken =
+      authHeader && authHeader.startsWith("Bearer ")
+        ? authHeader.split(" ")[1]
+        : undefined;
+    const token = (req.cookies?.accessToken as string | undefined) || headerToken;
 
-    const token = authHeader.split(" ")[1];
-    if (!token) return res.status(401).json({ message: "Token missing" });
-
-    const decoded: any = jwt.decode(token);
-    if (!decoded || !decoded.exp)
-      return res.status(400).json({ message: "Invalid token" });
-
-    const expiresAt = decoded.exp * 1000;
-    const ttl = Math.floor((expiresAt - Date.now()) / 1000);
-
-    // Blacklist access token in Redis
-    if (ttl > 0) {
-      try {
-        await redisClient.set(`blacklist_${token}`, "true", { EX: ttl });
-      } catch (err) {
-        console.error("Redis set error when blacklisting token:", err);
+    if (token) {
+      const decoded: any = jwt.decode(token);
+      if (decoded && decoded.exp) {
+        const expiresAt = decoded.exp * 1000;
+        const ttl = Math.floor((expiresAt - Date.now()) / 1000);
+        if (ttl > 0) {
+          try {
+            await redisClient.set(`blacklist_${token}`, "true", { EX: ttl });
+          } catch (err) {
+            console.error("Redis set error when blacklisting token:", err);
+          }
+        }
       }
     }
 
@@ -624,11 +636,17 @@ export const logoutUser = async (req: Request, res: Response) => {
       });
     }
 
-    // Clear refresh token cookie
+    // Clear auth cookies
     res.clearCookie("refreshToken", {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
+    });
+    res.clearCookie("accessToken", {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      path: "/",
     });
 
     res.json({ message: "Logged out successfully" });
@@ -783,6 +801,7 @@ export const loginUser = async (req: Request, res: Response) => {
       sameSite: "lax",
       maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
     });
+    setAccessTokenCookie(res, accessToken);
 
     const isSuperAdmin = Boolean(
       process.env.SUPER_ADMIN_EMAIL &&

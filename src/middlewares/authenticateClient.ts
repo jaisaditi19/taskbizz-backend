@@ -35,11 +35,16 @@ export async function authenticateClient(
   next: NextFunction
 ) {
   const authHeader = req.headers.authorization;
-  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+  const cookieToken = req.cookies?.clientPortalToken as string | undefined;
+  const headerToken =
+    authHeader && authHeader.startsWith("Bearer ")
+      ? authHeader.split(" ")[1]
+      : undefined;
+
+  const token = cookieToken || headerToken;
+  if (!token) {
     return res.status(401).json({ ok: false, message: "No client token provided" });
   }
-
-  const token = authHeader.split(" ")[1];
 
   try {
     const decoded = jwt.verify(

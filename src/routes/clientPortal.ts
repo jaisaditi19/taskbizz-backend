@@ -7,6 +7,7 @@ import {
   getPortalOrgInfo,
   requestClientOtp,
   verifyClientOtp,
+  logoutClientPortal,
   getClientProfile,
   getClientTasks,
   getClientInvoices,
@@ -37,6 +38,7 @@ const otpLimiter = rateLimit({
 router.get("/org/:orgKey", getPortalOrgInfo);
 router.post("/auth/request-otp", otpLimiter, requestClientOtp);
 router.post("/auth/verify-otp", otpLimiter, verifyClientOtp);
+router.post("/auth/logout", logoutClientPortal);
 
 // Protected Client Portal Routes (strictly scoped to client JWT)
 router.use(authenticateClient);

@@ -8,10 +8,14 @@ const jsonwebtoken_1 = __importDefault(require("jsonwebtoken"));
 const container_1 = require("../di/container");
 async function authenticateClient(req, res, next) {
     const authHeader = req.headers.authorization;
-    if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    const cookieToken = req.cookies?.clientPortalToken;
+    const headerToken = authHeader && authHeader.startsWith("Bearer ")
+        ? authHeader.split(" ")[1]
+        : undefined;
+    const token = cookieToken || headerToken;
+    if (!token) {
         return res.status(401).json({ ok: false, message: "No client token provided" });
     }
-    const token = authHeader.split(" ")[1];
     try {
         const decoded = jsonwebtoken_1.default.verify(token, process.env.JWT_SECRET);
         if (!decoded || decoded.type !== "CLIENT" || !decoded.clientId || !decoded.orgId) {

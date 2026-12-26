@@ -9,12 +9,17 @@ export const authenticate = async (
   next: NextFunction
 ) => {
   const authHeader = req.headers.authorization;
+  const cookieToken = req.cookies?.accessToken as string | undefined;
+  const headerToken =
+    authHeader && authHeader.startsWith("Bearer ")
+      ? authHeader.split(" ")[1]
+      : undefined;
 
-  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+  const token = cookieToken || headerToken;
+
+  if (!token) {
     return res.status(401).json({ message: "No token provided" });
   }
-
-  const token = authHeader.split(" ")[1];
 
   try {
     // Check if token is blacklisted

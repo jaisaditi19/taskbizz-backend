@@ -6,6 +6,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.getPortalOrgInfo = getPortalOrgInfo;
 exports.requestClientOtp = requestClientOtp;
 exports.verifyClientOtp = verifyClientOtp;
+exports.logoutClientPortal = logoutClientPortal;
 exports.getClientProfile = getClientProfile;
 exports.getClientTasks = getClientTasks;
 exports.getClientInvoices = getClientInvoices;
@@ -299,6 +300,13 @@ async function verifyClientOtp(req, res) {
             orgId: org.id,
             groupId: client.groupId ?? null,
         }, process.env.JWT_SECRET, { expiresIn: "7d" });
+        res.cookie("clientPortalToken", token, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax",
+            maxAge: 7 * 24 * 60 * 60 * 1000,
+            path: "/",
+        });
         const signedLogoUrl = await resolveSignedLogoUrl(org.logoUrl, org.id);
         return res.json({
             ok: true,
@@ -324,6 +332,15 @@ async function verifyClientOtp(req, res) {
         console.error("verifyClientOtp error:", err);
         return res.status(500).json({ ok: false, message: "Failed to verify OTP" });
     }
+}
+async function logoutClientPortal(_req, res) {
+    res.clearCookie("clientPortalToken", {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax",
+        path: "/",
+    });
+    return res.json({ ok: true, message: "Logged out" });
 }
 /* ==========================================================================
    2. Authenticated Client Portal Data Endpoints

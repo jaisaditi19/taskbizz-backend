@@ -25,6 +25,7 @@ const otpLimiter = (0, express_rate_limit_1.default)({
 router.get("/org/:orgKey", clientPortalController_1.getPortalOrgInfo);
 router.post("/auth/request-otp", otpLimiter, clientPortalController_1.requestClientOtp);
 router.post("/auth/verify-otp", otpLimiter, clientPortalController_1.verifyClientOtp);
+router.post("/auth/logout", clientPortalController_1.logoutClientPortal);
 // Protected Client Portal Routes (strictly scoped to client JWT)
 router.use(authenticateClient_1.authenticateClient);
 router.get("/me", clientPortalController_1.getClientProfile);
