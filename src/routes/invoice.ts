@@ -17,6 +17,13 @@ import {
   downloadInvoicePdf,
   sendInvoice,
 } from "../controllers/invoiceController";
+import {
+  listInvoiceCatalogItems,
+  getInvoiceCatalogItemById,
+  createInvoiceCatalogItem,
+  updateInvoiceCatalogItem,
+  deleteInvoiceCatalogItem,
+} from "../controllers/invoiceCatalogController";
 
 const router = Router();
 
@@ -26,6 +33,13 @@ router.use(authenticate, orgMiddleware);
 router.get("/settings", getInvoiceSettings);
 router.put("/settings", authorize("ADMIN"), requireWriteAccess, updateInvoiceSettings);
 router.get("/unbilled-tasks", getUnbilledTasks);
+
+// Invoice Catalog Items (must be registered before /:id)
+router.get("/items", listInvoiceCatalogItems);
+router.get("/items/:itemId", getInvoiceCatalogItemById);
+router.post("/items", authorize("ADMIN"), requireWriteAccess, createInvoiceCatalogItem);
+router.put("/items/:itemId", authorize("ADMIN"), requireWriteAccess, updateInvoiceCatalogItem);
+router.delete("/items/:itemId", authorize("ADMIN"), requireWriteAccess, deleteInvoiceCatalogItem);
 
 // Invoices CRUD
 router.get("/", listInvoices);

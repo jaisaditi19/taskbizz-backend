@@ -852,6 +852,10 @@ model InvoiceItem {
   taskId String?
   task   Task?   @relation(fields: [taskId], references: [id], onDelete: SetNull)
 
+  catalogItemId String?
+  catalogItem   InvoiceCatalogItem? @relation(fields: [catalogItemId], references: [id], onDelete: SetNull)
+  itemCode      String?
+
   description   String
   sacCode       String?
   quantity      Float   @default(1)
@@ -867,6 +871,27 @@ model InvoiceItem {
   @@index([invoiceId])
   @@index([clientId])
   @@index([taskId])
+  @@index([catalogItemId])
+}
+
+model InvoiceCatalogItem {
+  id          String  @id @default(uuid())
+  itemCode    String  @unique
+  name        String
+  description String?
+  hsnSacCode  String?
+  unit        String  @default("Service")
+  pricePaise  Int     @default(0)
+  taxRate     Float   @default(18)
+  isActive    Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  invoiceItems InvoiceItem[]
+
+  @@index([isActive])
+  @@index([name])
 }
 
 model InvoicePayment {

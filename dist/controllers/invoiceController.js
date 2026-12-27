@@ -123,14 +123,48 @@ async function enrichInvoiceItems(db, items) {
             }
         }
     }
+    // Resolve optional catalog items (by catalogItemId or itemCode)
+    const catalogIds = Array.from(new Set(items.map((i) => i.catalogItemId).filter(Boolean)));
+    const catalogCodes = Array.from(new Set(items.map((i) => i.itemCode).filter(Boolean).map((c) => String(c).trim().toUpperCase())));
+    const catalogById = new Map();
+    const catalogByCode = new Map();
+    if (catalogIds.length > 0 || catalogCodes.length > 0) {
+        const foundCatalog = await db.invoiceCatalogItem
+            .findMany({
+            where: {
+                OR: [
+                    ...(catalogIds.length > 0 ? [{ id: { in: catalogIds } }] : []),
+                    ...(catalogCodes.length > 0 ? [{ itemCode: { in: catalogCodes } }] : []),
+                ],
+            },
+        })
+            .catch(() => []);
+        for (const c of foundCatalog) {
+            catalogById.set(c.id, c);
+            catalogByCode.set(String(c.itemCode).toUpperCase(), c);
+        }
+    }
     return items.map((item) => {
         const member = item.clientId ? itemClientMap.get(item.clientId) : null;
         const resolvedTaskId = item.taskId
             ? validTaskIdMap.get(item.taskId) ?? null
             : null;
+        const cat = (item.catalogItemId ? catalogById.get(item.catalogItemId) : null) ||
+            (item.itemCode ? catalogByCode.get(String(item.itemCode).trim().toUpperCase()) : null);
         return {
             ...item,
             taskId: resolvedTaskId,
+            catalogItemId: cat?.id ?? item.catalogItemId ?? null,
+            itemCode: cat?.itemCode ?? item.itemCode ?? null,
+            description: item.description ||
+                (cat ? (cat.description ? `${cat.name} - ${cat.description}` : cat.name) : ""),
+            sacCode: item.sacCode ?? cat?.hsnSacCode ?? undefined,
+            ratePaise: item.ratePaise != null
+                ? item.ratePaise
+                : item.rate != null
+                    ? undefined
+                    : cat?.pricePaise,
+            taxRate: item.taxRate !== undefined ? item.taxRate : cat?.taxRate,
             memberName: item.memberName || member?.name || null,
             memberPan: item.memberPan || member?.panNumber || null,
         };
@@ -166,6 +200,8 @@ function computeLineItemsAndTotals(itemsInput, settings, isInterState, type) {
             memberName: item.memberName || null,
             memberPan: item.memberPan || null,
             taskId: item.taskId || null,
+            catalogItemId: item.catalogItemId || null,
+            itemCode: item.itemCode || null,
             description: String(item.description || "").trim(),
             sacCode: item.sacCode || settings.defaultSacCode || null,
             quantity,

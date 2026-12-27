@@ -189,6 +189,11 @@ export type Invoice = $Result.DefaultSelection<Prisma.$InvoicePayload>
  */
 export type InvoiceItem = $Result.DefaultSelection<Prisma.$InvoiceItemPayload>
 /**
+ * Model InvoiceCatalogItem
+ * 
+ */
+export type InvoiceCatalogItem = $Result.DefaultSelection<Prisma.$InvoiceCatalogItemPayload>
+/**
  * Model InvoicePayment
  * 
  */
@@ -990,6 +995,16 @@ export class PrismaClient<
   get invoiceItem(): Prisma.InvoiceItemDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.invoiceCatalogItem`: Exposes CRUD operations for the **InvoiceCatalogItem** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more InvoiceCatalogItems
+    * const invoiceCatalogItems = await prisma.invoiceCatalogItem.findMany()
+    * ```
+    */
+  get invoiceCatalogItem(): Prisma.InvoiceCatalogItemDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.invoicePayment`: Exposes CRUD operations for the **InvoicePayment** model.
     * Example usage:
     * ```ts
@@ -1543,6 +1558,7 @@ export namespace Prisma {
     InvoiceSettings: 'InvoiceSettings',
     Invoice: 'Invoice',
     InvoiceItem: 'InvoiceItem',
+    InvoiceCatalogItem: 'InvoiceCatalogItem',
     InvoicePayment: 'InvoicePayment',
     ClientDocument: 'ClientDocument',
     ClientPortalAuditLog: 'ClientPortalAuditLog',
@@ -1569,7 +1585,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "client" | "project" | "projectHead" | "task" | "taskCustomField" | "taskCustomValue" | "taskOccurrence" | "taskAssignee" | "taskOccurrenceAssignee" | "taskAttachment" | "taskOccurrenceAttachment" | "completionLog" | "reminder" | "calendarEntry" | "notification" | "conversation" | "conversationMember" | "message" | "messageDelivery" | "messageRead" | "directoryUser" | "emailLog" | "leaveRequest" | "license" | "licenseAssignee" | "licenseHistory" | "licenseAttachment" | "scheduledReminder" | "gstReturnStatus" | "wallet" | "walletTransaction" | "clientGroup" | "invoiceSettings" | "invoice" | "invoiceItem" | "invoicePayment" | "clientDocument" | "clientPortalAuditLog" | "documentRequest" | "orgEmailConfig" | "inboxThread" | "inboxMessage" | "auditLog"
+      modelProps: "client" | "project" | "projectHead" | "task" | "taskCustomField" | "taskCustomValue" | "taskOccurrence" | "taskAssignee" | "taskOccurrenceAssignee" | "taskAttachment" | "taskOccurrenceAttachment" | "completionLog" | "reminder" | "calendarEntry" | "notification" | "conversation" | "conversationMember" | "message" | "messageDelivery" | "messageRead" | "directoryUser" | "emailLog" | "leaveRequest" | "license" | "licenseAssignee" | "licenseHistory" | "licenseAttachment" | "scheduledReminder" | "gstReturnStatus" | "wallet" | "walletTransaction" | "clientGroup" | "invoiceSettings" | "invoice" | "invoiceItem" | "invoiceCatalogItem" | "invoicePayment" | "clientDocument" | "clientPortalAuditLog" | "documentRequest" | "orgEmailConfig" | "inboxThread" | "inboxMessage" | "auditLog"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -4163,6 +4179,80 @@ export namespace Prisma {
           }
         }
       }
+      InvoiceCatalogItem: {
+        payload: Prisma.$InvoiceCatalogItemPayload<ExtArgs>
+        fields: Prisma.InvoiceCatalogItemFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.InvoiceCatalogItemFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoiceCatalogItemPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.InvoiceCatalogItemFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoiceCatalogItemPayload>
+          }
+          findFirst: {
+            args: Prisma.InvoiceCatalogItemFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoiceCatalogItemPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.InvoiceCatalogItemFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoiceCatalogItemPayload>
+          }
+          findMany: {
+            args: Prisma.InvoiceCatalogItemFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoiceCatalogItemPayload>[]
+          }
+          create: {
+            args: Prisma.InvoiceCatalogItemCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoiceCatalogItemPayload>
+          }
+          createMany: {
+            args: Prisma.InvoiceCatalogItemCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.InvoiceCatalogItemCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoiceCatalogItemPayload>[]
+          }
+          delete: {
+            args: Prisma.InvoiceCatalogItemDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoiceCatalogItemPayload>
+          }
+          update: {
+            args: Prisma.InvoiceCatalogItemUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoiceCatalogItemPayload>
+          }
+          deleteMany: {
+            args: Prisma.InvoiceCatalogItemDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.InvoiceCatalogItemUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.InvoiceCatalogItemUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoiceCatalogItemPayload>[]
+          }
+          upsert: {
+            args: Prisma.InvoiceCatalogItemUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoiceCatalogItemPayload>
+          }
+          aggregate: {
+            args: Prisma.InvoiceCatalogItemAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateInvoiceCatalogItem>
+          }
+          groupBy: {
+            args: Prisma.InvoiceCatalogItemGroupByArgs<ExtArgs>
+            result: $Utils.Optional<InvoiceCatalogItemGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.InvoiceCatalogItemCountArgs<ExtArgs>
+            result: $Utils.Optional<InvoiceCatalogItemCountAggregateOutputType> | number
+          }
+        }
+      }
       InvoicePayment: {
         payload: Prisma.$InvoicePaymentPayload<ExtArgs>
         fields: Prisma.InvoicePaymentFieldRefs
@@ -4882,6 +4972,7 @@ export namespace Prisma {
     invoiceSettings?: InvoiceSettingsOmit
     invoice?: InvoiceOmit
     invoiceItem?: InvoiceItemOmit
+    invoiceCatalogItem?: InvoiceCatalogItemOmit
     invoicePayment?: InvoicePaymentOmit
     clientDocument?: ClientDocumentOmit
     clientPortalAuditLog?: ClientPortalAuditLogOmit
@@ -5578,6 +5669,37 @@ export namespace Prisma {
    */
   export type InvoiceCountOutputTypeCountPaymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: InvoicePaymentWhereInput
+  }
+
+
+  /**
+   * Count Type InvoiceCatalogItemCountOutputType
+   */
+
+  export type InvoiceCatalogItemCountOutputType = {
+    invoiceItems: number
+  }
+
+  export type InvoiceCatalogItemCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    invoiceItems?: boolean | InvoiceCatalogItemCountOutputTypeCountInvoiceItemsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * InvoiceCatalogItemCountOutputType without action
+   */
+  export type InvoiceCatalogItemCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InvoiceCatalogItemCountOutputType
+     */
+    select?: InvoiceCatalogItemCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * InvoiceCatalogItemCountOutputType without action
+   */
+  export type InvoiceCatalogItemCountOutputTypeCountInvoiceItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InvoiceItemWhereInput
   }
 
 
@@ -45120,6 +45242,8 @@ export namespace Prisma {
     memberName: string | null
     memberPan: string | null
     taskId: string | null
+    catalogItemId: string | null
+    itemCode: string | null
     description: string | null
     sacCode: string | null
     quantity: number | null
@@ -45139,6 +45263,8 @@ export namespace Prisma {
     memberName: string | null
     memberPan: string | null
     taskId: string | null
+    catalogItemId: string | null
+    itemCode: string | null
     description: string | null
     sacCode: string | null
     quantity: number | null
@@ -45158,6 +45284,8 @@ export namespace Prisma {
     memberName: number
     memberPan: number
     taskId: number
+    catalogItemId: number
+    itemCode: number
     description: number
     sacCode: number
     quantity: number
@@ -45199,6 +45327,8 @@ export namespace Prisma {
     memberName?: true
     memberPan?: true
     taskId?: true
+    catalogItemId?: true
+    itemCode?: true
     description?: true
     sacCode?: true
     quantity?: true
@@ -45218,6 +45348,8 @@ export namespace Prisma {
     memberName?: true
     memberPan?: true
     taskId?: true
+    catalogItemId?: true
+    itemCode?: true
     description?: true
     sacCode?: true
     quantity?: true
@@ -45237,6 +45369,8 @@ export namespace Prisma {
     memberName?: true
     memberPan?: true
     taskId?: true
+    catalogItemId?: true
+    itemCode?: true
     description?: true
     sacCode?: true
     quantity?: true
@@ -45343,6 +45477,8 @@ export namespace Prisma {
     memberName: string | null
     memberPan: string | null
     taskId: string | null
+    catalogItemId: string | null
+    itemCode: string | null
     description: string
     sacCode: string | null
     quantity: number
@@ -45381,6 +45517,8 @@ export namespace Prisma {
     memberName?: boolean
     memberPan?: boolean
     taskId?: boolean
+    catalogItemId?: boolean
+    itemCode?: boolean
     description?: boolean
     sacCode?: boolean
     quantity?: boolean
@@ -45394,6 +45532,7 @@ export namespace Prisma {
     invoice?: boolean | InvoiceDefaultArgs<ExtArgs>
     client?: boolean | InvoiceItem$clientArgs<ExtArgs>
     task?: boolean | InvoiceItem$taskArgs<ExtArgs>
+    catalogItem?: boolean | InvoiceItem$catalogItemArgs<ExtArgs>
   }, ExtArgs["result"]["invoiceItem"]>
 
   export type InvoiceItemSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -45403,6 +45542,8 @@ export namespace Prisma {
     memberName?: boolean
     memberPan?: boolean
     taskId?: boolean
+    catalogItemId?: boolean
+    itemCode?: boolean
     description?: boolean
     sacCode?: boolean
     quantity?: boolean
@@ -45416,6 +45557,7 @@ export namespace Prisma {
     invoice?: boolean | InvoiceDefaultArgs<ExtArgs>
     client?: boolean | InvoiceItem$clientArgs<ExtArgs>
     task?: boolean | InvoiceItem$taskArgs<ExtArgs>
+    catalogItem?: boolean | InvoiceItem$catalogItemArgs<ExtArgs>
   }, ExtArgs["result"]["invoiceItem"]>
 
   export type InvoiceItemSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -45425,6 +45567,8 @@ export namespace Prisma {
     memberName?: boolean
     memberPan?: boolean
     taskId?: boolean
+    catalogItemId?: boolean
+    itemCode?: boolean
     description?: boolean
     sacCode?: boolean
     quantity?: boolean
@@ -45438,6 +45582,7 @@ export namespace Prisma {
     invoice?: boolean | InvoiceDefaultArgs<ExtArgs>
     client?: boolean | InvoiceItem$clientArgs<ExtArgs>
     task?: boolean | InvoiceItem$taskArgs<ExtArgs>
+    catalogItem?: boolean | InvoiceItem$catalogItemArgs<ExtArgs>
   }, ExtArgs["result"]["invoiceItem"]>
 
   export type InvoiceItemSelectScalar = {
@@ -45447,6 +45592,8 @@ export namespace Prisma {
     memberName?: boolean
     memberPan?: boolean
     taskId?: boolean
+    catalogItemId?: boolean
+    itemCode?: boolean
     description?: boolean
     sacCode?: boolean
     quantity?: boolean
@@ -45459,21 +45606,24 @@ export namespace Prisma {
     createdAt?: boolean
   }
 
-  export type InvoiceItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "invoiceId" | "clientId" | "memberName" | "memberPan" | "taskId" | "description" | "sacCode" | "quantity" | "ratePaise" | "discountPaise" | "taxRate" | "taxablePaise" | "taxPaise" | "totalPaise" | "createdAt", ExtArgs["result"]["invoiceItem"]>
+  export type InvoiceItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "invoiceId" | "clientId" | "memberName" | "memberPan" | "taskId" | "catalogItemId" | "itemCode" | "description" | "sacCode" | "quantity" | "ratePaise" | "discountPaise" | "taxRate" | "taxablePaise" | "taxPaise" | "totalPaise" | "createdAt", ExtArgs["result"]["invoiceItem"]>
   export type InvoiceItemInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     invoice?: boolean | InvoiceDefaultArgs<ExtArgs>
     client?: boolean | InvoiceItem$clientArgs<ExtArgs>
     task?: boolean | InvoiceItem$taskArgs<ExtArgs>
+    catalogItem?: boolean | InvoiceItem$catalogItemArgs<ExtArgs>
   }
   export type InvoiceItemIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     invoice?: boolean | InvoiceDefaultArgs<ExtArgs>
     client?: boolean | InvoiceItem$clientArgs<ExtArgs>
     task?: boolean | InvoiceItem$taskArgs<ExtArgs>
+    catalogItem?: boolean | InvoiceItem$catalogItemArgs<ExtArgs>
   }
   export type InvoiceItemIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     invoice?: boolean | InvoiceDefaultArgs<ExtArgs>
     client?: boolean | InvoiceItem$clientArgs<ExtArgs>
     task?: boolean | InvoiceItem$taskArgs<ExtArgs>
+    catalogItem?: boolean | InvoiceItem$catalogItemArgs<ExtArgs>
   }
 
   export type $InvoiceItemPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -45482,6 +45632,7 @@ export namespace Prisma {
       invoice: Prisma.$InvoicePayload<ExtArgs>
       client: Prisma.$ClientPayload<ExtArgs> | null
       task: Prisma.$TaskPayload<ExtArgs> | null
+      catalogItem: Prisma.$InvoiceCatalogItemPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -45490,6 +45641,8 @@ export namespace Prisma {
       memberName: string | null
       memberPan: string | null
       taskId: string | null
+      catalogItemId: string | null
+      itemCode: string | null
       description: string
       sacCode: string | null
       quantity: number
@@ -45897,6 +46050,7 @@ export namespace Prisma {
     invoice<T extends InvoiceDefaultArgs<ExtArgs> = {}>(args?: Subset<T, InvoiceDefaultArgs<ExtArgs>>): Prisma__InvoiceClient<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     client<T extends InvoiceItem$clientArgs<ExtArgs> = {}>(args?: Subset<T, InvoiceItem$clientArgs<ExtArgs>>): Prisma__ClientClient<$Result.GetResult<Prisma.$ClientPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     task<T extends InvoiceItem$taskArgs<ExtArgs> = {}>(args?: Subset<T, InvoiceItem$taskArgs<ExtArgs>>): Prisma__TaskClient<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    catalogItem<T extends InvoiceItem$catalogItemArgs<ExtArgs> = {}>(args?: Subset<T, InvoiceItem$catalogItemArgs<ExtArgs>>): Prisma__InvoiceCatalogItemClient<$Result.GetResult<Prisma.$InvoiceCatalogItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -45932,6 +46086,8 @@ export namespace Prisma {
     readonly memberName: FieldRef<"InvoiceItem", 'String'>
     readonly memberPan: FieldRef<"InvoiceItem", 'String'>
     readonly taskId: FieldRef<"InvoiceItem", 'String'>
+    readonly catalogItemId: FieldRef<"InvoiceItem", 'String'>
+    readonly itemCode: FieldRef<"InvoiceItem", 'String'>
     readonly description: FieldRef<"InvoiceItem", 'String'>
     readonly sacCode: FieldRef<"InvoiceItem", 'String'>
     readonly quantity: FieldRef<"InvoiceItem", 'Float'>
@@ -46376,6 +46532,25 @@ export namespace Prisma {
   }
 
   /**
+   * InvoiceItem.catalogItem
+   */
+  export type InvoiceItem$catalogItemArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InvoiceCatalogItem
+     */
+    select?: InvoiceCatalogItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InvoiceCatalogItem
+     */
+    omit?: InvoiceCatalogItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceCatalogItemInclude<ExtArgs> | null
+    where?: InvoiceCatalogItemWhereInput
+  }
+
+  /**
    * InvoiceItem without action
    */
   export type InvoiceItemDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -46391,6 +46566,1192 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: InvoiceItemInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model InvoiceCatalogItem
+   */
+
+  export type AggregateInvoiceCatalogItem = {
+    _count: InvoiceCatalogItemCountAggregateOutputType | null
+    _avg: InvoiceCatalogItemAvgAggregateOutputType | null
+    _sum: InvoiceCatalogItemSumAggregateOutputType | null
+    _min: InvoiceCatalogItemMinAggregateOutputType | null
+    _max: InvoiceCatalogItemMaxAggregateOutputType | null
+  }
+
+  export type InvoiceCatalogItemAvgAggregateOutputType = {
+    pricePaise: number | null
+    taxRate: number | null
+  }
+
+  export type InvoiceCatalogItemSumAggregateOutputType = {
+    pricePaise: number | null
+    taxRate: number | null
+  }
+
+  export type InvoiceCatalogItemMinAggregateOutputType = {
+    id: string | null
+    itemCode: string | null
+    name: string | null
+    description: string | null
+    hsnSacCode: string | null
+    unit: string | null
+    pricePaise: number | null
+    taxRate: number | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type InvoiceCatalogItemMaxAggregateOutputType = {
+    id: string | null
+    itemCode: string | null
+    name: string | null
+    description: string | null
+    hsnSacCode: string | null
+    unit: string | null
+    pricePaise: number | null
+    taxRate: number | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type InvoiceCatalogItemCountAggregateOutputType = {
+    id: number
+    itemCode: number
+    name: number
+    description: number
+    hsnSacCode: number
+    unit: number
+    pricePaise: number
+    taxRate: number
+    isActive: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type InvoiceCatalogItemAvgAggregateInputType = {
+    pricePaise?: true
+    taxRate?: true
+  }
+
+  export type InvoiceCatalogItemSumAggregateInputType = {
+    pricePaise?: true
+    taxRate?: true
+  }
+
+  export type InvoiceCatalogItemMinAggregateInputType = {
+    id?: true
+    itemCode?: true
+    name?: true
+    description?: true
+    hsnSacCode?: true
+    unit?: true
+    pricePaise?: true
+    taxRate?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type InvoiceCatalogItemMaxAggregateInputType = {
+    id?: true
+    itemCode?: true
+    name?: true
+    description?: true
+    hsnSacCode?: true
+    unit?: true
+    pricePaise?: true
+    taxRate?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type InvoiceCatalogItemCountAggregateInputType = {
+    id?: true
+    itemCode?: true
+    name?: true
+    description?: true
+    hsnSacCode?: true
+    unit?: true
+    pricePaise?: true
+    taxRate?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type InvoiceCatalogItemAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which InvoiceCatalogItem to aggregate.
+     */
+    where?: InvoiceCatalogItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InvoiceCatalogItems to fetch.
+     */
+    orderBy?: InvoiceCatalogItemOrderByWithRelationInput | InvoiceCatalogItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: InvoiceCatalogItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InvoiceCatalogItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InvoiceCatalogItems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned InvoiceCatalogItems
+    **/
+    _count?: true | InvoiceCatalogItemCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: InvoiceCatalogItemAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: InvoiceCatalogItemSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: InvoiceCatalogItemMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: InvoiceCatalogItemMaxAggregateInputType
+  }
+
+  export type GetInvoiceCatalogItemAggregateType<T extends InvoiceCatalogItemAggregateArgs> = {
+        [P in keyof T & keyof AggregateInvoiceCatalogItem]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateInvoiceCatalogItem[P]>
+      : GetScalarType<T[P], AggregateInvoiceCatalogItem[P]>
+  }
+
+
+
+
+  export type InvoiceCatalogItemGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InvoiceCatalogItemWhereInput
+    orderBy?: InvoiceCatalogItemOrderByWithAggregationInput | InvoiceCatalogItemOrderByWithAggregationInput[]
+    by: InvoiceCatalogItemScalarFieldEnum[] | InvoiceCatalogItemScalarFieldEnum
+    having?: InvoiceCatalogItemScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: InvoiceCatalogItemCountAggregateInputType | true
+    _avg?: InvoiceCatalogItemAvgAggregateInputType
+    _sum?: InvoiceCatalogItemSumAggregateInputType
+    _min?: InvoiceCatalogItemMinAggregateInputType
+    _max?: InvoiceCatalogItemMaxAggregateInputType
+  }
+
+  export type InvoiceCatalogItemGroupByOutputType = {
+    id: string
+    itemCode: string
+    name: string
+    description: string | null
+    hsnSacCode: string | null
+    unit: string
+    pricePaise: number
+    taxRate: number
+    isActive: boolean
+    createdAt: Date
+    updatedAt: Date
+    _count: InvoiceCatalogItemCountAggregateOutputType | null
+    _avg: InvoiceCatalogItemAvgAggregateOutputType | null
+    _sum: InvoiceCatalogItemSumAggregateOutputType | null
+    _min: InvoiceCatalogItemMinAggregateOutputType | null
+    _max: InvoiceCatalogItemMaxAggregateOutputType | null
+  }
+
+  type GetInvoiceCatalogItemGroupByPayload<T extends InvoiceCatalogItemGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<InvoiceCatalogItemGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof InvoiceCatalogItemGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], InvoiceCatalogItemGroupByOutputType[P]>
+            : GetScalarType<T[P], InvoiceCatalogItemGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type InvoiceCatalogItemSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    itemCode?: boolean
+    name?: boolean
+    description?: boolean
+    hsnSacCode?: boolean
+    unit?: boolean
+    pricePaise?: boolean
+    taxRate?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    invoiceItems?: boolean | InvoiceCatalogItem$invoiceItemsArgs<ExtArgs>
+    _count?: boolean | InvoiceCatalogItemCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["invoiceCatalogItem"]>
+
+  export type InvoiceCatalogItemSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    itemCode?: boolean
+    name?: boolean
+    description?: boolean
+    hsnSacCode?: boolean
+    unit?: boolean
+    pricePaise?: boolean
+    taxRate?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["invoiceCatalogItem"]>
+
+  export type InvoiceCatalogItemSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    itemCode?: boolean
+    name?: boolean
+    description?: boolean
+    hsnSacCode?: boolean
+    unit?: boolean
+    pricePaise?: boolean
+    taxRate?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["invoiceCatalogItem"]>
+
+  export type InvoiceCatalogItemSelectScalar = {
+    id?: boolean
+    itemCode?: boolean
+    name?: boolean
+    description?: boolean
+    hsnSacCode?: boolean
+    unit?: boolean
+    pricePaise?: boolean
+    taxRate?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type InvoiceCatalogItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "itemCode" | "name" | "description" | "hsnSacCode" | "unit" | "pricePaise" | "taxRate" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["invoiceCatalogItem"]>
+  export type InvoiceCatalogItemInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    invoiceItems?: boolean | InvoiceCatalogItem$invoiceItemsArgs<ExtArgs>
+    _count?: boolean | InvoiceCatalogItemCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type InvoiceCatalogItemIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type InvoiceCatalogItemIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $InvoiceCatalogItemPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "InvoiceCatalogItem"
+    objects: {
+      invoiceItems: Prisma.$InvoiceItemPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      itemCode: string
+      name: string
+      description: string | null
+      hsnSacCode: string | null
+      unit: string
+      pricePaise: number
+      taxRate: number
+      isActive: boolean
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["invoiceCatalogItem"]>
+    composites: {}
+  }
+
+  type InvoiceCatalogItemGetPayload<S extends boolean | null | undefined | InvoiceCatalogItemDefaultArgs> = $Result.GetResult<Prisma.$InvoiceCatalogItemPayload, S>
+
+  type InvoiceCatalogItemCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<InvoiceCatalogItemFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: InvoiceCatalogItemCountAggregateInputType | true
+    }
+
+  export interface InvoiceCatalogItemDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['InvoiceCatalogItem'], meta: { name: 'InvoiceCatalogItem' } }
+    /**
+     * Find zero or one InvoiceCatalogItem that matches the filter.
+     * @param {InvoiceCatalogItemFindUniqueArgs} args - Arguments to find a InvoiceCatalogItem
+     * @example
+     * // Get one InvoiceCatalogItem
+     * const invoiceCatalogItem = await prisma.invoiceCatalogItem.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends InvoiceCatalogItemFindUniqueArgs>(args: SelectSubset<T, InvoiceCatalogItemFindUniqueArgs<ExtArgs>>): Prisma__InvoiceCatalogItemClient<$Result.GetResult<Prisma.$InvoiceCatalogItemPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one InvoiceCatalogItem that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {InvoiceCatalogItemFindUniqueOrThrowArgs} args - Arguments to find a InvoiceCatalogItem
+     * @example
+     * // Get one InvoiceCatalogItem
+     * const invoiceCatalogItem = await prisma.invoiceCatalogItem.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends InvoiceCatalogItemFindUniqueOrThrowArgs>(args: SelectSubset<T, InvoiceCatalogItemFindUniqueOrThrowArgs<ExtArgs>>): Prisma__InvoiceCatalogItemClient<$Result.GetResult<Prisma.$InvoiceCatalogItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first InvoiceCatalogItem that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InvoiceCatalogItemFindFirstArgs} args - Arguments to find a InvoiceCatalogItem
+     * @example
+     * // Get one InvoiceCatalogItem
+     * const invoiceCatalogItem = await prisma.invoiceCatalogItem.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends InvoiceCatalogItemFindFirstArgs>(args?: SelectSubset<T, InvoiceCatalogItemFindFirstArgs<ExtArgs>>): Prisma__InvoiceCatalogItemClient<$Result.GetResult<Prisma.$InvoiceCatalogItemPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first InvoiceCatalogItem that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InvoiceCatalogItemFindFirstOrThrowArgs} args - Arguments to find a InvoiceCatalogItem
+     * @example
+     * // Get one InvoiceCatalogItem
+     * const invoiceCatalogItem = await prisma.invoiceCatalogItem.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends InvoiceCatalogItemFindFirstOrThrowArgs>(args?: SelectSubset<T, InvoiceCatalogItemFindFirstOrThrowArgs<ExtArgs>>): Prisma__InvoiceCatalogItemClient<$Result.GetResult<Prisma.$InvoiceCatalogItemPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more InvoiceCatalogItems that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InvoiceCatalogItemFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all InvoiceCatalogItems
+     * const invoiceCatalogItems = await prisma.invoiceCatalogItem.findMany()
+     * 
+     * // Get first 10 InvoiceCatalogItems
+     * const invoiceCatalogItems = await prisma.invoiceCatalogItem.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const invoiceCatalogItemWithIdOnly = await prisma.invoiceCatalogItem.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends InvoiceCatalogItemFindManyArgs>(args?: SelectSubset<T, InvoiceCatalogItemFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoiceCatalogItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a InvoiceCatalogItem.
+     * @param {InvoiceCatalogItemCreateArgs} args - Arguments to create a InvoiceCatalogItem.
+     * @example
+     * // Create one InvoiceCatalogItem
+     * const InvoiceCatalogItem = await prisma.invoiceCatalogItem.create({
+     *   data: {
+     *     // ... data to create a InvoiceCatalogItem
+     *   }
+     * })
+     * 
+     */
+    create<T extends InvoiceCatalogItemCreateArgs>(args: SelectSubset<T, InvoiceCatalogItemCreateArgs<ExtArgs>>): Prisma__InvoiceCatalogItemClient<$Result.GetResult<Prisma.$InvoiceCatalogItemPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many InvoiceCatalogItems.
+     * @param {InvoiceCatalogItemCreateManyArgs} args - Arguments to create many InvoiceCatalogItems.
+     * @example
+     * // Create many InvoiceCatalogItems
+     * const invoiceCatalogItem = await prisma.invoiceCatalogItem.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends InvoiceCatalogItemCreateManyArgs>(args?: SelectSubset<T, InvoiceCatalogItemCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many InvoiceCatalogItems and returns the data saved in the database.
+     * @param {InvoiceCatalogItemCreateManyAndReturnArgs} args - Arguments to create many InvoiceCatalogItems.
+     * @example
+     * // Create many InvoiceCatalogItems
+     * const invoiceCatalogItem = await prisma.invoiceCatalogItem.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many InvoiceCatalogItems and only return the `id`
+     * const invoiceCatalogItemWithIdOnly = await prisma.invoiceCatalogItem.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends InvoiceCatalogItemCreateManyAndReturnArgs>(args?: SelectSubset<T, InvoiceCatalogItemCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoiceCatalogItemPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a InvoiceCatalogItem.
+     * @param {InvoiceCatalogItemDeleteArgs} args - Arguments to delete one InvoiceCatalogItem.
+     * @example
+     * // Delete one InvoiceCatalogItem
+     * const InvoiceCatalogItem = await prisma.invoiceCatalogItem.delete({
+     *   where: {
+     *     // ... filter to delete one InvoiceCatalogItem
+     *   }
+     * })
+     * 
+     */
+    delete<T extends InvoiceCatalogItemDeleteArgs>(args: SelectSubset<T, InvoiceCatalogItemDeleteArgs<ExtArgs>>): Prisma__InvoiceCatalogItemClient<$Result.GetResult<Prisma.$InvoiceCatalogItemPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one InvoiceCatalogItem.
+     * @param {InvoiceCatalogItemUpdateArgs} args - Arguments to update one InvoiceCatalogItem.
+     * @example
+     * // Update one InvoiceCatalogItem
+     * const invoiceCatalogItem = await prisma.invoiceCatalogItem.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends InvoiceCatalogItemUpdateArgs>(args: SelectSubset<T, InvoiceCatalogItemUpdateArgs<ExtArgs>>): Prisma__InvoiceCatalogItemClient<$Result.GetResult<Prisma.$InvoiceCatalogItemPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more InvoiceCatalogItems.
+     * @param {InvoiceCatalogItemDeleteManyArgs} args - Arguments to filter InvoiceCatalogItems to delete.
+     * @example
+     * // Delete a few InvoiceCatalogItems
+     * const { count } = await prisma.invoiceCatalogItem.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends InvoiceCatalogItemDeleteManyArgs>(args?: SelectSubset<T, InvoiceCatalogItemDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more InvoiceCatalogItems.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InvoiceCatalogItemUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many InvoiceCatalogItems
+     * const invoiceCatalogItem = await prisma.invoiceCatalogItem.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends InvoiceCatalogItemUpdateManyArgs>(args: SelectSubset<T, InvoiceCatalogItemUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more InvoiceCatalogItems and returns the data updated in the database.
+     * @param {InvoiceCatalogItemUpdateManyAndReturnArgs} args - Arguments to update many InvoiceCatalogItems.
+     * @example
+     * // Update many InvoiceCatalogItems
+     * const invoiceCatalogItem = await prisma.invoiceCatalogItem.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more InvoiceCatalogItems and only return the `id`
+     * const invoiceCatalogItemWithIdOnly = await prisma.invoiceCatalogItem.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends InvoiceCatalogItemUpdateManyAndReturnArgs>(args: SelectSubset<T, InvoiceCatalogItemUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoiceCatalogItemPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one InvoiceCatalogItem.
+     * @param {InvoiceCatalogItemUpsertArgs} args - Arguments to update or create a InvoiceCatalogItem.
+     * @example
+     * // Update or create a InvoiceCatalogItem
+     * const invoiceCatalogItem = await prisma.invoiceCatalogItem.upsert({
+     *   create: {
+     *     // ... data to create a InvoiceCatalogItem
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the InvoiceCatalogItem we want to update
+     *   }
+     * })
+     */
+    upsert<T extends InvoiceCatalogItemUpsertArgs>(args: SelectSubset<T, InvoiceCatalogItemUpsertArgs<ExtArgs>>): Prisma__InvoiceCatalogItemClient<$Result.GetResult<Prisma.$InvoiceCatalogItemPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of InvoiceCatalogItems.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InvoiceCatalogItemCountArgs} args - Arguments to filter InvoiceCatalogItems to count.
+     * @example
+     * // Count the number of InvoiceCatalogItems
+     * const count = await prisma.invoiceCatalogItem.count({
+     *   where: {
+     *     // ... the filter for the InvoiceCatalogItems we want to count
+     *   }
+     * })
+    **/
+    count<T extends InvoiceCatalogItemCountArgs>(
+      args?: Subset<T, InvoiceCatalogItemCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], InvoiceCatalogItemCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a InvoiceCatalogItem.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InvoiceCatalogItemAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends InvoiceCatalogItemAggregateArgs>(args: Subset<T, InvoiceCatalogItemAggregateArgs>): Prisma.PrismaPromise<GetInvoiceCatalogItemAggregateType<T>>
+
+    /**
+     * Group by InvoiceCatalogItem.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InvoiceCatalogItemGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends InvoiceCatalogItemGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: InvoiceCatalogItemGroupByArgs['orderBy'] }
+        : { orderBy?: InvoiceCatalogItemGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, InvoiceCatalogItemGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetInvoiceCatalogItemGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the InvoiceCatalogItem model
+   */
+  readonly fields: InvoiceCatalogItemFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for InvoiceCatalogItem.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__InvoiceCatalogItemClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    invoiceItems<T extends InvoiceCatalogItem$invoiceItemsArgs<ExtArgs> = {}>(args?: Subset<T, InvoiceCatalogItem$invoiceItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoiceItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the InvoiceCatalogItem model
+   */
+  interface InvoiceCatalogItemFieldRefs {
+    readonly id: FieldRef<"InvoiceCatalogItem", 'String'>
+    readonly itemCode: FieldRef<"InvoiceCatalogItem", 'String'>
+    readonly name: FieldRef<"InvoiceCatalogItem", 'String'>
+    readonly description: FieldRef<"InvoiceCatalogItem", 'String'>
+    readonly hsnSacCode: FieldRef<"InvoiceCatalogItem", 'String'>
+    readonly unit: FieldRef<"InvoiceCatalogItem", 'String'>
+    readonly pricePaise: FieldRef<"InvoiceCatalogItem", 'Int'>
+    readonly taxRate: FieldRef<"InvoiceCatalogItem", 'Float'>
+    readonly isActive: FieldRef<"InvoiceCatalogItem", 'Boolean'>
+    readonly createdAt: FieldRef<"InvoiceCatalogItem", 'DateTime'>
+    readonly updatedAt: FieldRef<"InvoiceCatalogItem", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * InvoiceCatalogItem findUnique
+   */
+  export type InvoiceCatalogItemFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InvoiceCatalogItem
+     */
+    select?: InvoiceCatalogItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InvoiceCatalogItem
+     */
+    omit?: InvoiceCatalogItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceCatalogItemInclude<ExtArgs> | null
+    /**
+     * Filter, which InvoiceCatalogItem to fetch.
+     */
+    where: InvoiceCatalogItemWhereUniqueInput
+  }
+
+  /**
+   * InvoiceCatalogItem findUniqueOrThrow
+   */
+  export type InvoiceCatalogItemFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InvoiceCatalogItem
+     */
+    select?: InvoiceCatalogItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InvoiceCatalogItem
+     */
+    omit?: InvoiceCatalogItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceCatalogItemInclude<ExtArgs> | null
+    /**
+     * Filter, which InvoiceCatalogItem to fetch.
+     */
+    where: InvoiceCatalogItemWhereUniqueInput
+  }
+
+  /**
+   * InvoiceCatalogItem findFirst
+   */
+  export type InvoiceCatalogItemFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InvoiceCatalogItem
+     */
+    select?: InvoiceCatalogItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InvoiceCatalogItem
+     */
+    omit?: InvoiceCatalogItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceCatalogItemInclude<ExtArgs> | null
+    /**
+     * Filter, which InvoiceCatalogItem to fetch.
+     */
+    where?: InvoiceCatalogItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InvoiceCatalogItems to fetch.
+     */
+    orderBy?: InvoiceCatalogItemOrderByWithRelationInput | InvoiceCatalogItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for InvoiceCatalogItems.
+     */
+    cursor?: InvoiceCatalogItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InvoiceCatalogItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InvoiceCatalogItems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of InvoiceCatalogItems.
+     */
+    distinct?: InvoiceCatalogItemScalarFieldEnum | InvoiceCatalogItemScalarFieldEnum[]
+  }
+
+  /**
+   * InvoiceCatalogItem findFirstOrThrow
+   */
+  export type InvoiceCatalogItemFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InvoiceCatalogItem
+     */
+    select?: InvoiceCatalogItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InvoiceCatalogItem
+     */
+    omit?: InvoiceCatalogItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceCatalogItemInclude<ExtArgs> | null
+    /**
+     * Filter, which InvoiceCatalogItem to fetch.
+     */
+    where?: InvoiceCatalogItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InvoiceCatalogItems to fetch.
+     */
+    orderBy?: InvoiceCatalogItemOrderByWithRelationInput | InvoiceCatalogItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for InvoiceCatalogItems.
+     */
+    cursor?: InvoiceCatalogItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InvoiceCatalogItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InvoiceCatalogItems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of InvoiceCatalogItems.
+     */
+    distinct?: InvoiceCatalogItemScalarFieldEnum | InvoiceCatalogItemScalarFieldEnum[]
+  }
+
+  /**
+   * InvoiceCatalogItem findMany
+   */
+  export type InvoiceCatalogItemFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InvoiceCatalogItem
+     */
+    select?: InvoiceCatalogItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InvoiceCatalogItem
+     */
+    omit?: InvoiceCatalogItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceCatalogItemInclude<ExtArgs> | null
+    /**
+     * Filter, which InvoiceCatalogItems to fetch.
+     */
+    where?: InvoiceCatalogItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InvoiceCatalogItems to fetch.
+     */
+    orderBy?: InvoiceCatalogItemOrderByWithRelationInput | InvoiceCatalogItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing InvoiceCatalogItems.
+     */
+    cursor?: InvoiceCatalogItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InvoiceCatalogItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InvoiceCatalogItems.
+     */
+    skip?: number
+    distinct?: InvoiceCatalogItemScalarFieldEnum | InvoiceCatalogItemScalarFieldEnum[]
+  }
+
+  /**
+   * InvoiceCatalogItem create
+   */
+  export type InvoiceCatalogItemCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InvoiceCatalogItem
+     */
+    select?: InvoiceCatalogItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InvoiceCatalogItem
+     */
+    omit?: InvoiceCatalogItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceCatalogItemInclude<ExtArgs> | null
+    /**
+     * The data needed to create a InvoiceCatalogItem.
+     */
+    data: XOR<InvoiceCatalogItemCreateInput, InvoiceCatalogItemUncheckedCreateInput>
+  }
+
+  /**
+   * InvoiceCatalogItem createMany
+   */
+  export type InvoiceCatalogItemCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many InvoiceCatalogItems.
+     */
+    data: InvoiceCatalogItemCreateManyInput | InvoiceCatalogItemCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * InvoiceCatalogItem createManyAndReturn
+   */
+  export type InvoiceCatalogItemCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InvoiceCatalogItem
+     */
+    select?: InvoiceCatalogItemSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the InvoiceCatalogItem
+     */
+    omit?: InvoiceCatalogItemOmit<ExtArgs> | null
+    /**
+     * The data used to create many InvoiceCatalogItems.
+     */
+    data: InvoiceCatalogItemCreateManyInput | InvoiceCatalogItemCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * InvoiceCatalogItem update
+   */
+  export type InvoiceCatalogItemUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InvoiceCatalogItem
+     */
+    select?: InvoiceCatalogItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InvoiceCatalogItem
+     */
+    omit?: InvoiceCatalogItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceCatalogItemInclude<ExtArgs> | null
+    /**
+     * The data needed to update a InvoiceCatalogItem.
+     */
+    data: XOR<InvoiceCatalogItemUpdateInput, InvoiceCatalogItemUncheckedUpdateInput>
+    /**
+     * Choose, which InvoiceCatalogItem to update.
+     */
+    where: InvoiceCatalogItemWhereUniqueInput
+  }
+
+  /**
+   * InvoiceCatalogItem updateMany
+   */
+  export type InvoiceCatalogItemUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update InvoiceCatalogItems.
+     */
+    data: XOR<InvoiceCatalogItemUpdateManyMutationInput, InvoiceCatalogItemUncheckedUpdateManyInput>
+    /**
+     * Filter which InvoiceCatalogItems to update
+     */
+    where?: InvoiceCatalogItemWhereInput
+    /**
+     * Limit how many InvoiceCatalogItems to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * InvoiceCatalogItem updateManyAndReturn
+   */
+  export type InvoiceCatalogItemUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InvoiceCatalogItem
+     */
+    select?: InvoiceCatalogItemSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the InvoiceCatalogItem
+     */
+    omit?: InvoiceCatalogItemOmit<ExtArgs> | null
+    /**
+     * The data used to update InvoiceCatalogItems.
+     */
+    data: XOR<InvoiceCatalogItemUpdateManyMutationInput, InvoiceCatalogItemUncheckedUpdateManyInput>
+    /**
+     * Filter which InvoiceCatalogItems to update
+     */
+    where?: InvoiceCatalogItemWhereInput
+    /**
+     * Limit how many InvoiceCatalogItems to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * InvoiceCatalogItem upsert
+   */
+  export type InvoiceCatalogItemUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InvoiceCatalogItem
+     */
+    select?: InvoiceCatalogItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InvoiceCatalogItem
+     */
+    omit?: InvoiceCatalogItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceCatalogItemInclude<ExtArgs> | null
+    /**
+     * The filter to search for the InvoiceCatalogItem to update in case it exists.
+     */
+    where: InvoiceCatalogItemWhereUniqueInput
+    /**
+     * In case the InvoiceCatalogItem found by the `where` argument doesn't exist, create a new InvoiceCatalogItem with this data.
+     */
+    create: XOR<InvoiceCatalogItemCreateInput, InvoiceCatalogItemUncheckedCreateInput>
+    /**
+     * In case the InvoiceCatalogItem was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<InvoiceCatalogItemUpdateInput, InvoiceCatalogItemUncheckedUpdateInput>
+  }
+
+  /**
+   * InvoiceCatalogItem delete
+   */
+  export type InvoiceCatalogItemDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InvoiceCatalogItem
+     */
+    select?: InvoiceCatalogItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InvoiceCatalogItem
+     */
+    omit?: InvoiceCatalogItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceCatalogItemInclude<ExtArgs> | null
+    /**
+     * Filter which InvoiceCatalogItem to delete.
+     */
+    where: InvoiceCatalogItemWhereUniqueInput
+  }
+
+  /**
+   * InvoiceCatalogItem deleteMany
+   */
+  export type InvoiceCatalogItemDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which InvoiceCatalogItems to delete
+     */
+    where?: InvoiceCatalogItemWhereInput
+    /**
+     * Limit how many InvoiceCatalogItems to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * InvoiceCatalogItem.invoiceItems
+   */
+  export type InvoiceCatalogItem$invoiceItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InvoiceItem
+     */
+    select?: InvoiceItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InvoiceItem
+     */
+    omit?: InvoiceItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceItemInclude<ExtArgs> | null
+    where?: InvoiceItemWhereInput
+    orderBy?: InvoiceItemOrderByWithRelationInput | InvoiceItemOrderByWithRelationInput[]
+    cursor?: InvoiceItemWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: InvoiceItemScalarFieldEnum | InvoiceItemScalarFieldEnum[]
+  }
+
+  /**
+   * InvoiceCatalogItem without action
+   */
+  export type InvoiceCatalogItemDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InvoiceCatalogItem
+     */
+    select?: InvoiceCatalogItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InvoiceCatalogItem
+     */
+    omit?: InvoiceCatalogItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceCatalogItemInclude<ExtArgs> | null
   }
 
 
@@ -56592,6 +57953,8 @@ export namespace Prisma {
     memberName: 'memberName',
     memberPan: 'memberPan',
     taskId: 'taskId',
+    catalogItemId: 'catalogItemId',
+    itemCode: 'itemCode',
     description: 'description',
     sacCode: 'sacCode',
     quantity: 'quantity',
@@ -56605,6 +57968,23 @@ export namespace Prisma {
   };
 
   export type InvoiceItemScalarFieldEnum = (typeof InvoiceItemScalarFieldEnum)[keyof typeof InvoiceItemScalarFieldEnum]
+
+
+  export const InvoiceCatalogItemScalarFieldEnum: {
+    id: 'id',
+    itemCode: 'itemCode',
+    name: 'name',
+    description: 'description',
+    hsnSacCode: 'hsnSacCode',
+    unit: 'unit',
+    pricePaise: 'pricePaise',
+    taxRate: 'taxRate',
+    isActive: 'isActive',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type InvoiceCatalogItemScalarFieldEnum = (typeof InvoiceCatalogItemScalarFieldEnum)[keyof typeof InvoiceCatalogItemScalarFieldEnum]
 
 
   export const InvoicePaymentScalarFieldEnum: {
@@ -60064,6 +61444,8 @@ export namespace Prisma {
     memberName?: StringNullableFilter<"InvoiceItem"> | string | null
     memberPan?: StringNullableFilter<"InvoiceItem"> | string | null
     taskId?: StringNullableFilter<"InvoiceItem"> | string | null
+    catalogItemId?: StringNullableFilter<"InvoiceItem"> | string | null
+    itemCode?: StringNullableFilter<"InvoiceItem"> | string | null
     description?: StringFilter<"InvoiceItem"> | string
     sacCode?: StringNullableFilter<"InvoiceItem"> | string | null
     quantity?: FloatFilter<"InvoiceItem"> | number
@@ -60077,6 +61459,7 @@ export namespace Prisma {
     invoice?: XOR<InvoiceScalarRelationFilter, InvoiceWhereInput>
     client?: XOR<ClientNullableScalarRelationFilter, ClientWhereInput> | null
     task?: XOR<TaskNullableScalarRelationFilter, TaskWhereInput> | null
+    catalogItem?: XOR<InvoiceCatalogItemNullableScalarRelationFilter, InvoiceCatalogItemWhereInput> | null
   }
 
   export type InvoiceItemOrderByWithRelationInput = {
@@ -60086,6 +61469,8 @@ export namespace Prisma {
     memberName?: SortOrderInput | SortOrder
     memberPan?: SortOrderInput | SortOrder
     taskId?: SortOrderInput | SortOrder
+    catalogItemId?: SortOrderInput | SortOrder
+    itemCode?: SortOrderInput | SortOrder
     description?: SortOrder
     sacCode?: SortOrderInput | SortOrder
     quantity?: SortOrder
@@ -60099,6 +61484,7 @@ export namespace Prisma {
     invoice?: InvoiceOrderByWithRelationInput
     client?: ClientOrderByWithRelationInput
     task?: TaskOrderByWithRelationInput
+    catalogItem?: InvoiceCatalogItemOrderByWithRelationInput
   }
 
   export type InvoiceItemWhereUniqueInput = Prisma.AtLeast<{
@@ -60111,6 +61497,8 @@ export namespace Prisma {
     memberName?: StringNullableFilter<"InvoiceItem"> | string | null
     memberPan?: StringNullableFilter<"InvoiceItem"> | string | null
     taskId?: StringNullableFilter<"InvoiceItem"> | string | null
+    catalogItemId?: StringNullableFilter<"InvoiceItem"> | string | null
+    itemCode?: StringNullableFilter<"InvoiceItem"> | string | null
     description?: StringFilter<"InvoiceItem"> | string
     sacCode?: StringNullableFilter<"InvoiceItem"> | string | null
     quantity?: FloatFilter<"InvoiceItem"> | number
@@ -60124,6 +61512,7 @@ export namespace Prisma {
     invoice?: XOR<InvoiceScalarRelationFilter, InvoiceWhereInput>
     client?: XOR<ClientNullableScalarRelationFilter, ClientWhereInput> | null
     task?: XOR<TaskNullableScalarRelationFilter, TaskWhereInput> | null
+    catalogItem?: XOR<InvoiceCatalogItemNullableScalarRelationFilter, InvoiceCatalogItemWhereInput> | null
   }, "id">
 
   export type InvoiceItemOrderByWithAggregationInput = {
@@ -60133,6 +61522,8 @@ export namespace Prisma {
     memberName?: SortOrderInput | SortOrder
     memberPan?: SortOrderInput | SortOrder
     taskId?: SortOrderInput | SortOrder
+    catalogItemId?: SortOrderInput | SortOrder
+    itemCode?: SortOrderInput | SortOrder
     description?: SortOrder
     sacCode?: SortOrderInput | SortOrder
     quantity?: SortOrder
@@ -60160,6 +61551,8 @@ export namespace Prisma {
     memberName?: StringNullableWithAggregatesFilter<"InvoiceItem"> | string | null
     memberPan?: StringNullableWithAggregatesFilter<"InvoiceItem"> | string | null
     taskId?: StringNullableWithAggregatesFilter<"InvoiceItem"> | string | null
+    catalogItemId?: StringNullableWithAggregatesFilter<"InvoiceItem"> | string | null
+    itemCode?: StringNullableWithAggregatesFilter<"InvoiceItem"> | string | null
     description?: StringWithAggregatesFilter<"InvoiceItem"> | string
     sacCode?: StringNullableWithAggregatesFilter<"InvoiceItem"> | string | null
     quantity?: FloatWithAggregatesFilter<"InvoiceItem"> | number
@@ -60170,6 +61563,93 @@ export namespace Prisma {
     taxPaise?: IntWithAggregatesFilter<"InvoiceItem"> | number
     totalPaise?: IntWithAggregatesFilter<"InvoiceItem"> | number
     createdAt?: DateTimeWithAggregatesFilter<"InvoiceItem"> | Date | string
+  }
+
+  export type InvoiceCatalogItemWhereInput = {
+    AND?: InvoiceCatalogItemWhereInput | InvoiceCatalogItemWhereInput[]
+    OR?: InvoiceCatalogItemWhereInput[]
+    NOT?: InvoiceCatalogItemWhereInput | InvoiceCatalogItemWhereInput[]
+    id?: StringFilter<"InvoiceCatalogItem"> | string
+    itemCode?: StringFilter<"InvoiceCatalogItem"> | string
+    name?: StringFilter<"InvoiceCatalogItem"> | string
+    description?: StringNullableFilter<"InvoiceCatalogItem"> | string | null
+    hsnSacCode?: StringNullableFilter<"InvoiceCatalogItem"> | string | null
+    unit?: StringFilter<"InvoiceCatalogItem"> | string
+    pricePaise?: IntFilter<"InvoiceCatalogItem"> | number
+    taxRate?: FloatFilter<"InvoiceCatalogItem"> | number
+    isActive?: BoolFilter<"InvoiceCatalogItem"> | boolean
+    createdAt?: DateTimeFilter<"InvoiceCatalogItem"> | Date | string
+    updatedAt?: DateTimeFilter<"InvoiceCatalogItem"> | Date | string
+    invoiceItems?: InvoiceItemListRelationFilter
+  }
+
+  export type InvoiceCatalogItemOrderByWithRelationInput = {
+    id?: SortOrder
+    itemCode?: SortOrder
+    name?: SortOrder
+    description?: SortOrderInput | SortOrder
+    hsnSacCode?: SortOrderInput | SortOrder
+    unit?: SortOrder
+    pricePaise?: SortOrder
+    taxRate?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    invoiceItems?: InvoiceItemOrderByRelationAggregateInput
+  }
+
+  export type InvoiceCatalogItemWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    itemCode?: string
+    AND?: InvoiceCatalogItemWhereInput | InvoiceCatalogItemWhereInput[]
+    OR?: InvoiceCatalogItemWhereInput[]
+    NOT?: InvoiceCatalogItemWhereInput | InvoiceCatalogItemWhereInput[]
+    name?: StringFilter<"InvoiceCatalogItem"> | string
+    description?: StringNullableFilter<"InvoiceCatalogItem"> | string | null
+    hsnSacCode?: StringNullableFilter<"InvoiceCatalogItem"> | string | null
+    unit?: StringFilter<"InvoiceCatalogItem"> | string
+    pricePaise?: IntFilter<"InvoiceCatalogItem"> | number
+    taxRate?: FloatFilter<"InvoiceCatalogItem"> | number
+    isActive?: BoolFilter<"InvoiceCatalogItem"> | boolean
+    createdAt?: DateTimeFilter<"InvoiceCatalogItem"> | Date | string
+    updatedAt?: DateTimeFilter<"InvoiceCatalogItem"> | Date | string
+    invoiceItems?: InvoiceItemListRelationFilter
+  }, "id" | "itemCode">
+
+  export type InvoiceCatalogItemOrderByWithAggregationInput = {
+    id?: SortOrder
+    itemCode?: SortOrder
+    name?: SortOrder
+    description?: SortOrderInput | SortOrder
+    hsnSacCode?: SortOrderInput | SortOrder
+    unit?: SortOrder
+    pricePaise?: SortOrder
+    taxRate?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: InvoiceCatalogItemCountOrderByAggregateInput
+    _avg?: InvoiceCatalogItemAvgOrderByAggregateInput
+    _max?: InvoiceCatalogItemMaxOrderByAggregateInput
+    _min?: InvoiceCatalogItemMinOrderByAggregateInput
+    _sum?: InvoiceCatalogItemSumOrderByAggregateInput
+  }
+
+  export type InvoiceCatalogItemScalarWhereWithAggregatesInput = {
+    AND?: InvoiceCatalogItemScalarWhereWithAggregatesInput | InvoiceCatalogItemScalarWhereWithAggregatesInput[]
+    OR?: InvoiceCatalogItemScalarWhereWithAggregatesInput[]
+    NOT?: InvoiceCatalogItemScalarWhereWithAggregatesInput | InvoiceCatalogItemScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"InvoiceCatalogItem"> | string
+    itemCode?: StringWithAggregatesFilter<"InvoiceCatalogItem"> | string
+    name?: StringWithAggregatesFilter<"InvoiceCatalogItem"> | string
+    description?: StringNullableWithAggregatesFilter<"InvoiceCatalogItem"> | string | null
+    hsnSacCode?: StringNullableWithAggregatesFilter<"InvoiceCatalogItem"> | string | null
+    unit?: StringWithAggregatesFilter<"InvoiceCatalogItem"> | string
+    pricePaise?: IntWithAggregatesFilter<"InvoiceCatalogItem"> | number
+    taxRate?: FloatWithAggregatesFilter<"InvoiceCatalogItem"> | number
+    isActive?: BoolWithAggregatesFilter<"InvoiceCatalogItem"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"InvoiceCatalogItem"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"InvoiceCatalogItem"> | Date | string
   }
 
   export type InvoicePaymentWhereInput = {
@@ -64269,6 +65749,7 @@ export namespace Prisma {
     id?: string
     memberName?: string | null
     memberPan?: string | null
+    itemCode?: string | null
     description: string
     sacCode?: string | null
     quantity?: number
@@ -64282,6 +65763,7 @@ export namespace Prisma {
     invoice: InvoiceCreateNestedOneWithoutItemsInput
     client?: ClientCreateNestedOneWithoutInvoiceItemsInput
     task?: TaskCreateNestedOneWithoutInvoiceItemsInput
+    catalogItem?: InvoiceCatalogItemCreateNestedOneWithoutInvoiceItemsInput
   }
 
   export type InvoiceItemUncheckedCreateInput = {
@@ -64291,6 +65773,8 @@ export namespace Prisma {
     memberName?: string | null
     memberPan?: string | null
     taskId?: string | null
+    catalogItemId?: string | null
+    itemCode?: string | null
     description: string
     sacCode?: string | null
     quantity?: number
@@ -64307,6 +65791,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     memberName?: NullableStringFieldUpdateOperationsInput | string | null
     memberPan?: NullableStringFieldUpdateOperationsInput | string | null
+    itemCode?: NullableStringFieldUpdateOperationsInput | string | null
     description?: StringFieldUpdateOperationsInput | string
     sacCode?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: FloatFieldUpdateOperationsInput | number
@@ -64320,6 +65805,7 @@ export namespace Prisma {
     invoice?: InvoiceUpdateOneRequiredWithoutItemsNestedInput
     client?: ClientUpdateOneWithoutInvoiceItemsNestedInput
     task?: TaskUpdateOneWithoutInvoiceItemsNestedInput
+    catalogItem?: InvoiceCatalogItemUpdateOneWithoutInvoiceItemsNestedInput
   }
 
   export type InvoiceItemUncheckedUpdateInput = {
@@ -64329,6 +65815,8 @@ export namespace Prisma {
     memberName?: NullableStringFieldUpdateOperationsInput | string | null
     memberPan?: NullableStringFieldUpdateOperationsInput | string | null
     taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogItemId?: NullableStringFieldUpdateOperationsInput | string | null
+    itemCode?: NullableStringFieldUpdateOperationsInput | string | null
     description?: StringFieldUpdateOperationsInput | string
     sacCode?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: FloatFieldUpdateOperationsInput | number
@@ -64348,6 +65836,8 @@ export namespace Prisma {
     memberName?: string | null
     memberPan?: string | null
     taskId?: string | null
+    catalogItemId?: string | null
+    itemCode?: string | null
     description: string
     sacCode?: string | null
     quantity?: number
@@ -64364,6 +65854,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     memberName?: NullableStringFieldUpdateOperationsInput | string | null
     memberPan?: NullableStringFieldUpdateOperationsInput | string | null
+    itemCode?: NullableStringFieldUpdateOperationsInput | string | null
     description?: StringFieldUpdateOperationsInput | string
     sacCode?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: FloatFieldUpdateOperationsInput | number
@@ -64383,6 +65874,8 @@ export namespace Prisma {
     memberName?: NullableStringFieldUpdateOperationsInput | string | null
     memberPan?: NullableStringFieldUpdateOperationsInput | string | null
     taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogItemId?: NullableStringFieldUpdateOperationsInput | string | null
+    itemCode?: NullableStringFieldUpdateOperationsInput | string | null
     description?: StringFieldUpdateOperationsInput | string
     sacCode?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: FloatFieldUpdateOperationsInput | number
@@ -64393,6 +65886,108 @@ export namespace Prisma {
     taxPaise?: IntFieldUpdateOperationsInput | number
     totalPaise?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InvoiceCatalogItemCreateInput = {
+    id?: string
+    itemCode: string
+    name: string
+    description?: string | null
+    hsnSacCode?: string | null
+    unit?: string
+    pricePaise?: number
+    taxRate?: number
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    invoiceItems?: InvoiceItemCreateNestedManyWithoutCatalogItemInput
+  }
+
+  export type InvoiceCatalogItemUncheckedCreateInput = {
+    id?: string
+    itemCode: string
+    name: string
+    description?: string | null
+    hsnSacCode?: string | null
+    unit?: string
+    pricePaise?: number
+    taxRate?: number
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    invoiceItems?: InvoiceItemUncheckedCreateNestedManyWithoutCatalogItemInput
+  }
+
+  export type InvoiceCatalogItemUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    itemCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    hsnSacCode?: NullableStringFieldUpdateOperationsInput | string | null
+    unit?: StringFieldUpdateOperationsInput | string
+    pricePaise?: IntFieldUpdateOperationsInput | number
+    taxRate?: FloatFieldUpdateOperationsInput | number
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    invoiceItems?: InvoiceItemUpdateManyWithoutCatalogItemNestedInput
+  }
+
+  export type InvoiceCatalogItemUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    itemCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    hsnSacCode?: NullableStringFieldUpdateOperationsInput | string | null
+    unit?: StringFieldUpdateOperationsInput | string
+    pricePaise?: IntFieldUpdateOperationsInput | number
+    taxRate?: FloatFieldUpdateOperationsInput | number
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    invoiceItems?: InvoiceItemUncheckedUpdateManyWithoutCatalogItemNestedInput
+  }
+
+  export type InvoiceCatalogItemCreateManyInput = {
+    id?: string
+    itemCode: string
+    name: string
+    description?: string | null
+    hsnSacCode?: string | null
+    unit?: string
+    pricePaise?: number
+    taxRate?: number
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type InvoiceCatalogItemUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    itemCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    hsnSacCode?: NullableStringFieldUpdateOperationsInput | string | null
+    unit?: StringFieldUpdateOperationsInput | string
+    pricePaise?: IntFieldUpdateOperationsInput | number
+    taxRate?: FloatFieldUpdateOperationsInput | number
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InvoiceCatalogItemUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    itemCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    hsnSacCode?: NullableStringFieldUpdateOperationsInput | string | null
+    unit?: StringFieldUpdateOperationsInput | string
+    pricePaise?: IntFieldUpdateOperationsInput | number
+    taxRate?: FloatFieldUpdateOperationsInput | number
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type InvoicePaymentCreateInput = {
@@ -67796,6 +69391,11 @@ export namespace Prisma {
     isNot?: InvoiceWhereInput
   }
 
+  export type InvoiceCatalogItemNullableScalarRelationFilter = {
+    is?: InvoiceCatalogItemWhereInput | null
+    isNot?: InvoiceCatalogItemWhereInput | null
+  }
+
   export type InvoiceItemCountOrderByAggregateInput = {
     id?: SortOrder
     invoiceId?: SortOrder
@@ -67803,6 +69403,8 @@ export namespace Prisma {
     memberName?: SortOrder
     memberPan?: SortOrder
     taskId?: SortOrder
+    catalogItemId?: SortOrder
+    itemCode?: SortOrder
     description?: SortOrder
     sacCode?: SortOrder
     quantity?: SortOrder
@@ -67832,6 +69434,8 @@ export namespace Prisma {
     memberName?: SortOrder
     memberPan?: SortOrder
     taskId?: SortOrder
+    catalogItemId?: SortOrder
+    itemCode?: SortOrder
     description?: SortOrder
     sacCode?: SortOrder
     quantity?: SortOrder
@@ -67851,6 +69455,8 @@ export namespace Prisma {
     memberName?: SortOrder
     memberPan?: SortOrder
     taskId?: SortOrder
+    catalogItemId?: SortOrder
+    itemCode?: SortOrder
     description?: SortOrder
     sacCode?: SortOrder
     quantity?: SortOrder
@@ -67871,6 +69477,58 @@ export namespace Prisma {
     taxablePaise?: SortOrder
     taxPaise?: SortOrder
     totalPaise?: SortOrder
+  }
+
+  export type InvoiceCatalogItemCountOrderByAggregateInput = {
+    id?: SortOrder
+    itemCode?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    hsnSacCode?: SortOrder
+    unit?: SortOrder
+    pricePaise?: SortOrder
+    taxRate?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type InvoiceCatalogItemAvgOrderByAggregateInput = {
+    pricePaise?: SortOrder
+    taxRate?: SortOrder
+  }
+
+  export type InvoiceCatalogItemMaxOrderByAggregateInput = {
+    id?: SortOrder
+    itemCode?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    hsnSacCode?: SortOrder
+    unit?: SortOrder
+    pricePaise?: SortOrder
+    taxRate?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type InvoiceCatalogItemMinOrderByAggregateInput = {
+    id?: SortOrder
+    itemCode?: SortOrder
+    name?: SortOrder
+    description?: SortOrder
+    hsnSacCode?: SortOrder
+    unit?: SortOrder
+    pricePaise?: SortOrder
+    taxRate?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type InvoiceCatalogItemSumOrderByAggregateInput = {
+    pricePaise?: SortOrder
+    taxRate?: SortOrder
   }
 
   export type EnumInvoicePaymentMethodFilter<$PrismaModel = never> = {
@@ -70512,6 +72170,12 @@ export namespace Prisma {
     connect?: TaskWhereUniqueInput
   }
 
+  export type InvoiceCatalogItemCreateNestedOneWithoutInvoiceItemsInput = {
+    create?: XOR<InvoiceCatalogItemCreateWithoutInvoiceItemsInput, InvoiceCatalogItemUncheckedCreateWithoutInvoiceItemsInput>
+    connectOrCreate?: InvoiceCatalogItemCreateOrConnectWithoutInvoiceItemsInput
+    connect?: InvoiceCatalogItemWhereUniqueInput
+  }
+
   export type InvoiceUpdateOneRequiredWithoutItemsNestedInput = {
     create?: XOR<InvoiceCreateWithoutItemsInput, InvoiceUncheckedCreateWithoutItemsInput>
     connectOrCreate?: InvoiceCreateOrConnectWithoutItemsInput
@@ -70538,6 +72202,58 @@ export namespace Prisma {
     delete?: TaskWhereInput | boolean
     connect?: TaskWhereUniqueInput
     update?: XOR<XOR<TaskUpdateToOneWithWhereWithoutInvoiceItemsInput, TaskUpdateWithoutInvoiceItemsInput>, TaskUncheckedUpdateWithoutInvoiceItemsInput>
+  }
+
+  export type InvoiceCatalogItemUpdateOneWithoutInvoiceItemsNestedInput = {
+    create?: XOR<InvoiceCatalogItemCreateWithoutInvoiceItemsInput, InvoiceCatalogItemUncheckedCreateWithoutInvoiceItemsInput>
+    connectOrCreate?: InvoiceCatalogItemCreateOrConnectWithoutInvoiceItemsInput
+    upsert?: InvoiceCatalogItemUpsertWithoutInvoiceItemsInput
+    disconnect?: InvoiceCatalogItemWhereInput | boolean
+    delete?: InvoiceCatalogItemWhereInput | boolean
+    connect?: InvoiceCatalogItemWhereUniqueInput
+    update?: XOR<XOR<InvoiceCatalogItemUpdateToOneWithWhereWithoutInvoiceItemsInput, InvoiceCatalogItemUpdateWithoutInvoiceItemsInput>, InvoiceCatalogItemUncheckedUpdateWithoutInvoiceItemsInput>
+  }
+
+  export type InvoiceItemCreateNestedManyWithoutCatalogItemInput = {
+    create?: XOR<InvoiceItemCreateWithoutCatalogItemInput, InvoiceItemUncheckedCreateWithoutCatalogItemInput> | InvoiceItemCreateWithoutCatalogItemInput[] | InvoiceItemUncheckedCreateWithoutCatalogItemInput[]
+    connectOrCreate?: InvoiceItemCreateOrConnectWithoutCatalogItemInput | InvoiceItemCreateOrConnectWithoutCatalogItemInput[]
+    createMany?: InvoiceItemCreateManyCatalogItemInputEnvelope
+    connect?: InvoiceItemWhereUniqueInput | InvoiceItemWhereUniqueInput[]
+  }
+
+  export type InvoiceItemUncheckedCreateNestedManyWithoutCatalogItemInput = {
+    create?: XOR<InvoiceItemCreateWithoutCatalogItemInput, InvoiceItemUncheckedCreateWithoutCatalogItemInput> | InvoiceItemCreateWithoutCatalogItemInput[] | InvoiceItemUncheckedCreateWithoutCatalogItemInput[]
+    connectOrCreate?: InvoiceItemCreateOrConnectWithoutCatalogItemInput | InvoiceItemCreateOrConnectWithoutCatalogItemInput[]
+    createMany?: InvoiceItemCreateManyCatalogItemInputEnvelope
+    connect?: InvoiceItemWhereUniqueInput | InvoiceItemWhereUniqueInput[]
+  }
+
+  export type InvoiceItemUpdateManyWithoutCatalogItemNestedInput = {
+    create?: XOR<InvoiceItemCreateWithoutCatalogItemInput, InvoiceItemUncheckedCreateWithoutCatalogItemInput> | InvoiceItemCreateWithoutCatalogItemInput[] | InvoiceItemUncheckedCreateWithoutCatalogItemInput[]
+    connectOrCreate?: InvoiceItemCreateOrConnectWithoutCatalogItemInput | InvoiceItemCreateOrConnectWithoutCatalogItemInput[]
+    upsert?: InvoiceItemUpsertWithWhereUniqueWithoutCatalogItemInput | InvoiceItemUpsertWithWhereUniqueWithoutCatalogItemInput[]
+    createMany?: InvoiceItemCreateManyCatalogItemInputEnvelope
+    set?: InvoiceItemWhereUniqueInput | InvoiceItemWhereUniqueInput[]
+    disconnect?: InvoiceItemWhereUniqueInput | InvoiceItemWhereUniqueInput[]
+    delete?: InvoiceItemWhereUniqueInput | InvoiceItemWhereUniqueInput[]
+    connect?: InvoiceItemWhereUniqueInput | InvoiceItemWhereUniqueInput[]
+    update?: InvoiceItemUpdateWithWhereUniqueWithoutCatalogItemInput | InvoiceItemUpdateWithWhereUniqueWithoutCatalogItemInput[]
+    updateMany?: InvoiceItemUpdateManyWithWhereWithoutCatalogItemInput | InvoiceItemUpdateManyWithWhereWithoutCatalogItemInput[]
+    deleteMany?: InvoiceItemScalarWhereInput | InvoiceItemScalarWhereInput[]
+  }
+
+  export type InvoiceItemUncheckedUpdateManyWithoutCatalogItemNestedInput = {
+    create?: XOR<InvoiceItemCreateWithoutCatalogItemInput, InvoiceItemUncheckedCreateWithoutCatalogItemInput> | InvoiceItemCreateWithoutCatalogItemInput[] | InvoiceItemUncheckedCreateWithoutCatalogItemInput[]
+    connectOrCreate?: InvoiceItemCreateOrConnectWithoutCatalogItemInput | InvoiceItemCreateOrConnectWithoutCatalogItemInput[]
+    upsert?: InvoiceItemUpsertWithWhereUniqueWithoutCatalogItemInput | InvoiceItemUpsertWithWhereUniqueWithoutCatalogItemInput[]
+    createMany?: InvoiceItemCreateManyCatalogItemInputEnvelope
+    set?: InvoiceItemWhereUniqueInput | InvoiceItemWhereUniqueInput[]
+    disconnect?: InvoiceItemWhereUniqueInput | InvoiceItemWhereUniqueInput[]
+    delete?: InvoiceItemWhereUniqueInput | InvoiceItemWhereUniqueInput[]
+    connect?: InvoiceItemWhereUniqueInput | InvoiceItemWhereUniqueInput[]
+    update?: InvoiceItemUpdateWithWhereUniqueWithoutCatalogItemInput | InvoiceItemUpdateWithWhereUniqueWithoutCatalogItemInput[]
+    updateMany?: InvoiceItemUpdateManyWithWhereWithoutCatalogItemInput | InvoiceItemUpdateManyWithWhereWithoutCatalogItemInput[]
+    deleteMany?: InvoiceItemScalarWhereInput | InvoiceItemScalarWhereInput[]
   }
 
   export type InvoiceCreateNestedOneWithoutPaymentsInput = {
@@ -71536,6 +73252,7 @@ export namespace Prisma {
     id?: string
     memberName?: string | null
     memberPan?: string | null
+    itemCode?: string | null
     description: string
     sacCode?: string | null
     quantity?: number
@@ -71548,6 +73265,7 @@ export namespace Prisma {
     createdAt?: Date | string
     invoice: InvoiceCreateNestedOneWithoutItemsInput
     task?: TaskCreateNestedOneWithoutInvoiceItemsInput
+    catalogItem?: InvoiceCatalogItemCreateNestedOneWithoutInvoiceItemsInput
   }
 
   export type InvoiceItemUncheckedCreateWithoutClientInput = {
@@ -71556,6 +73274,8 @@ export namespace Prisma {
     memberName?: string | null
     memberPan?: string | null
     taskId?: string | null
+    catalogItemId?: string | null
+    itemCode?: string | null
     description: string
     sacCode?: string | null
     quantity?: number
@@ -71899,6 +73619,8 @@ export namespace Prisma {
     memberName?: StringNullableFilter<"InvoiceItem"> | string | null
     memberPan?: StringNullableFilter<"InvoiceItem"> | string | null
     taskId?: StringNullableFilter<"InvoiceItem"> | string | null
+    catalogItemId?: StringNullableFilter<"InvoiceItem"> | string | null
+    itemCode?: StringNullableFilter<"InvoiceItem"> | string | null
     description?: StringFilter<"InvoiceItem"> | string
     sacCode?: StringNullableFilter<"InvoiceItem"> | string | null
     quantity?: FloatFilter<"InvoiceItem"> | number
@@ -72498,6 +74220,7 @@ export namespace Prisma {
     id?: string
     memberName?: string | null
     memberPan?: string | null
+    itemCode?: string | null
     description: string
     sacCode?: string | null
     quantity?: number
@@ -72510,6 +74233,7 @@ export namespace Prisma {
     createdAt?: Date | string
     invoice: InvoiceCreateNestedOneWithoutItemsInput
     client?: ClientCreateNestedOneWithoutInvoiceItemsInput
+    catalogItem?: InvoiceCatalogItemCreateNestedOneWithoutInvoiceItemsInput
   }
 
   export type InvoiceItemUncheckedCreateWithoutTaskInput = {
@@ -72518,6 +74242,8 @@ export namespace Prisma {
     clientId?: string | null
     memberName?: string | null
     memberPan?: string | null
+    catalogItemId?: string | null
+    itemCode?: string | null
     description: string
     sacCode?: string | null
     quantity?: number
@@ -76359,6 +78085,7 @@ export namespace Prisma {
     id?: string
     memberName?: string | null
     memberPan?: string | null
+    itemCode?: string | null
     description: string
     sacCode?: string | null
     quantity?: number
@@ -76371,6 +78098,7 @@ export namespace Prisma {
     createdAt?: Date | string
     client?: ClientCreateNestedOneWithoutInvoiceItemsInput
     task?: TaskCreateNestedOneWithoutInvoiceItemsInput
+    catalogItem?: InvoiceCatalogItemCreateNestedOneWithoutInvoiceItemsInput
   }
 
   export type InvoiceItemUncheckedCreateWithoutInvoiceInput = {
@@ -76379,6 +78107,8 @@ export namespace Prisma {
     memberName?: string | null
     memberPan?: string | null
     taskId?: string | null
+    catalogItemId?: string | null
+    itemCode?: string | null
     description: string
     sacCode?: string | null
     quantity?: number
@@ -76805,6 +78535,39 @@ export namespace Prisma {
     create: XOR<TaskCreateWithoutInvoiceItemsInput, TaskUncheckedCreateWithoutInvoiceItemsInput>
   }
 
+  export type InvoiceCatalogItemCreateWithoutInvoiceItemsInput = {
+    id?: string
+    itemCode: string
+    name: string
+    description?: string | null
+    hsnSacCode?: string | null
+    unit?: string
+    pricePaise?: number
+    taxRate?: number
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type InvoiceCatalogItemUncheckedCreateWithoutInvoiceItemsInput = {
+    id?: string
+    itemCode: string
+    name: string
+    description?: string | null
+    hsnSacCode?: string | null
+    unit?: string
+    pricePaise?: number
+    taxRate?: number
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type InvoiceCatalogItemCreateOrConnectWithoutInvoiceItemsInput = {
+    where: InvoiceCatalogItemWhereUniqueInput
+    create: XOR<InvoiceCatalogItemCreateWithoutInvoiceItemsInput, InvoiceCatalogItemUncheckedCreateWithoutInvoiceItemsInput>
+  }
+
   export type InvoiceUpsertWithoutItemsInput = {
     update: XOR<InvoiceUpdateWithoutItemsInput, InvoiceUncheckedUpdateWithoutItemsInput>
     create: XOR<InvoiceCreateWithoutItemsInput, InvoiceUncheckedCreateWithoutItemsInput>
@@ -77034,6 +78797,111 @@ export namespace Prisma {
     customValues?: TaskCustomValueUncheckedUpdateManyWithoutTaskNestedInput
     emailLogs?: EmailLogUncheckedUpdateManyWithoutTaskNestedInput
     documentRequests?: DocumentRequestUncheckedUpdateManyWithoutTaskNestedInput
+  }
+
+  export type InvoiceCatalogItemUpsertWithoutInvoiceItemsInput = {
+    update: XOR<InvoiceCatalogItemUpdateWithoutInvoiceItemsInput, InvoiceCatalogItemUncheckedUpdateWithoutInvoiceItemsInput>
+    create: XOR<InvoiceCatalogItemCreateWithoutInvoiceItemsInput, InvoiceCatalogItemUncheckedCreateWithoutInvoiceItemsInput>
+    where?: InvoiceCatalogItemWhereInput
+  }
+
+  export type InvoiceCatalogItemUpdateToOneWithWhereWithoutInvoiceItemsInput = {
+    where?: InvoiceCatalogItemWhereInput
+    data: XOR<InvoiceCatalogItemUpdateWithoutInvoiceItemsInput, InvoiceCatalogItemUncheckedUpdateWithoutInvoiceItemsInput>
+  }
+
+  export type InvoiceCatalogItemUpdateWithoutInvoiceItemsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    itemCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    hsnSacCode?: NullableStringFieldUpdateOperationsInput | string | null
+    unit?: StringFieldUpdateOperationsInput | string
+    pricePaise?: IntFieldUpdateOperationsInput | number
+    taxRate?: FloatFieldUpdateOperationsInput | number
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InvoiceCatalogItemUncheckedUpdateWithoutInvoiceItemsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    itemCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    hsnSacCode?: NullableStringFieldUpdateOperationsInput | string | null
+    unit?: StringFieldUpdateOperationsInput | string
+    pricePaise?: IntFieldUpdateOperationsInput | number
+    taxRate?: FloatFieldUpdateOperationsInput | number
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InvoiceItemCreateWithoutCatalogItemInput = {
+    id?: string
+    memberName?: string | null
+    memberPan?: string | null
+    itemCode?: string | null
+    description: string
+    sacCode?: string | null
+    quantity?: number
+    ratePaise: number
+    discountPaise?: number
+    taxRate?: number
+    taxablePaise: number
+    taxPaise: number
+    totalPaise: number
+    createdAt?: Date | string
+    invoice: InvoiceCreateNestedOneWithoutItemsInput
+    client?: ClientCreateNestedOneWithoutInvoiceItemsInput
+    task?: TaskCreateNestedOneWithoutInvoiceItemsInput
+  }
+
+  export type InvoiceItemUncheckedCreateWithoutCatalogItemInput = {
+    id?: string
+    invoiceId: string
+    clientId?: string | null
+    memberName?: string | null
+    memberPan?: string | null
+    taskId?: string | null
+    itemCode?: string | null
+    description: string
+    sacCode?: string | null
+    quantity?: number
+    ratePaise: number
+    discountPaise?: number
+    taxRate?: number
+    taxablePaise: number
+    taxPaise: number
+    totalPaise: number
+    createdAt?: Date | string
+  }
+
+  export type InvoiceItemCreateOrConnectWithoutCatalogItemInput = {
+    where: InvoiceItemWhereUniqueInput
+    create: XOR<InvoiceItemCreateWithoutCatalogItemInput, InvoiceItemUncheckedCreateWithoutCatalogItemInput>
+  }
+
+  export type InvoiceItemCreateManyCatalogItemInputEnvelope = {
+    data: InvoiceItemCreateManyCatalogItemInput | InvoiceItemCreateManyCatalogItemInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type InvoiceItemUpsertWithWhereUniqueWithoutCatalogItemInput = {
+    where: InvoiceItemWhereUniqueInput
+    update: XOR<InvoiceItemUpdateWithoutCatalogItemInput, InvoiceItemUncheckedUpdateWithoutCatalogItemInput>
+    create: XOR<InvoiceItemCreateWithoutCatalogItemInput, InvoiceItemUncheckedCreateWithoutCatalogItemInput>
+  }
+
+  export type InvoiceItemUpdateWithWhereUniqueWithoutCatalogItemInput = {
+    where: InvoiceItemWhereUniqueInput
+    data: XOR<InvoiceItemUpdateWithoutCatalogItemInput, InvoiceItemUncheckedUpdateWithoutCatalogItemInput>
+  }
+
+  export type InvoiceItemUpdateManyWithWhereWithoutCatalogItemInput = {
+    where: InvoiceItemScalarWhereInput
+    data: XOR<InvoiceItemUpdateManyMutationInput, InvoiceItemUncheckedUpdateManyWithoutCatalogItemInput>
   }
 
   export type InvoiceCreateWithoutPaymentsInput = {
@@ -78371,6 +80239,8 @@ export namespace Prisma {
     memberName?: string | null
     memberPan?: string | null
     taskId?: string | null
+    catalogItemId?: string | null
+    itemCode?: string | null
     description: string
     sacCode?: string | null
     quantity?: number
@@ -78604,6 +80474,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     memberName?: NullableStringFieldUpdateOperationsInput | string | null
     memberPan?: NullableStringFieldUpdateOperationsInput | string | null
+    itemCode?: NullableStringFieldUpdateOperationsInput | string | null
     description?: StringFieldUpdateOperationsInput | string
     sacCode?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: FloatFieldUpdateOperationsInput | number
@@ -78616,6 +80487,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     invoice?: InvoiceUpdateOneRequiredWithoutItemsNestedInput
     task?: TaskUpdateOneWithoutInvoiceItemsNestedInput
+    catalogItem?: InvoiceCatalogItemUpdateOneWithoutInvoiceItemsNestedInput
   }
 
   export type InvoiceItemUncheckedUpdateWithoutClientInput = {
@@ -78624,6 +80496,8 @@ export namespace Prisma {
     memberName?: NullableStringFieldUpdateOperationsInput | string | null
     memberPan?: NullableStringFieldUpdateOperationsInput | string | null
     taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogItemId?: NullableStringFieldUpdateOperationsInput | string | null
+    itemCode?: NullableStringFieldUpdateOperationsInput | string | null
     description?: StringFieldUpdateOperationsInput | string
     sacCode?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: FloatFieldUpdateOperationsInput | number
@@ -78642,6 +80516,8 @@ export namespace Prisma {
     memberName?: NullableStringFieldUpdateOperationsInput | string | null
     memberPan?: NullableStringFieldUpdateOperationsInput | string | null
     taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogItemId?: NullableStringFieldUpdateOperationsInput | string | null
+    itemCode?: NullableStringFieldUpdateOperationsInput | string | null
     description?: StringFieldUpdateOperationsInput | string
     sacCode?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: FloatFieldUpdateOperationsInput | number
@@ -79039,6 +80915,8 @@ export namespace Prisma {
     clientId?: string | null
     memberName?: string | null
     memberPan?: string | null
+    catalogItemId?: string | null
+    itemCode?: string | null
     description: string
     sacCode?: string | null
     quantity?: number
@@ -79280,6 +81158,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     memberName?: NullableStringFieldUpdateOperationsInput | string | null
     memberPan?: NullableStringFieldUpdateOperationsInput | string | null
+    itemCode?: NullableStringFieldUpdateOperationsInput | string | null
     description?: StringFieldUpdateOperationsInput | string
     sacCode?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: FloatFieldUpdateOperationsInput | number
@@ -79292,6 +81171,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     invoice?: InvoiceUpdateOneRequiredWithoutItemsNestedInput
     client?: ClientUpdateOneWithoutInvoiceItemsNestedInput
+    catalogItem?: InvoiceCatalogItemUpdateOneWithoutInvoiceItemsNestedInput
   }
 
   export type InvoiceItemUncheckedUpdateWithoutTaskInput = {
@@ -79300,6 +81180,8 @@ export namespace Prisma {
     clientId?: NullableStringFieldUpdateOperationsInput | string | null
     memberName?: NullableStringFieldUpdateOperationsInput | string | null
     memberPan?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogItemId?: NullableStringFieldUpdateOperationsInput | string | null
+    itemCode?: NullableStringFieldUpdateOperationsInput | string | null
     description?: StringFieldUpdateOperationsInput | string
     sacCode?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: FloatFieldUpdateOperationsInput | number
@@ -79318,6 +81200,8 @@ export namespace Prisma {
     clientId?: NullableStringFieldUpdateOperationsInput | string | null
     memberName?: NullableStringFieldUpdateOperationsInput | string | null
     memberPan?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogItemId?: NullableStringFieldUpdateOperationsInput | string | null
+    itemCode?: NullableStringFieldUpdateOperationsInput | string | null
     description?: StringFieldUpdateOperationsInput | string
     sacCode?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: FloatFieldUpdateOperationsInput | number
@@ -80215,6 +82099,8 @@ export namespace Prisma {
     memberName?: string | null
     memberPan?: string | null
     taskId?: string | null
+    catalogItemId?: string | null
+    itemCode?: string | null
     description: string
     sacCode?: string | null
     quantity?: number
@@ -80242,6 +82128,7 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     memberName?: NullableStringFieldUpdateOperationsInput | string | null
     memberPan?: NullableStringFieldUpdateOperationsInput | string | null
+    itemCode?: NullableStringFieldUpdateOperationsInput | string | null
     description?: StringFieldUpdateOperationsInput | string
     sacCode?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: FloatFieldUpdateOperationsInput | number
@@ -80254,6 +82141,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     client?: ClientUpdateOneWithoutInvoiceItemsNestedInput
     task?: TaskUpdateOneWithoutInvoiceItemsNestedInput
+    catalogItem?: InvoiceCatalogItemUpdateOneWithoutInvoiceItemsNestedInput
   }
 
   export type InvoiceItemUncheckedUpdateWithoutInvoiceInput = {
@@ -80262,6 +82150,8 @@ export namespace Prisma {
     memberName?: NullableStringFieldUpdateOperationsInput | string | null
     memberPan?: NullableStringFieldUpdateOperationsInput | string | null
     taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogItemId?: NullableStringFieldUpdateOperationsInput | string | null
+    itemCode?: NullableStringFieldUpdateOperationsInput | string | null
     description?: StringFieldUpdateOperationsInput | string
     sacCode?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: FloatFieldUpdateOperationsInput | number
@@ -80280,6 +82170,8 @@ export namespace Prisma {
     memberName?: NullableStringFieldUpdateOperationsInput | string | null
     memberPan?: NullableStringFieldUpdateOperationsInput | string | null
     taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogItemId?: NullableStringFieldUpdateOperationsInput | string | null
+    itemCode?: NullableStringFieldUpdateOperationsInput | string | null
     description?: StringFieldUpdateOperationsInput | string
     sacCode?: NullableStringFieldUpdateOperationsInput | string | null
     quantity?: FloatFieldUpdateOperationsInput | number
@@ -80322,6 +82214,86 @@ export namespace Prisma {
     paidAt?: DateTimeFieldUpdateOperationsInput | Date | string
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     recordedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InvoiceItemCreateManyCatalogItemInput = {
+    id?: string
+    invoiceId: string
+    clientId?: string | null
+    memberName?: string | null
+    memberPan?: string | null
+    taskId?: string | null
+    itemCode?: string | null
+    description: string
+    sacCode?: string | null
+    quantity?: number
+    ratePaise: number
+    discountPaise?: number
+    taxRate?: number
+    taxablePaise: number
+    taxPaise: number
+    totalPaise: number
+    createdAt?: Date | string
+  }
+
+  export type InvoiceItemUpdateWithoutCatalogItemInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    memberName?: NullableStringFieldUpdateOperationsInput | string | null
+    memberPan?: NullableStringFieldUpdateOperationsInput | string | null
+    itemCode?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    sacCode?: NullableStringFieldUpdateOperationsInput | string | null
+    quantity?: FloatFieldUpdateOperationsInput | number
+    ratePaise?: IntFieldUpdateOperationsInput | number
+    discountPaise?: IntFieldUpdateOperationsInput | number
+    taxRate?: FloatFieldUpdateOperationsInput | number
+    taxablePaise?: IntFieldUpdateOperationsInput | number
+    taxPaise?: IntFieldUpdateOperationsInput | number
+    totalPaise?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    invoice?: InvoiceUpdateOneRequiredWithoutItemsNestedInput
+    client?: ClientUpdateOneWithoutInvoiceItemsNestedInput
+    task?: TaskUpdateOneWithoutInvoiceItemsNestedInput
+  }
+
+  export type InvoiceItemUncheckedUpdateWithoutCatalogItemInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    invoiceId?: StringFieldUpdateOperationsInput | string
+    clientId?: NullableStringFieldUpdateOperationsInput | string | null
+    memberName?: NullableStringFieldUpdateOperationsInput | string | null
+    memberPan?: NullableStringFieldUpdateOperationsInput | string | null
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    itemCode?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    sacCode?: NullableStringFieldUpdateOperationsInput | string | null
+    quantity?: FloatFieldUpdateOperationsInput | number
+    ratePaise?: IntFieldUpdateOperationsInput | number
+    discountPaise?: IntFieldUpdateOperationsInput | number
+    taxRate?: FloatFieldUpdateOperationsInput | number
+    taxablePaise?: IntFieldUpdateOperationsInput | number
+    taxPaise?: IntFieldUpdateOperationsInput | number
+    totalPaise?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InvoiceItemUncheckedUpdateManyWithoutCatalogItemInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    invoiceId?: StringFieldUpdateOperationsInput | string
+    clientId?: NullableStringFieldUpdateOperationsInput | string | null
+    memberName?: NullableStringFieldUpdateOperationsInput | string | null
+    memberPan?: NullableStringFieldUpdateOperationsInput | string | null
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    itemCode?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: StringFieldUpdateOperationsInput | string
+    sacCode?: NullableStringFieldUpdateOperationsInput | string | null
+    quantity?: FloatFieldUpdateOperationsInput | number
+    ratePaise?: IntFieldUpdateOperationsInput | number
+    discountPaise?: IntFieldUpdateOperationsInput | number
+    taxRate?: FloatFieldUpdateOperationsInput | number
+    taxablePaise?: IntFieldUpdateOperationsInput | number
+    taxPaise?: IntFieldUpdateOperationsInput | number
+    totalPaise?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 

@@ -576,6 +576,8 @@ exports.Prisma.InvoiceItemScalarFieldEnum = {
   memberName: 'memberName',
   memberPan: 'memberPan',
   taskId: 'taskId',
+  catalogItemId: 'catalogItemId',
+  itemCode: 'itemCode',
   description: 'description',
   sacCode: 'sacCode',
   quantity: 'quantity',
@@ -586,6 +588,20 @@ exports.Prisma.InvoiceItemScalarFieldEnum = {
   taxPaise: 'taxPaise',
   totalPaise: 'totalPaise',
   createdAt: 'createdAt'
+};
+
+exports.Prisma.InvoiceCatalogItemScalarFieldEnum = {
+  id: 'id',
+  itemCode: 'itemCode',
+  name: 'name',
+  description: 'description',
+  hsnSacCode: 'hsnSacCode',
+  unit: 'unit',
+  pricePaise: 'pricePaise',
+  taxRate: 'taxRate',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 };
 
 exports.Prisma.InvoicePaymentScalarFieldEnum = {
@@ -927,6 +943,7 @@ exports.Prisma.ModelName = {
   InvoiceSettings: 'InvoiceSettings',
   Invoice: 'Invoice',
   InvoiceItem: 'InvoiceItem',
+  InvoiceCatalogItem: 'InvoiceCatalogItem',
   InvoicePayment: 'InvoicePayment',
   ClientDocument: 'ClientDocument',
   ClientPortalAuditLog: 'ClientPortalAuditLog',
