@@ -23,7 +23,7 @@ const createProject = async (req, res) => {
         const corePrisma = (0, container_1.getCorePrisma)();
         if (!req.user)
             return res.status(401).json({ message: "Unauthorized" });
-        const { name, head, taskId } = req.body;
+        const { name, head, taskId, defaultCatalogItemId } = req.body;
         const orgId = req.user.orgId;
         if (!orgId)
             return res.status(400).json({ message: "Org ID required" });
@@ -40,7 +40,24 @@ const createProject = async (req, res) => {
         }
         const prisma = await resolveOrgPrisma(req);
         const project = await prisma.project.create({
-            data: { name, head: head || null, taskId: taskId || null },
+            data: {
+                name,
+                head: head || null,
+                taskId: taskId || null,
+                defaultCatalogItemId: defaultCatalogItemId || null,
+            },
+            include: {
+                defaultCatalogItem: {
+                    select: {
+                        id: true,
+                        itemCode: true,
+                        name: true,
+                        hsnSacCode: true,
+                        pricePaise: true,
+                        taxRate: true,
+                    },
+                },
+            },
         });
         res.status(201).json(project);
     }
@@ -89,6 +106,18 @@ const getProjects = async (req, res) => {
             orderBy: { name: "asc" },
             skip: (page - 1) * pageSize,
             take: pageSize,
+            include: {
+                defaultCatalogItem: {
+                    select: {
+                        id: true,
+                        itemCode: true,
+                        name: true,
+                        hsnSacCode: true,
+                        pricePaise: true,
+                        taxRate: true,
+                    },
+                },
+            },
         });
         return res.json({
             data: projects,
@@ -112,7 +141,7 @@ const updateProject = async (req, res) => {
         if (!req.user)
             return res.status(401).json({ message: "Unauthorized" });
         const projectId = req.params.id;
-        const { name, head, taskId } = req.body;
+        const { name, head, taskId, defaultCatalogItemId } = req.body;
         const orgId = req.user.orgId;
         if (!orgId)
             return res.status(400).json({ message: "Org ID required" });
@@ -132,7 +161,26 @@ const updateProject = async (req, res) => {
         const prisma = await resolveOrgPrisma(req);
         const updatedProject = await prisma.project.update({
             where: { id: projectId },
-            data: { name, head: head || null, taskId: taskId || null },
+            data: {
+                name,
+                head: head || null,
+                taskId: taskId || null,
+                defaultCatalogItemId: defaultCatalogItemId === undefined
+                    ? undefined
+                    : defaultCatalogItemId || null,
+            },
+            include: {
+                defaultCatalogItem: {
+                    select: {
+                        id: true,
+                        itemCode: true,
+                        name: true,
+                        hsnSacCode: true,
+                        pricePaise: true,
+                        taxRate: true,
+                    },
+                },
+            },
         });
         res.json(updatedProject);
     }

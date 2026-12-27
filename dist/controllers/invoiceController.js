@@ -364,7 +364,24 @@ async function getUnbilledTasks(req, res) {
                     dueDate: true,
                     updatedAt: true,
                     clientId: true,
-                    project: { select: { id: true, name: true } },
+                    project: {
+                        select: {
+                            id: true,
+                            name: true,
+                            defaultCatalogItem: {
+                                select: {
+                                    id: true,
+                                    itemCode: true,
+                                    name: true,
+                                    description: true,
+                                    hsnSacCode: true,
+                                    pricePaise: true,
+                                    taxRate: true,
+                                    isActive: true,
+                                },
+                            },
+                        },
+                    },
                 },
             }),
             prisma.taskOccurrence.findMany({
@@ -383,7 +400,24 @@ async function getUnbilledTasks(req, res) {
                     clientId: true,
                     task: {
                         select: {
-                            project: { select: { id: true, name: true } },
+                            project: {
+                                select: {
+                                    id: true,
+                                    name: true,
+                                    defaultCatalogItem: {
+                                        select: {
+                                            id: true,
+                                            itemCode: true,
+                                            name: true,
+                                            description: true,
+                                            hsnSacCode: true,
+                                            pricePaise: true,
+                                            taxRate: true,
+                                            isActive: true,
+                                        },
+                                    },
+                                },
+                            },
                         },
                     },
                 },
@@ -396,6 +430,19 @@ async function getUnbilledTasks(req, res) {
             const c = o.clientId ? clientsMap.get(o.clientId) : null;
             const isDone = o.isCompleted || o.status === "COMPLETED" || o.status === "APPROVED";
             const completedAt = o.completedAt ?? (isDone ? o.updatedAt : null);
+            const rawCat = o.task?.project?.defaultCatalogItem;
+            const catalogItem = rawCat && rawCat.isActive !== false
+                ? {
+                    id: rawCat.id,
+                    itemCode: rawCat.itemCode,
+                    name: rawCat.name,
+                    description: rawCat.description,
+                    hsnSacCode: rawCat.hsnSacCode,
+                    pricePaise: rawCat.pricePaise,
+                    priceRupees: (0, walletRates_1.paiseToRupees)(rawCat.pricePaise || 0),
+                    taxRate: rawCat.taxRate,
+                }
+                : null;
             return {
                 id: o.id, // unique TaskOccurrence.id so recurring occurrences don't collide in UI selection
                 taskId: o.taskId, // master Task.id for InvoiceItem linkage
@@ -417,7 +464,10 @@ async function getUnbilledTasks(req, res) {
                         ? (0, dayjs_1.default)(completedAt).format("MMM YYYY")
                         : null,
                 clientId: o.clientId,
-                project: o.task?.project ?? null,
+                project: o.task?.project
+                    ? { id: o.task.project.id, name: o.task.project.name }
+                    : null,
+                catalogItem,
                 clientName: c?.name ?? null,
                 clientPan: c?.panNumber ?? null,
             };
@@ -426,8 +476,23 @@ async function getUnbilledTasks(req, res) {
             const c = t.clientId ? clientsMap.get(t.clientId) : null;
             const isDone = t.status === "COMPLETED" || t.status === "APPROVED";
             const completedAt = isDone ? t.updatedAt : null;
+            const rawCat = t.project?.defaultCatalogItem;
+            const catalogItem = rawCat && rawCat.isActive !== false
+                ? {
+                    id: rawCat.id,
+                    itemCode: rawCat.itemCode,
+                    name: rawCat.name,
+                    description: rawCat.description,
+                    hsnSacCode: rawCat.hsnSacCode,
+                    pricePaise: rawCat.pricePaise,
+                    priceRupees: (0, walletRates_1.paiseToRupees)(rawCat.pricePaise || 0),
+                    taxRate: rawCat.taxRate,
+                }
+                : null;
             return {
                 ...t,
+                project: t.project ? { id: t.project.id, name: t.project.name } : null,
+                catalogItem,
                 taskId: t.id,
                 occurrenceId: null,
                 dueDateFormatted: t.dueDate

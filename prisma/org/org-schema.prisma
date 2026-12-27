@@ -52,14 +52,18 @@ enum ClientStatus {
 }
 
 model Project {
-  id       String   @id @default(uuid())
-  name     String
-  head     String?  // userId from core DB (optional)
-  heads     ProjectHead[]
-  taskId   String?  // optional task reference if needed
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  tasks     Task[]   @relation("ProjectTasks")
+  id                   String   @id @default(uuid())
+  name                 String
+  head                 String?  // userId from core DB (optional)
+  heads                ProjectHead[]
+  taskId               String?  // optional task reference if needed
+  defaultCatalogItemId String?
+  defaultCatalogItem   InvoiceCatalogItem? @relation(fields: [defaultCatalogItemId], references: [id], onDelete: SetNull)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+  tasks                Task[]   @relation("ProjectTasks")
+
+  @@index([defaultCatalogItemId])
 }
 
 model ProjectHead {
@@ -885,6 +889,7 @@ model InvoiceCatalogItem {
   updatedAt   DateTime @updatedAt
 
   invoiceItems InvoiceItem[]
+  projects     Project[]
 
   @@index([isActive])
   @@index([name])

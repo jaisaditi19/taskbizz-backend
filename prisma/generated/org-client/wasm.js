@@ -148,6 +148,7 @@ exports.Prisma.ProjectScalarFieldEnum = {
   name: 'name',
   head: 'head',
   taskId: 'taskId',
+  defaultCatalogItemId: 'defaultCatalogItemId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };

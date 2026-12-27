@@ -5678,10 +5678,12 @@ export namespace Prisma {
 
   export type InvoiceCatalogItemCountOutputType = {
     invoiceItems: number
+    projects: number
   }
 
   export type InvoiceCatalogItemCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     invoiceItems?: boolean | InvoiceCatalogItemCountOutputTypeCountInvoiceItemsArgs
+    projects?: boolean | InvoiceCatalogItemCountOutputTypeCountProjectsArgs
   }
 
   // Custom InputTypes
@@ -5700,6 +5702,13 @@ export namespace Prisma {
    */
   export type InvoiceCatalogItemCountOutputTypeCountInvoiceItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: InvoiceItemWhereInput
+  }
+
+  /**
+   * InvoiceCatalogItemCountOutputType without action
+   */
+  export type InvoiceCatalogItemCountOutputTypeCountProjectsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ProjectWhereInput
   }
 
 
@@ -7254,6 +7263,7 @@ export namespace Prisma {
     name: string | null
     head: string | null
     taskId: string | null
+    defaultCatalogItemId: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -7263,6 +7273,7 @@ export namespace Prisma {
     name: string | null
     head: string | null
     taskId: string | null
+    defaultCatalogItemId: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -7272,6 +7283,7 @@ export namespace Prisma {
     name: number
     head: number
     taskId: number
+    defaultCatalogItemId: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -7283,6 +7295,7 @@ export namespace Prisma {
     name?: true
     head?: true
     taskId?: true
+    defaultCatalogItemId?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -7292,6 +7305,7 @@ export namespace Prisma {
     name?: true
     head?: true
     taskId?: true
+    defaultCatalogItemId?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -7301,6 +7315,7 @@ export namespace Prisma {
     name?: true
     head?: true
     taskId?: true
+    defaultCatalogItemId?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -7383,6 +7398,7 @@ export namespace Prisma {
     name: string
     head: string | null
     taskId: string | null
+    defaultCatalogItemId: string | null
     createdAt: Date
     updatedAt: Date
     _count: ProjectCountAggregateOutputType | null
@@ -7409,9 +7425,11 @@ export namespace Prisma {
     name?: boolean
     head?: boolean
     taskId?: boolean
+    defaultCatalogItemId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     heads?: boolean | Project$headsArgs<ExtArgs>
+    defaultCatalogItem?: boolean | Project$defaultCatalogItemArgs<ExtArgs>
     tasks?: boolean | Project$tasksArgs<ExtArgs>
     _count?: boolean | ProjectCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["project"]>
@@ -7421,8 +7439,10 @@ export namespace Prisma {
     name?: boolean
     head?: boolean
     taskId?: boolean
+    defaultCatalogItemId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    defaultCatalogItem?: boolean | Project$defaultCatalogItemArgs<ExtArgs>
   }, ExtArgs["result"]["project"]>
 
   export type ProjectSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -7430,8 +7450,10 @@ export namespace Prisma {
     name?: boolean
     head?: boolean
     taskId?: boolean
+    defaultCatalogItemId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    defaultCatalogItem?: boolean | Project$defaultCatalogItemArgs<ExtArgs>
   }, ExtArgs["result"]["project"]>
 
   export type ProjectSelectScalar = {
@@ -7439,23 +7461,30 @@ export namespace Prisma {
     name?: boolean
     head?: boolean
     taskId?: boolean
+    defaultCatalogItemId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type ProjectOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "head" | "taskId" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
+  export type ProjectOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "head" | "taskId" | "defaultCatalogItemId" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
   export type ProjectInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     heads?: boolean | Project$headsArgs<ExtArgs>
+    defaultCatalogItem?: boolean | Project$defaultCatalogItemArgs<ExtArgs>
     tasks?: boolean | Project$tasksArgs<ExtArgs>
     _count?: boolean | ProjectCountOutputTypeDefaultArgs<ExtArgs>
   }
-  export type ProjectIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
-  export type ProjectIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type ProjectIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    defaultCatalogItem?: boolean | Project$defaultCatalogItemArgs<ExtArgs>
+  }
+  export type ProjectIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    defaultCatalogItem?: boolean | Project$defaultCatalogItemArgs<ExtArgs>
+  }
 
   export type $ProjectPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Project"
     objects: {
       heads: Prisma.$ProjectHeadPayload<ExtArgs>[]
+      defaultCatalogItem: Prisma.$InvoiceCatalogItemPayload<ExtArgs> | null
       tasks: Prisma.$TaskPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -7463,6 +7492,7 @@ export namespace Prisma {
       name: string
       head: string | null
       taskId: string | null
+      defaultCatalogItemId: string | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["project"]>
@@ -7860,6 +7890,7 @@ export namespace Prisma {
   export interface Prisma__ProjectClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     heads<T extends Project$headsArgs<ExtArgs> = {}>(args?: Subset<T, Project$headsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProjectHeadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    defaultCatalogItem<T extends Project$defaultCatalogItemArgs<ExtArgs> = {}>(args?: Subset<T, Project$defaultCatalogItemArgs<ExtArgs>>): Prisma__InvoiceCatalogItemClient<$Result.GetResult<Prisma.$InvoiceCatalogItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     tasks<T extends Project$tasksArgs<ExtArgs> = {}>(args?: Subset<T, Project$tasksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -7894,6 +7925,7 @@ export namespace Prisma {
     readonly name: FieldRef<"Project", 'String'>
     readonly head: FieldRef<"Project", 'String'>
     readonly taskId: FieldRef<"Project", 'String'>
+    readonly defaultCatalogItemId: FieldRef<"Project", 'String'>
     readonly createdAt: FieldRef<"Project", 'DateTime'>
     readonly updatedAt: FieldRef<"Project", 'DateTime'>
   }
@@ -8145,6 +8177,10 @@ export namespace Prisma {
      */
     data: ProjectCreateManyInput | ProjectCreateManyInput[]
     skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectIncludeCreateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -8215,6 +8251,10 @@ export namespace Prisma {
      * Limit how many Projects to update.
      */
     limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -8305,6 +8345,25 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ProjectHeadScalarFieldEnum | ProjectHeadScalarFieldEnum[]
+  }
+
+  /**
+   * Project.defaultCatalogItem
+   */
+  export type Project$defaultCatalogItemArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InvoiceCatalogItem
+     */
+    select?: InvoiceCatalogItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InvoiceCatalogItem
+     */
+    omit?: InvoiceCatalogItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceCatalogItemInclude<ExtArgs> | null
+    where?: InvoiceCatalogItemWhereInput
   }
 
   /**
@@ -46820,6 +46879,7 @@ export namespace Prisma {
     createdAt?: boolean
     updatedAt?: boolean
     invoiceItems?: boolean | InvoiceCatalogItem$invoiceItemsArgs<ExtArgs>
+    projects?: boolean | InvoiceCatalogItem$projectsArgs<ExtArgs>
     _count?: boolean | InvoiceCatalogItemCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["invoiceCatalogItem"]>
 
@@ -46868,6 +46928,7 @@ export namespace Prisma {
   export type InvoiceCatalogItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "itemCode" | "name" | "description" | "hsnSacCode" | "unit" | "pricePaise" | "taxRate" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["invoiceCatalogItem"]>
   export type InvoiceCatalogItemInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     invoiceItems?: boolean | InvoiceCatalogItem$invoiceItemsArgs<ExtArgs>
+    projects?: boolean | InvoiceCatalogItem$projectsArgs<ExtArgs>
     _count?: boolean | InvoiceCatalogItemCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type InvoiceCatalogItemIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -46877,6 +46938,7 @@ export namespace Prisma {
     name: "InvoiceCatalogItem"
     objects: {
       invoiceItems: Prisma.$InvoiceItemPayload<ExtArgs>[]
+      projects: Prisma.$ProjectPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -47285,6 +47347,7 @@ export namespace Prisma {
   export interface Prisma__InvoiceCatalogItemClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     invoiceItems<T extends InvoiceCatalogItem$invoiceItemsArgs<ExtArgs> = {}>(args?: Subset<T, InvoiceCatalogItem$invoiceItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoiceItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    projects<T extends InvoiceCatalogItem$projectsArgs<ExtArgs> = {}>(args?: Subset<T, InvoiceCatalogItem$projectsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProjectPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -47734,6 +47797,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: InvoiceItemScalarFieldEnum | InvoiceItemScalarFieldEnum[]
+  }
+
+  /**
+   * InvoiceCatalogItem.projects
+   */
+  export type InvoiceCatalogItem$projectsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Project
+     */
+    select?: ProjectSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Project
+     */
+    omit?: ProjectOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProjectInclude<ExtArgs> | null
+    where?: ProjectWhereInput
+    orderBy?: ProjectOrderByWithRelationInput | ProjectOrderByWithRelationInput[]
+    cursor?: ProjectWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ProjectScalarFieldEnum | ProjectScalarFieldEnum[]
   }
 
   /**
@@ -57426,6 +57513,7 @@ export namespace Prisma {
     name: 'name',
     head: 'head',
     taskId: 'taskId',
+    defaultCatalogItemId: 'defaultCatalogItemId',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -58714,9 +58802,11 @@ export namespace Prisma {
     name?: StringFilter<"Project"> | string
     head?: StringNullableFilter<"Project"> | string | null
     taskId?: StringNullableFilter<"Project"> | string | null
+    defaultCatalogItemId?: StringNullableFilter<"Project"> | string | null
     createdAt?: DateTimeFilter<"Project"> | Date | string
     updatedAt?: DateTimeFilter<"Project"> | Date | string
     heads?: ProjectHeadListRelationFilter
+    defaultCatalogItem?: XOR<InvoiceCatalogItemNullableScalarRelationFilter, InvoiceCatalogItemWhereInput> | null
     tasks?: TaskListRelationFilter
   }
 
@@ -58725,9 +58815,11 @@ export namespace Prisma {
     name?: SortOrder
     head?: SortOrderInput | SortOrder
     taskId?: SortOrderInput | SortOrder
+    defaultCatalogItemId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     heads?: ProjectHeadOrderByRelationAggregateInput
+    defaultCatalogItem?: InvoiceCatalogItemOrderByWithRelationInput
     tasks?: TaskOrderByRelationAggregateInput
   }
 
@@ -58739,9 +58831,11 @@ export namespace Prisma {
     name?: StringFilter<"Project"> | string
     head?: StringNullableFilter<"Project"> | string | null
     taskId?: StringNullableFilter<"Project"> | string | null
+    defaultCatalogItemId?: StringNullableFilter<"Project"> | string | null
     createdAt?: DateTimeFilter<"Project"> | Date | string
     updatedAt?: DateTimeFilter<"Project"> | Date | string
     heads?: ProjectHeadListRelationFilter
+    defaultCatalogItem?: XOR<InvoiceCatalogItemNullableScalarRelationFilter, InvoiceCatalogItemWhereInput> | null
     tasks?: TaskListRelationFilter
   }, "id">
 
@@ -58750,6 +58844,7 @@ export namespace Prisma {
     name?: SortOrder
     head?: SortOrderInput | SortOrder
     taskId?: SortOrderInput | SortOrder
+    defaultCatalogItemId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: ProjectCountOrderByAggregateInput
@@ -58765,6 +58860,7 @@ export namespace Prisma {
     name?: StringWithAggregatesFilter<"Project"> | string
     head?: StringNullableWithAggregatesFilter<"Project"> | string | null
     taskId?: StringNullableWithAggregatesFilter<"Project"> | string | null
+    defaultCatalogItemId?: StringNullableWithAggregatesFilter<"Project"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Project"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Project"> | Date | string
   }
@@ -61581,6 +61677,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"InvoiceCatalogItem"> | Date | string
     updatedAt?: DateTimeFilter<"InvoiceCatalogItem"> | Date | string
     invoiceItems?: InvoiceItemListRelationFilter
+    projects?: ProjectListRelationFilter
   }
 
   export type InvoiceCatalogItemOrderByWithRelationInput = {
@@ -61596,6 +61693,7 @@ export namespace Prisma {
     createdAt?: SortOrder
     updatedAt?: SortOrder
     invoiceItems?: InvoiceItemOrderByRelationAggregateInput
+    projects?: ProjectOrderByRelationAggregateInput
   }
 
   export type InvoiceCatalogItemWhereUniqueInput = Prisma.AtLeast<{
@@ -61614,6 +61712,7 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"InvoiceCatalogItem"> | Date | string
     updatedAt?: DateTimeFilter<"InvoiceCatalogItem"> | Date | string
     invoiceItems?: InvoiceItemListRelationFilter
+    projects?: ProjectListRelationFilter
   }, "id" | "itemCode">
 
   export type InvoiceCatalogItemOrderByWithAggregationInput = {
@@ -62677,6 +62776,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     heads?: ProjectHeadCreateNestedManyWithoutProjectInput
+    defaultCatalogItem?: InvoiceCatalogItemCreateNestedOneWithoutProjectsInput
     tasks?: TaskCreateNestedManyWithoutProjectInput
   }
 
@@ -62685,6 +62785,7 @@ export namespace Prisma {
     name: string
     head?: string | null
     taskId?: string | null
+    defaultCatalogItemId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     heads?: ProjectHeadUncheckedCreateNestedManyWithoutProjectInput
@@ -62699,6 +62800,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     heads?: ProjectHeadUpdateManyWithoutProjectNestedInput
+    defaultCatalogItem?: InvoiceCatalogItemUpdateOneWithoutProjectsNestedInput
     tasks?: TaskUpdateManyWithoutProjectNestedInput
   }
 
@@ -62707,6 +62809,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     head?: NullableStringFieldUpdateOperationsInput | string | null
     taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    defaultCatalogItemId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     heads?: ProjectHeadUncheckedUpdateManyWithoutProjectNestedInput
@@ -62718,6 +62821,7 @@ export namespace Prisma {
     name: string
     head?: string | null
     taskId?: string | null
+    defaultCatalogItemId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -62736,6 +62840,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     head?: NullableStringFieldUpdateOperationsInput | string | null
     taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    defaultCatalogItemId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -65901,6 +66006,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     invoiceItems?: InvoiceItemCreateNestedManyWithoutCatalogItemInput
+    projects?: ProjectCreateNestedManyWithoutDefaultCatalogItemInput
   }
 
   export type InvoiceCatalogItemUncheckedCreateInput = {
@@ -65916,6 +66022,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     invoiceItems?: InvoiceItemUncheckedCreateNestedManyWithoutCatalogItemInput
+    projects?: ProjectUncheckedCreateNestedManyWithoutDefaultCatalogItemInput
   }
 
   export type InvoiceCatalogItemUpdateInput = {
@@ -65931,6 +66038,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     invoiceItems?: InvoiceItemUpdateManyWithoutCatalogItemNestedInput
+    projects?: ProjectUpdateManyWithoutDefaultCatalogItemNestedInput
   }
 
   export type InvoiceCatalogItemUncheckedUpdateInput = {
@@ -65946,6 +66054,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     invoiceItems?: InvoiceItemUncheckedUpdateManyWithoutCatalogItemNestedInput
+    projects?: ProjectUncheckedUpdateManyWithoutDefaultCatalogItemNestedInput
   }
 
   export type InvoiceCatalogItemCreateManyInput = {
@@ -67269,6 +67378,11 @@ export namespace Prisma {
     none?: ProjectHeadWhereInput
   }
 
+  export type InvoiceCatalogItemNullableScalarRelationFilter = {
+    is?: InvoiceCatalogItemWhereInput | null
+    isNot?: InvoiceCatalogItemWhereInput | null
+  }
+
   export type TaskListRelationFilter = {
     every?: TaskWhereInput
     some?: TaskWhereInput
@@ -67288,6 +67402,7 @@ export namespace Prisma {
     name?: SortOrder
     head?: SortOrder
     taskId?: SortOrder
+    defaultCatalogItemId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -67297,6 +67412,7 @@ export namespace Prisma {
     name?: SortOrder
     head?: SortOrder
     taskId?: SortOrder
+    defaultCatalogItemId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -67306,6 +67422,7 @@ export namespace Prisma {
     name?: SortOrder
     head?: SortOrder
     taskId?: SortOrder
+    defaultCatalogItemId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -69391,11 +69508,6 @@ export namespace Prisma {
     isNot?: InvoiceWhereInput
   }
 
-  export type InvoiceCatalogItemNullableScalarRelationFilter = {
-    is?: InvoiceCatalogItemWhereInput | null
-    isNot?: InvoiceCatalogItemWhereInput | null
-  }
-
   export type InvoiceItemCountOrderByAggregateInput = {
     id?: SortOrder
     invoiceId?: SortOrder
@@ -69477,6 +69589,16 @@ export namespace Prisma {
     taxablePaise?: SortOrder
     taxPaise?: SortOrder
     totalPaise?: SortOrder
+  }
+
+  export type ProjectListRelationFilter = {
+    every?: ProjectWhereInput
+    some?: ProjectWhereInput
+    none?: ProjectWhereInput
+  }
+
+  export type ProjectOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type InvoiceCatalogItemCountOrderByAggregateInput = {
@@ -70421,6 +70543,12 @@ export namespace Prisma {
     connect?: ProjectHeadWhereUniqueInput | ProjectHeadWhereUniqueInput[]
   }
 
+  export type InvoiceCatalogItemCreateNestedOneWithoutProjectsInput = {
+    create?: XOR<InvoiceCatalogItemCreateWithoutProjectsInput, InvoiceCatalogItemUncheckedCreateWithoutProjectsInput>
+    connectOrCreate?: InvoiceCatalogItemCreateOrConnectWithoutProjectsInput
+    connect?: InvoiceCatalogItemWhereUniqueInput
+  }
+
   export type TaskCreateNestedManyWithoutProjectInput = {
     create?: XOR<TaskCreateWithoutProjectInput, TaskUncheckedCreateWithoutProjectInput> | TaskCreateWithoutProjectInput[] | TaskUncheckedCreateWithoutProjectInput[]
     connectOrCreate?: TaskCreateOrConnectWithoutProjectInput | TaskCreateOrConnectWithoutProjectInput[]
@@ -70454,6 +70582,16 @@ export namespace Prisma {
     update?: ProjectHeadUpdateWithWhereUniqueWithoutProjectInput | ProjectHeadUpdateWithWhereUniqueWithoutProjectInput[]
     updateMany?: ProjectHeadUpdateManyWithWhereWithoutProjectInput | ProjectHeadUpdateManyWithWhereWithoutProjectInput[]
     deleteMany?: ProjectHeadScalarWhereInput | ProjectHeadScalarWhereInput[]
+  }
+
+  export type InvoiceCatalogItemUpdateOneWithoutProjectsNestedInput = {
+    create?: XOR<InvoiceCatalogItemCreateWithoutProjectsInput, InvoiceCatalogItemUncheckedCreateWithoutProjectsInput>
+    connectOrCreate?: InvoiceCatalogItemCreateOrConnectWithoutProjectsInput
+    upsert?: InvoiceCatalogItemUpsertWithoutProjectsInput
+    disconnect?: InvoiceCatalogItemWhereInput | boolean
+    delete?: InvoiceCatalogItemWhereInput | boolean
+    connect?: InvoiceCatalogItemWhereUniqueInput
+    update?: XOR<XOR<InvoiceCatalogItemUpdateToOneWithWhereWithoutProjectsInput, InvoiceCatalogItemUpdateWithoutProjectsInput>, InvoiceCatalogItemUncheckedUpdateWithoutProjectsInput>
   }
 
   export type TaskUpdateManyWithoutProjectNestedInput = {
@@ -72221,11 +72359,25 @@ export namespace Prisma {
     connect?: InvoiceItemWhereUniqueInput | InvoiceItemWhereUniqueInput[]
   }
 
+  export type ProjectCreateNestedManyWithoutDefaultCatalogItemInput = {
+    create?: XOR<ProjectCreateWithoutDefaultCatalogItemInput, ProjectUncheckedCreateWithoutDefaultCatalogItemInput> | ProjectCreateWithoutDefaultCatalogItemInput[] | ProjectUncheckedCreateWithoutDefaultCatalogItemInput[]
+    connectOrCreate?: ProjectCreateOrConnectWithoutDefaultCatalogItemInput | ProjectCreateOrConnectWithoutDefaultCatalogItemInput[]
+    createMany?: ProjectCreateManyDefaultCatalogItemInputEnvelope
+    connect?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
+  }
+
   export type InvoiceItemUncheckedCreateNestedManyWithoutCatalogItemInput = {
     create?: XOR<InvoiceItemCreateWithoutCatalogItemInput, InvoiceItemUncheckedCreateWithoutCatalogItemInput> | InvoiceItemCreateWithoutCatalogItemInput[] | InvoiceItemUncheckedCreateWithoutCatalogItemInput[]
     connectOrCreate?: InvoiceItemCreateOrConnectWithoutCatalogItemInput | InvoiceItemCreateOrConnectWithoutCatalogItemInput[]
     createMany?: InvoiceItemCreateManyCatalogItemInputEnvelope
     connect?: InvoiceItemWhereUniqueInput | InvoiceItemWhereUniqueInput[]
+  }
+
+  export type ProjectUncheckedCreateNestedManyWithoutDefaultCatalogItemInput = {
+    create?: XOR<ProjectCreateWithoutDefaultCatalogItemInput, ProjectUncheckedCreateWithoutDefaultCatalogItemInput> | ProjectCreateWithoutDefaultCatalogItemInput[] | ProjectUncheckedCreateWithoutDefaultCatalogItemInput[]
+    connectOrCreate?: ProjectCreateOrConnectWithoutDefaultCatalogItemInput | ProjectCreateOrConnectWithoutDefaultCatalogItemInput[]
+    createMany?: ProjectCreateManyDefaultCatalogItemInputEnvelope
+    connect?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
   }
 
   export type InvoiceItemUpdateManyWithoutCatalogItemNestedInput = {
@@ -72242,6 +72394,20 @@ export namespace Prisma {
     deleteMany?: InvoiceItemScalarWhereInput | InvoiceItemScalarWhereInput[]
   }
 
+  export type ProjectUpdateManyWithoutDefaultCatalogItemNestedInput = {
+    create?: XOR<ProjectCreateWithoutDefaultCatalogItemInput, ProjectUncheckedCreateWithoutDefaultCatalogItemInput> | ProjectCreateWithoutDefaultCatalogItemInput[] | ProjectUncheckedCreateWithoutDefaultCatalogItemInput[]
+    connectOrCreate?: ProjectCreateOrConnectWithoutDefaultCatalogItemInput | ProjectCreateOrConnectWithoutDefaultCatalogItemInput[]
+    upsert?: ProjectUpsertWithWhereUniqueWithoutDefaultCatalogItemInput | ProjectUpsertWithWhereUniqueWithoutDefaultCatalogItemInput[]
+    createMany?: ProjectCreateManyDefaultCatalogItemInputEnvelope
+    set?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
+    disconnect?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
+    delete?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
+    connect?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
+    update?: ProjectUpdateWithWhereUniqueWithoutDefaultCatalogItemInput | ProjectUpdateWithWhereUniqueWithoutDefaultCatalogItemInput[]
+    updateMany?: ProjectUpdateManyWithWhereWithoutDefaultCatalogItemInput | ProjectUpdateManyWithWhereWithoutDefaultCatalogItemInput[]
+    deleteMany?: ProjectScalarWhereInput | ProjectScalarWhereInput[]
+  }
+
   export type InvoiceItemUncheckedUpdateManyWithoutCatalogItemNestedInput = {
     create?: XOR<InvoiceItemCreateWithoutCatalogItemInput, InvoiceItemUncheckedCreateWithoutCatalogItemInput> | InvoiceItemCreateWithoutCatalogItemInput[] | InvoiceItemUncheckedCreateWithoutCatalogItemInput[]
     connectOrCreate?: InvoiceItemCreateOrConnectWithoutCatalogItemInput | InvoiceItemCreateOrConnectWithoutCatalogItemInput[]
@@ -72254,6 +72420,20 @@ export namespace Prisma {
     update?: InvoiceItemUpdateWithWhereUniqueWithoutCatalogItemInput | InvoiceItemUpdateWithWhereUniqueWithoutCatalogItemInput[]
     updateMany?: InvoiceItemUpdateManyWithWhereWithoutCatalogItemInput | InvoiceItemUpdateManyWithWhereWithoutCatalogItemInput[]
     deleteMany?: InvoiceItemScalarWhereInput | InvoiceItemScalarWhereInput[]
+  }
+
+  export type ProjectUncheckedUpdateManyWithoutDefaultCatalogItemNestedInput = {
+    create?: XOR<ProjectCreateWithoutDefaultCatalogItemInput, ProjectUncheckedCreateWithoutDefaultCatalogItemInput> | ProjectCreateWithoutDefaultCatalogItemInput[] | ProjectUncheckedCreateWithoutDefaultCatalogItemInput[]
+    connectOrCreate?: ProjectCreateOrConnectWithoutDefaultCatalogItemInput | ProjectCreateOrConnectWithoutDefaultCatalogItemInput[]
+    upsert?: ProjectUpsertWithWhereUniqueWithoutDefaultCatalogItemInput | ProjectUpsertWithWhereUniqueWithoutDefaultCatalogItemInput[]
+    createMany?: ProjectCreateManyDefaultCatalogItemInputEnvelope
+    set?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
+    disconnect?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
+    delete?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
+    connect?: ProjectWhereUniqueInput | ProjectWhereUniqueInput[]
+    update?: ProjectUpdateWithWhereUniqueWithoutDefaultCatalogItemInput | ProjectUpdateWithWhereUniqueWithoutDefaultCatalogItemInput[]
+    updateMany?: ProjectUpdateManyWithWhereWithoutDefaultCatalogItemInput | ProjectUpdateManyWithWhereWithoutDefaultCatalogItemInput[]
+    deleteMany?: ProjectScalarWhereInput | ProjectScalarWhereInput[]
   }
 
   export type InvoiceCreateNestedOneWithoutPaymentsInput = {
@@ -73792,6 +73972,41 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type InvoiceCatalogItemCreateWithoutProjectsInput = {
+    id?: string
+    itemCode: string
+    name: string
+    description?: string | null
+    hsnSacCode?: string | null
+    unit?: string
+    pricePaise?: number
+    taxRate?: number
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    invoiceItems?: InvoiceItemCreateNestedManyWithoutCatalogItemInput
+  }
+
+  export type InvoiceCatalogItemUncheckedCreateWithoutProjectsInput = {
+    id?: string
+    itemCode: string
+    name: string
+    description?: string | null
+    hsnSacCode?: string | null
+    unit?: string
+    pricePaise?: number
+    taxRate?: number
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    invoiceItems?: InvoiceItemUncheckedCreateNestedManyWithoutCatalogItemInput
+  }
+
+  export type InvoiceCatalogItemCreateOrConnectWithoutProjectsInput = {
+    where: InvoiceCatalogItemWhereUniqueInput
+    create: XOR<InvoiceCatalogItemCreateWithoutProjectsInput, InvoiceCatalogItemUncheckedCreateWithoutProjectsInput>
+  }
+
   export type TaskCreateWithoutProjectInput = {
     id?: string
     taskId?: number
@@ -73891,6 +74106,47 @@ export namespace Prisma {
     userId?: StringFilter<"ProjectHead"> | string
   }
 
+  export type InvoiceCatalogItemUpsertWithoutProjectsInput = {
+    update: XOR<InvoiceCatalogItemUpdateWithoutProjectsInput, InvoiceCatalogItemUncheckedUpdateWithoutProjectsInput>
+    create: XOR<InvoiceCatalogItemCreateWithoutProjectsInput, InvoiceCatalogItemUncheckedCreateWithoutProjectsInput>
+    where?: InvoiceCatalogItemWhereInput
+  }
+
+  export type InvoiceCatalogItemUpdateToOneWithWhereWithoutProjectsInput = {
+    where?: InvoiceCatalogItemWhereInput
+    data: XOR<InvoiceCatalogItemUpdateWithoutProjectsInput, InvoiceCatalogItemUncheckedUpdateWithoutProjectsInput>
+  }
+
+  export type InvoiceCatalogItemUpdateWithoutProjectsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    itemCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    hsnSacCode?: NullableStringFieldUpdateOperationsInput | string | null
+    unit?: StringFieldUpdateOperationsInput | string
+    pricePaise?: IntFieldUpdateOperationsInput | number
+    taxRate?: FloatFieldUpdateOperationsInput | number
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    invoiceItems?: InvoiceItemUpdateManyWithoutCatalogItemNestedInput
+  }
+
+  export type InvoiceCatalogItemUncheckedUpdateWithoutProjectsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    itemCode?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    hsnSacCode?: NullableStringFieldUpdateOperationsInput | string | null
+    unit?: StringFieldUpdateOperationsInput | string
+    pricePaise?: IntFieldUpdateOperationsInput | number
+    taxRate?: FloatFieldUpdateOperationsInput | number
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    invoiceItems?: InvoiceItemUncheckedUpdateManyWithoutCatalogItemNestedInput
+  }
+
   export type TaskUpsertWithWhereUniqueWithoutProjectInput = {
     where: TaskWhereUniqueInput
     update: XOR<TaskUpdateWithoutProjectInput, TaskUncheckedUpdateWithoutProjectInput>
@@ -73942,6 +74198,7 @@ export namespace Prisma {
     taskId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    defaultCatalogItem?: InvoiceCatalogItemCreateNestedOneWithoutProjectsInput
     tasks?: TaskCreateNestedManyWithoutProjectInput
   }
 
@@ -73950,6 +74207,7 @@ export namespace Prisma {
     name: string
     head?: string | null
     taskId?: string | null
+    defaultCatalogItemId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     tasks?: TaskUncheckedCreateNestedManyWithoutProjectInput
@@ -73978,6 +74236,7 @@ export namespace Prisma {
     taskId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    defaultCatalogItem?: InvoiceCatalogItemUpdateOneWithoutProjectsNestedInput
     tasks?: TaskUpdateManyWithoutProjectNestedInput
   }
 
@@ -73986,6 +74245,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     head?: NullableStringFieldUpdateOperationsInput | string | null
     taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    defaultCatalogItemId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     tasks?: TaskUncheckedUpdateManyWithoutProjectNestedInput
@@ -74119,6 +74379,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     heads?: ProjectHeadCreateNestedManyWithoutProjectInput
+    defaultCatalogItem?: InvoiceCatalogItemCreateNestedOneWithoutProjectsInput
   }
 
   export type ProjectUncheckedCreateWithoutTasksInput = {
@@ -74126,6 +74387,7 @@ export namespace Prisma {
     name: string
     head?: string | null
     taskId?: string | null
+    defaultCatalogItemId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     heads?: ProjectHeadUncheckedCreateNestedManyWithoutProjectInput
@@ -74434,6 +74696,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     heads?: ProjectHeadUpdateManyWithoutProjectNestedInput
+    defaultCatalogItem?: InvoiceCatalogItemUpdateOneWithoutProjectsNestedInput
   }
 
   export type ProjectUncheckedUpdateWithoutTasksInput = {
@@ -74441,6 +74704,7 @@ export namespace Prisma {
     name?: StringFieldUpdateOperationsInput | string
     head?: NullableStringFieldUpdateOperationsInput | string | null
     taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    defaultCatalogItemId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     heads?: ProjectHeadUncheckedUpdateManyWithoutProjectNestedInput
@@ -78547,6 +78811,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    projects?: ProjectCreateNestedManyWithoutDefaultCatalogItemInput
   }
 
   export type InvoiceCatalogItemUncheckedCreateWithoutInvoiceItemsInput = {
@@ -78561,6 +78826,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    projects?: ProjectUncheckedCreateNestedManyWithoutDefaultCatalogItemInput
   }
 
   export type InvoiceCatalogItemCreateOrConnectWithoutInvoiceItemsInput = {
@@ -78822,6 +79088,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    projects?: ProjectUpdateManyWithoutDefaultCatalogItemNestedInput
   }
 
   export type InvoiceCatalogItemUncheckedUpdateWithoutInvoiceItemsInput = {
@@ -78836,6 +79103,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    projects?: ProjectUncheckedUpdateManyWithoutDefaultCatalogItemNestedInput
   }
 
   export type InvoiceItemCreateWithoutCatalogItemInput = {
@@ -78888,6 +79156,38 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type ProjectCreateWithoutDefaultCatalogItemInput = {
+    id?: string
+    name: string
+    head?: string | null
+    taskId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    heads?: ProjectHeadCreateNestedManyWithoutProjectInput
+    tasks?: TaskCreateNestedManyWithoutProjectInput
+  }
+
+  export type ProjectUncheckedCreateWithoutDefaultCatalogItemInput = {
+    id?: string
+    name: string
+    head?: string | null
+    taskId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    heads?: ProjectHeadUncheckedCreateNestedManyWithoutProjectInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutProjectInput
+  }
+
+  export type ProjectCreateOrConnectWithoutDefaultCatalogItemInput = {
+    where: ProjectWhereUniqueInput
+    create: XOR<ProjectCreateWithoutDefaultCatalogItemInput, ProjectUncheckedCreateWithoutDefaultCatalogItemInput>
+  }
+
+  export type ProjectCreateManyDefaultCatalogItemInputEnvelope = {
+    data: ProjectCreateManyDefaultCatalogItemInput | ProjectCreateManyDefaultCatalogItemInput[]
+    skipDuplicates?: boolean
+  }
+
   export type InvoiceItemUpsertWithWhereUniqueWithoutCatalogItemInput = {
     where: InvoiceItemWhereUniqueInput
     update: XOR<InvoiceItemUpdateWithoutCatalogItemInput, InvoiceItemUncheckedUpdateWithoutCatalogItemInput>
@@ -78902,6 +79202,35 @@ export namespace Prisma {
   export type InvoiceItemUpdateManyWithWhereWithoutCatalogItemInput = {
     where: InvoiceItemScalarWhereInput
     data: XOR<InvoiceItemUpdateManyMutationInput, InvoiceItemUncheckedUpdateManyWithoutCatalogItemInput>
+  }
+
+  export type ProjectUpsertWithWhereUniqueWithoutDefaultCatalogItemInput = {
+    where: ProjectWhereUniqueInput
+    update: XOR<ProjectUpdateWithoutDefaultCatalogItemInput, ProjectUncheckedUpdateWithoutDefaultCatalogItemInput>
+    create: XOR<ProjectCreateWithoutDefaultCatalogItemInput, ProjectUncheckedCreateWithoutDefaultCatalogItemInput>
+  }
+
+  export type ProjectUpdateWithWhereUniqueWithoutDefaultCatalogItemInput = {
+    where: ProjectWhereUniqueInput
+    data: XOR<ProjectUpdateWithoutDefaultCatalogItemInput, ProjectUncheckedUpdateWithoutDefaultCatalogItemInput>
+  }
+
+  export type ProjectUpdateManyWithWhereWithoutDefaultCatalogItemInput = {
+    where: ProjectScalarWhereInput
+    data: XOR<ProjectUpdateManyMutationInput, ProjectUncheckedUpdateManyWithoutDefaultCatalogItemInput>
+  }
+
+  export type ProjectScalarWhereInput = {
+    AND?: ProjectScalarWhereInput | ProjectScalarWhereInput[]
+    OR?: ProjectScalarWhereInput[]
+    NOT?: ProjectScalarWhereInput | ProjectScalarWhereInput[]
+    id?: StringFilter<"Project"> | string
+    name?: StringFilter<"Project"> | string
+    head?: StringNullableFilter<"Project"> | string | null
+    taskId?: StringNullableFilter<"Project"> | string | null
+    defaultCatalogItemId?: StringNullableFilter<"Project"> | string | null
+    createdAt?: DateTimeFilter<"Project"> | Date | string
+    updatedAt?: DateTimeFilter<"Project"> | Date | string
   }
 
   export type InvoiceCreateWithoutPaymentsInput = {
@@ -82237,6 +82566,15 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
+  export type ProjectCreateManyDefaultCatalogItemInput = {
+    id?: string
+    name: string
+    head?: string | null
+    taskId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type InvoiceItemUpdateWithoutCatalogItemInput = {
     id?: StringFieldUpdateOperationsInput | string
     memberName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -82295,6 +82633,37 @@ export namespace Prisma {
     taxPaise?: IntFieldUpdateOperationsInput | number
     totalPaise?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ProjectUpdateWithoutDefaultCatalogItemInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    head?: NullableStringFieldUpdateOperationsInput | string | null
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    heads?: ProjectHeadUpdateManyWithoutProjectNestedInput
+    tasks?: TaskUpdateManyWithoutProjectNestedInput
+  }
+
+  export type ProjectUncheckedUpdateWithoutDefaultCatalogItemInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    head?: NullableStringFieldUpdateOperationsInput | string | null
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    heads?: ProjectHeadUncheckedUpdateManyWithoutProjectNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutProjectNestedInput
+  }
+
+  export type ProjectUncheckedUpdateManyWithoutDefaultCatalogItemInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    head?: NullableStringFieldUpdateOperationsInput | string | null
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type DocumentRequestCreateManyDocumentInput = {
