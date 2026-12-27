@@ -11,7 +11,7 @@ const axios_1 = __importDefault(require("axios"));
 const client_1 = require("@prisma/client");
 const org_client_1 = require("../../prisma/generated/org-client");
 const dbUrl_1 = require("../utils/dbUrl");
-const mailerSend_1 = require("../utils/mailerSend");
+const orgEmailDispatcher_1 = require("../utils/orgEmailDispatcher");
 const redisClient_1 = __importDefault(require("../utils/redisClient"));
 const locks_1 = require("../utils/locks");
 const spacesUtils_1 = require("../utils/spacesUtils");
@@ -375,7 +375,7 @@ async function processTenant(org) {
                     corePrisma: core,
                     occurrence: occ,
                 });
-                await (0, mailerSend_1.sendTaskEmail)({
+                await (0, orgEmailDispatcher_1.sendOrgEmail)(tenant, {
                     to: recipient,
                     subject,
                     text,

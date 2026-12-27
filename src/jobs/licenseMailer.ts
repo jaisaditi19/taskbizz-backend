@@ -2,7 +2,7 @@
 
 import cron from "node-cron";
 import { getCorePrisma, getOrgPrisma } from "../di/container";
-import { sendTaskEmail } from "../utils/mailerSend";
+import { sendOrgEmail } from "../utils/orgEmailDispatcher";
 
 type LicenseReminder = {
   id: string;
@@ -73,11 +73,13 @@ function getReminderLabel(offsetDays: number) {
 ------------------------------------------------------- */
 
 async function sendLicenseReminderEmail({
+  orgPrisma,
   recipient,
   license,
   offsetDays,
   orgName,
 }: {
+  orgPrisma: any;
   recipient: LicenseRecipient;
   license: LicenseReminder["license"];
   offsetDays: number;
@@ -171,7 +173,7 @@ ${orgName}`;
     </div>
   `;
 
-  await sendTaskEmail({
+  await sendOrgEmail(orgPrisma, {
     to: recipient.email,
     subject,
     text,
@@ -324,6 +326,7 @@ async function processOrganization(orgId: string) {
 
         if (responsible?.email) {
           await sendLicenseReminderEmail({
+            orgPrisma,
             recipient: {
               email: responsible.email,
               name: responsible.name,
@@ -350,6 +353,7 @@ async function processOrganization(orgId: string) {
 
         if (client?.email) {
           await sendLicenseReminderEmail({
+            orgPrisma,
             recipient: {
               email: client.email,
               name: client.name,
@@ -512,7 +516,7 @@ Please review these licenses in TaskBizz.
      */
     for (const admin of adminRecipients) {
       try {
-        await sendTaskEmail({
+        await sendOrgEmail(orgPrisma, {
           to: admin.email!,
           subject: `License Expiry Summary — ${unassignedForAdmin.length} License(s)`,
           text: adminText,

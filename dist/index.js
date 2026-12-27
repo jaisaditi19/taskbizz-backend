@@ -45,11 +45,15 @@ const invoice_1 = __importDefault(require("./routes/invoice"));
 const clientPortal_1 = __importDefault(require("./routes/clientPortal"));
 const documentRequest_1 = __importDefault(require("./routes/documentRequest"));
 const superAdmin_1 = __importDefault(require("./routes/superAdmin"));
+const inbox_1 = __importDefault(require("./routes/inbox"));
+const auditLog_1 = __importDefault(require("./routes/auditLog"));
+const auditMiddleware_1 = require("./middlewares/auditMiddleware");
 // Jobs / other middlewares
 require("./jobs/cleanup");
 require("./jobs/cronMailer");
 const dailyReportMailer_1 = require("./jobs/dailyReportMailer");
 const subscriptionExpiryCron_1 = require("./jobs/subscriptionExpiryCron");
+const inboxSyncCron_1 = require("./jobs/inboxSyncCron");
 // import { startLicenseMailer } from "./jobs/licenseMailer";
 const gstSyncWorker_1 = require("./workers/gstSyncWorker");
 const subscription_1 = require("./middlewares/subscription");
@@ -142,6 +146,7 @@ app.use("/api/super-admin", superAdmin_1.default);
 app.use(auth_1.authenticate);
 app.use(orgMiddleware_1.orgMiddleware);
 app.use(subscription_1.attachSubscriptionContext);
+app.use(auditMiddleware_1.auditMiddleware);
 // ---------- Routes (protected) ----------
 app.use("/api/payment", payment_1.default);
 app.use("/api/org", org_1.default);
@@ -166,13 +171,16 @@ app.use("/api/documents", documentRoutes_1.default);
 app.use("/api/wallet", wallet_1.default);
 app.use("/api/client-groups", clientGroup_1.default);
 app.use("/api/invoices", invoice_1.default);
+app.use("/api/audit-logs", auditLog_1.default);
 app.use("/api/document-requests", documentRequest_1.default);
+app.use("/api/inbox", inbox_1.default);
 // ---------- Start server & graceful shutdown ----------
 const PORT = process.env.PORT || 8080;
 initPrismaAndFactories()
     .then(({ orgFactory }) => {
     (0, dailyReportMailer_1.startDailyReportMailer)();
     (0, subscriptionExpiryCron_1.startSubscriptionExpiryCron)();
+    (0, inboxSyncCron_1.startInboxSyncCron)();
     // startLicenseMailer();
     // GST sync worker starts strictly on-demand when a sync job is queued (0 startup Redis calls)
     server.listen(PORT, () => console.log(`Server running on port ${PORT} (pid=${process.pid})`));

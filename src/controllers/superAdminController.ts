@@ -2,6 +2,7 @@
 import type { Request, Response } from "express";
 import { getCorePrisma, getOrgPrisma } from "../di/container";
 import { paiseToRupees } from "../config/walletRates";
+import { setOrgImapSyncEnabled } from "../jobs/inboxSyncCron";
 
 function daysBetween(now: Date, future: Date): number {
   return Math.ceil((future.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
@@ -536,17 +537,22 @@ export async function getSuperAdminOrganizationDetail(req: Request, res: Respons
     let orgStats: any = null;
     try {
       const orgPrisma = (await getOrgPrisma(orgId)) as any;
-      const [clientsCount, tasksCount, invoicesCount, wallet] = await Promise.all([
-        orgPrisma.client.count(),
-        orgPrisma.task.count(),
-        orgPrisma.invoice.count().catch(() => 0),
-        orgPrisma.wallet.findFirst().catch(() => null),
-      ]);
+      const [clientsCount, tasksCount, invoicesCount, wallet, emailCfg] =
+        await Promise.all([
+          orgPrisma.client.count(),
+          orgPrisma.task.count(),
+          orgPrisma.invoice.count().catch(() => 0),
+          orgPrisma.wallet.findFirst().catch(() => null),
+          orgPrisma.orgEmailConfig
+            .findFirst({ select: { addonEnabled: true } })
+            .catch(() => null),
+        ]);
       orgStats = {
         clientsCount,
         tasksCount,
         invoicesCount,
         walletBalanceRupees: wallet ? paiseToRupees(wallet.balancePaise) : 0,
+        emailAddonEnabled: Boolean(emailCfg?.addonEnabled),
       };
     } catch (e) {
       console.warn(`[superAdmin] Failed to fetch live stats for org ${orgId}:`, e);
@@ -571,6 +577,78 @@ export async function getSuperAdminOrganizationDetail(req: Request, res: Respons
     return res.status(500).json({
       ok: false,
       message: err.message || "Failed to load organization details",
+    });
+  }
+}
+
+/**
+ * PATCH /api/super-admin/organizations/:orgId/email-addon
+ * Body: { enabled: boolean }
+ * Unlocks or locks the Custom Email (SMTP) add-on for an organization.
+ */
+export async function toggleSuperAdminOrgEmailAddon(req: Request, res: Response) {
+  try {
+    const { orgId } = req.params;
+    const { enabled } = req.body || {};
+
+    if (typeof enabled !== "boolean") {
+      return res.status(400).json({
+        ok: false,
+        message: "enabled (boolean) is required",
+      });
+    }
+
+    const core = getCorePrisma();
+    await core.organization.update({
+      where: { id: orgId },
+      data: { emailAddonEnabled: enabled },
+    });
+
+    const orgPrisma = (await getOrgPrisma(orgId)) as any;
+    const existing = await orgPrisma.orgEmailConfig.findFirst();
+
+    if (existing) {
+      await orgPrisma.orgEmailConfig.update({
+        where: { id: existing.id },
+        data: {
+          addonEnabled: enabled,
+          ...(enabled ? {} : { isEnabled: false, imapEnabled: false }),
+        },
+      });
+      setOrgImapSyncEnabled(
+        orgId,
+        Boolean(enabled && existing.imapEnabled && existing.imapHost)
+      );
+    } else {
+      await orgPrisma.orgEmailConfig.create({
+        data: {
+          addonEnabled: enabled,
+          isEnabled: false,
+          provider: "CUSTOM_SMTP",
+          fromName: "",
+          fromEmail: "",
+          smtpHost: "",
+          smtpPort: 465,
+          smtpSecure: true,
+          smtpUser: "",
+          smtpPassEncrypted: "",
+        },
+      });
+    }
+
+    return res.json({
+      ok: true,
+      orgId,
+      emailAddonEnabled: enabled,
+      message: enabled
+        ? "Custom Email add-on unlocked for organization."
+        : "Custom Email add-on locked for organization.",
+    });
+  } catch (err: any) {
+    console.error("toggleSuperAdminOrgEmailAddon error:", err);
+    return res.status(500).json({
+      ok: false,
+      message: err.message || "Failed to update email add-on",
     });
   }
 }

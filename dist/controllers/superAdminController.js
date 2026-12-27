@@ -4,8 +4,10 @@ exports.getSuperAdminSummary = getSuperAdminSummary;
 exports.listSuperAdminOrganizations = listSuperAdminOrganizations;
 exports.getSuperAdminRenewals = getSuperAdminRenewals;
 exports.getSuperAdminOrganizationDetail = getSuperAdminOrganizationDetail;
+exports.toggleSuperAdminOrgEmailAddon = toggleSuperAdminOrgEmailAddon;
 const container_1 = require("../di/container");
 const walletRates_1 = require("../config/walletRates");
+const inboxSyncCron_1 = require("../jobs/inboxSyncCron");
 function daysBetween(now, future) {
     return Math.ceil((future.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
 }
@@ -493,17 +495,21 @@ async function getSuperAdminOrganizationDetail(req, res) {
         let orgStats = null;
         try {
             const orgPrisma = (await (0, container_1.getOrgPrisma)(orgId));
-            const [clientsCount, tasksCount, invoicesCount, wallet] = await Promise.all([
+            const [clientsCount, tasksCount, invoicesCount, wallet, emailCfg] = await Promise.all([
                 orgPrisma.client.count(),
                 orgPrisma.task.count(),
                 orgPrisma.invoice.count().catch(() => 0),
                 orgPrisma.wallet.findFirst().catch(() => null),
+                orgPrisma.orgEmailConfig
+                    .findFirst({ select: { addonEnabled: true } })
+                    .catch(() => null),
             ]);
             orgStats = {
                 clientsCount,
                 tasksCount,
                 invoicesCount,
                 walletBalanceRupees: wallet ? (0, walletRates_1.paiseToRupees)(wallet.balancePaise) : 0,
+                emailAddonEnabled: Boolean(emailCfg?.addonEnabled),
             };
         }
         catch (e) {
@@ -529,6 +535,71 @@ async function getSuperAdminOrganizationDetail(req, res) {
         return res.status(500).json({
             ok: false,
             message: err.message || "Failed to load organization details",
+        });
+    }
+}
+/**
+ * PATCH /api/super-admin/organizations/:orgId/email-addon
+ * Body: { enabled: boolean }
+ * Unlocks or locks the Custom Email (SMTP) add-on for an organization.
+ */
+async function toggleSuperAdminOrgEmailAddon(req, res) {
+    try {
+        const { orgId } = req.params;
+        const { enabled } = req.body || {};
+        if (typeof enabled !== "boolean") {
+            return res.status(400).json({
+                ok: false,
+                message: "enabled (boolean) is required",
+            });
+        }
+        const core = (0, container_1.getCorePrisma)();
+        await core.organization.update({
+            where: { id: orgId },
+            data: { emailAddonEnabled: enabled },
+        });
+        const orgPrisma = (await (0, container_1.getOrgPrisma)(orgId));
+        const existing = await orgPrisma.orgEmailConfig.findFirst();
+        if (existing) {
+            await orgPrisma.orgEmailConfig.update({
+                where: { id: existing.id },
+                data: {
+                    addonEnabled: enabled,
+                    ...(enabled ? {} : { isEnabled: false, imapEnabled: false }),
+                },
+            });
+            (0, inboxSyncCron_1.setOrgImapSyncEnabled)(orgId, Boolean(enabled && existing.imapEnabled && existing.imapHost));
+        }
+        else {
+            await orgPrisma.orgEmailConfig.create({
+                data: {
+                    addonEnabled: enabled,
+                    isEnabled: false,
+                    provider: "CUSTOM_SMTP",
+                    fromName: "",
+                    fromEmail: "",
+                    smtpHost: "",
+                    smtpPort: 465,
+                    smtpSecure: true,
+                    smtpUser: "",
+                    smtpPassEncrypted: "",
+                },
+            });
+        }
+        return res.json({
+            ok: true,
+            orgId,
+            emailAddonEnabled: enabled,
+            message: enabled
+                ? "Custom Email add-on unlocked for organization."
+                : "Custom Email add-on locked for organization.",
+        });
+    }
+    catch (err) {
+        console.error("toggleSuperAdminOrgEmailAddon error:", err);
+        return res.status(500).json({
+            ok: false,
+            message: err.message || "Failed to update email add-on",
         });
     }
 }

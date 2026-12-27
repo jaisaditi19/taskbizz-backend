@@ -34,6 +34,7 @@ import { getCorePrisma, getOrgPrisma } from "../di/container";
 import { requireDocsFeatureIfDocOps } from "../middlewares/featureGates";
 import { notifyUsers, notifyCounterparties } from "../utils/notify";
 import { sendTaskEmail } from "../utils/mailerSend";
+import { sendOrgEmail } from "../utils/orgEmailDispatcher";
 import {
   startOfDay,
   endOfDay,
@@ -1372,12 +1373,64 @@ export async function getKanbanTasks(req: any, res: any) {
       skip: 1,
       cursor: { id: cursor },
     }),
+    include: {
+      assignees: { select: { userId: true } },
+      task: {
+        select: {
+          id: true,
+          title: true,
+          clientId: true,
+          projectId: true,
+          recurrenceRule: true,
+          recurrenceEndDate: true,
+          project: { select: { id: true, name: true } },
+        },
+      },
+    },
   });
 
   const nextCursor = rows.at(-1)?.id ?? null;
 
+  // Resolve assignee names from Core DB
+  const userIdSet = new Set<string>();
+  for (const r of rows as any[]) {
+    if (r.assignedToId) userIdSet.add(r.assignedToId);
+    for (const a of r.assignees || []) {
+      if (a.userId) userIdSet.add(a.userId);
+    }
+  }
+  const userMap = new Map<string, { id: string; name: string }>();
+  if (userIdSet.size > 0) {
+    const corePrisma = await getCorePrisma();
+    const coreUsers = await corePrisma.user.findMany({
+      where: { id: { in: Array.from(userIdSet) } },
+      select: { id: true, name: true },
+    });
+    for (const u of coreUsers) userMap.set(u.id, u);
+  }
+
+  const tasks = rows.map((r: any) => {
+    const ids =
+      Array.isArray(r.assignees) && r.assignees.length > 0
+        ? r.assignees.map((a: any) => a.userId)
+        : r.assignedToId
+          ? [r.assignedToId]
+          : [];
+    const assignedUsers = ids
+      .map((id: string) => userMap.get(id))
+      .filter(Boolean);
+    return {
+      ...r,
+      occurrenceStart: r.startDate,
+      occurrenceDue: r.dueDate,
+      assignedToIds: ids,
+      assignedTo: r.assignedToId ? userMap.get(r.assignedToId) ?? null : assignedUsers[0] ?? null,
+      assignedUsers,
+    };
+  });
+
   res.json({
-    tasks: rows,
+    tasks,
     nextCursor,
   });
 }
@@ -3515,8 +3568,8 @@ export async function sendTaskToClient(
       contentType: a.contentType,
     }));
 
-    // Send email (assumes sendTaskEmail supports an `attachments` array)
-    await sendTaskEmail({
+    // Send email via org SMTP if enabled (falls back to MailerSend)
+    await sendOrgEmail(orgPrisma, {
       to: client.email,
       subject,
       text,
@@ -5156,7 +5209,7 @@ export async function notifyOccurrenceAssigneesAndClient(
           .filter((u: any) => !!u.email)
           .map(async (user: any) => {
             try {
-              await sendTaskEmail({
+              await sendOrgEmail(orgPrisma, {
                 to: user.email!,
                 subject: emailSubject,
                 text: plainTextFromHtml(emailBody),
@@ -5288,7 +5341,7 @@ export async function notifyOccurrenceAssigneesAndClient(
          disposition: "attachment",
        }));
 
-       await sendTaskEmail({
+       await sendOrgEmail(orgPrisma, {
          to: client.email!,
          subject: subjectWithTask,
          text: plainTextFromHtml(finalHtml),
@@ -5303,7 +5356,7 @@ export async function notifyOccurrenceAssigneesAndClient(
          contentType: a.contentType,
        }));
 
-       await sendTaskEmail({
+       await sendOrgEmail(orgPrisma, {
          to: client.email!,
          subject: subjectWithTask,
          text: plainTextFromHtml(finalHtml),

@@ -6,7 +6,7 @@ exports.reviewDocumentRequest = reviewDocumentRequest;
 exports.deleteDocumentRequest = deleteDocumentRequest;
 const container_1 = require("../di/container");
 const spacesUtils_1 = require("../utils/spacesUtils");
-const mailerSend_1 = require("../utils/mailerSend");
+const orgEmailDispatcher_1 = require("../utils/orgEmailDispatcher");
 const myoperator_1 = require("../integrations/whatsapp/myoperator");
 async function resolveOrgPrisma(req) {
     const maybe = req.orgPrisma;
@@ -136,7 +136,7 @@ async function createDocumentRequests(req, res) {
                 const listText = created
                     .map((d) => `- ${d.title}${d.description ? ` (${d.description})` : ""}`)
                     .join("\n");
-                await (0, mailerSend_1.sendAuthEmail)({
+                await (0, orgEmailDispatcher_1.sendOrgEmail)(prisma, {
                     to: client.email,
                     subject: `Document Request from ${orgName}`,
                     text: `Hello ${client.name},\n\n${orgName} has requested the following document(s):\n${listText}\n\nPlease upload them in your Client Portal:\n${portalUrl}`,

@@ -10,5 +10,6 @@ router.use(auth_1.authenticate, requireSuperAdmin_1.requireSuperAdmin);
 router.get("/summary", superAdminController_1.getSuperAdminSummary);
 router.get("/organizations", superAdminController_1.listSuperAdminOrganizations);
 router.get("/organizations/:orgId", superAdminController_1.getSuperAdminOrganizationDetail);
+router.patch("/organizations/:orgId/email-addon", superAdminController_1.toggleSuperAdminOrgEmailAddon);
 router.get("/renewals", superAdminController_1.getSuperAdminRenewals);
 exports.default = router;

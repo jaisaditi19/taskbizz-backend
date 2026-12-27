@@ -12,7 +12,7 @@ exports.stopDailyReportMailer = stopDailyReportMailer;
 const node_cron_1 = __importDefault(require("node-cron"));
 const p_limit_1 = __importDefault(require("p-limit"));
 const container_1 = require("../di/container");
-const mailerSend_1 = require("../utils/mailerSend");
+const orgEmailDispatcher_1 = require("../utils/orgEmailDispatcher");
 const locks_1 = require("../utils/locks");
 const dailyTaskReportService_1 = require("../services/dailyTaskReportService");
 const dailyTaskExcelService_1 = require("../services/dailyTaskExcelService");
@@ -100,7 +100,7 @@ async function sendReportToRecipient({ orgId, recipient, }) {
     // ==================================================
     // SEND EMAIL
     // ==================================================
-    await (0, mailerSend_1.sendTaskEmail)({
+    await (0, orgEmailDispatcher_1.sendOrgEmail)(tenant, {
         to: recipient.email,
         subject,
         text,

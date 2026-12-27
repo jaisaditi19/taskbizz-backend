@@ -70,7 +70,7 @@ const emailUtils_1 = require("../utils/emailUtils");
 const container_1 = require("../di/container");
 const featureGates_1 = require("../middlewares/featureGates");
 const notify_1 = require("../utils/notify");
-const mailerSend_1 = require("../utils/mailerSend");
+const orgEmailDispatcher_1 = require("../utils/orgEmailDispatcher");
 const date_fns_1 = require("date-fns");
 const cache_1 = require("../utils/cache");
 const axios_1 = __importDefault(require("axios"));
@@ -1189,10 +1189,62 @@ async function getKanbanTasks(req, res) {
             skip: 1,
             cursor: { id: cursor },
         }),
+        include: {
+            assignees: { select: { userId: true } },
+            task: {
+                select: {
+                    id: true,
+                    title: true,
+                    clientId: true,
+                    projectId: true,
+                    recurrenceRule: true,
+                    recurrenceEndDate: true,
+                    project: { select: { id: true, name: true } },
+                },
+            },
+        },
     });
     const nextCursor = rows.at(-1)?.id ?? null;
+    // Resolve assignee names from Core DB
+    const userIdSet = new Set();
+    for (const r of rows) {
+        if (r.assignedToId)
+            userIdSet.add(r.assignedToId);
+        for (const a of r.assignees || []) {
+            if (a.userId)
+                userIdSet.add(a.userId);
+        }
+    }
+    const userMap = new Map();
+    if (userIdSet.size > 0) {
+        const corePrisma = await (0, container_1.getCorePrisma)();
+        const coreUsers = await corePrisma.user.findMany({
+            where: { id: { in: Array.from(userIdSet) } },
+            select: { id: true, name: true },
+        });
+        for (const u of coreUsers)
+            userMap.set(u.id, u);
+    }
+    const tasks = rows.map((r) => {
+        const ids = Array.isArray(r.assignees) && r.assignees.length > 0
+            ? r.assignees.map((a) => a.userId)
+            : r.assignedToId
+                ? [r.assignedToId]
+                : [];
+        const assignedUsers = ids
+            .map((id) => userMap.get(id))
+            .filter(Boolean);
+        return {
+            ...r,
+            occurrenceStart: r.startDate,
+            occurrenceDue: r.dueDate,
+            assignedToIds: ids,
+            assignedTo: r.assignedToId ? userMap.get(r.assignedToId) ?? null : assignedUsers[0] ?? null,
+            assignedUsers,
+        };
+    });
     res.json({
-        tasks: rows,
+        tasks,
         nextCursor,
     });
 }
@@ -2955,8 +3007,8 @@ async function sendTaskToClient(req, res) {
             content: a.content,
             contentType: a.contentType,
         }));
-        // Send email (assumes sendTaskEmail supports an `attachments` array)
-        await (0, mailerSend_1.sendTaskEmail)({
+        // Send email via org SMTP if enabled (falls back to MailerSend)
+        await (0, orgEmailDispatcher_1.sendOrgEmail)(orgPrisma, {
             to: client.email,
             subject,
             text,
@@ -4257,7 +4309,7 @@ notificationPayload, opts = {}) {
             .filter((u) => !!u.email)
             .map(async (user) => {
             try {
-                await (0, mailerSend_1.sendTaskEmail)({
+                await (0, orgEmailDispatcher_1.sendOrgEmail)(orgPrisma, {
                     to: user.email,
                     subject: emailSubject,
                     text: plainTextFromHtml(emailBody),
@@ -4371,7 +4423,7 @@ notificationPayload, opts = {}) {
                         type: a.contentType || "application/octet-stream",
                         disposition: "attachment",
                     }));
-                    await (0, mailerSend_1.sendTaskEmail)({
+                    await (0, orgEmailDispatcher_1.sendOrgEmail)(orgPrisma, {
                         to: client.email,
                         subject: subjectWithTask,
                         text: plainTextFromHtml(finalHtml),
@@ -4386,7 +4438,7 @@ notificationPayload, opts = {}) {
                         content: a.content,
                         contentType: a.contentType,
                     }));
-                    await (0, mailerSend_1.sendTaskEmail)({
+                    await (0, orgEmailDispatcher_1.sendOrgEmail)(orgPrisma, {
                         to: client.email,
                         subject: subjectWithTask,
                         text: plainTextFromHtml(finalHtml),

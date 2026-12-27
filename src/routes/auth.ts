@@ -14,6 +14,11 @@ import {
   refreshToken
 } from "../controllers/authController";
 import { authenticate } from "../middlewares/auth";
+import {
+  setupTwoFactor,
+  confirmTwoFactor,
+  verifyTwoFactorLogin,
+} from "../controllers/twoFactorController";
 
 const router = Router();
 
@@ -52,6 +57,10 @@ router.post("/logout", logoutUser);
 router.post("/google-login", authLimiter, googleLogin);
 router.post("/refresh-token", refreshToken);
 
+// Two-Factor Authentication (TOTP Authenticator)
+router.post("/2fa/setup", authLimiter, setupTwoFactor);
+router.post("/2fa/confirm", authLimiter, confirmTwoFactor);
+router.post("/2fa/verify-login", authLimiter, verifyTwoFactorLogin);
 
 export default router;
 

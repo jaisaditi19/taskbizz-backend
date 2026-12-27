@@ -12,6 +12,7 @@ const client_s3_1 = require("@aws-sdk/client-s3");
 const s3_request_presigner_1 = require("@aws-sdk/s3-request-presigner");
 const spaces_1 = require("../config/spaces");
 const mailerSend_1 = require("./mailerSend");
+const orgEmailDispatcher_1 = require("./orgEmailDispatcher");
 const walletRates_1 = require("../config/walletRates");
 function formatPdfCurrency(paise) {
     return `Rs. ${(0, walletRates_1.paiseToRupees)(paise).toFixed(2)}`;
@@ -357,7 +358,7 @@ async function uploadClientInvoicePdf(orgId, invoiceNumber, buffer) {
  * Sends the invoice PDF to the billing email address via MailerSend.
  */
 async function sendClientInvoiceEmail(params) {
-    const { to, firmName, billToName, invoiceNumber, totalPaise, balancePaise, dueDate, pdfBuffer, pdfUrl, } = params;
+    const { to, firmName, billToName, invoiceNumber, totalPaise, balancePaise, dueDate, pdfBuffer, pdfUrl, orgPrisma, } = params;
     const totalFmt = (0, walletRates_1.formatRupees)(totalPaise);
     const balanceFmt = (0, walletRates_1.formatRupees)(balancePaise);
     const dueFmt = fmtDate(dueDate);
@@ -392,7 +393,7 @@ async function sendClientInvoiceEmail(params) {
       <p style="color:#6B7280;font-size:12px;margin-top:24px;">Sent via TaskBizz</p>
     </div>
   `;
-    await (0, mailerSend_1.sendTaskEmail)({
+    const emailPayload = {
         to,
         subject,
         text,
@@ -403,5 +404,11 @@ async function sendClientInvoiceEmail(params) {
                 content: pdfBuffer,
             },
         ],
-    });
+    };
+    if (orgPrisma) {
+        await (0, orgEmailDispatcher_1.sendOrgEmail)(orgPrisma, emailPayload);
+    }
+    else {
+        await (0, mailerSend_1.sendTaskEmail)(emailPayload);
+    }
 }

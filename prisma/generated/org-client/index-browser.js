@@ -134,7 +134,13 @@ exports.Prisma.ClientScalarFieldEnum = {
   clientCommunication: 'clientCommunication',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
-  status: 'status'
+  status: 'status',
+  groupId: 'groupId',
+  portalEnabled: 'portalEnabled',
+  portalOtpHash: 'portalOtpHash',
+  portalOtpExpires: 'portalOtpExpires',
+  portalOtpSentAt: 'portalOtpSentAt',
+  portalLastLoginAt: 'portalLastLoginAt'
 };
 
 exports.Prisma.ProjectScalarFieldEnum = {
@@ -144,6 +150,12 @@ exports.Prisma.ProjectScalarFieldEnum = {
   taskId: 'taskId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ProjectHeadScalarFieldEnum = {
+  id: 'id',
+  projectId: 'projectId',
+  userId: 'userId'
 };
 
 exports.Prisma.TaskScalarFieldEnum = {
@@ -167,7 +179,8 @@ exports.Prisma.TaskScalarFieldEnum = {
   createdById: 'createdById',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
-  clientMailSendCount: 'clientMailSendCount'
+  clientMailSendCount: 'clientMailSendCount',
+  isBilled: 'isBilled'
 };
 
 exports.Prisma.TaskCustomFieldScalarFieldEnum = {
@@ -304,7 +317,8 @@ exports.Prisma.ConversationMemberScalarFieldEnum = {
   id: 'id',
   conversationId: 'conversationId',
   userId: 'userId',
-  role: 'role'
+  role: 'role',
+  lastReadAt: 'lastReadAt'
 };
 
 exports.Prisma.MessageScalarFieldEnum = {
@@ -314,6 +328,13 @@ exports.Prisma.MessageScalarFieldEnum = {
   body: 'body',
   attachments: 'attachments',
   createdAt: 'createdAt'
+};
+
+exports.Prisma.MessageDeliveryScalarFieldEnum = {
+  id: 'id',
+  messageId: 'messageId',
+  userId: 'userId',
+  deliveredAt: 'deliveredAt'
 };
 
 exports.Prisma.MessageReadScalarFieldEnum = {
@@ -441,6 +462,270 @@ exports.Prisma.GstReturnStatusScalarFieldEnum = {
   fetchedAt: 'fetchedAt'
 };
 
+exports.Prisma.WalletScalarFieldEnum = {
+  id: 'id',
+  balancePaise: 'balancePaise',
+  currency: 'currency',
+  lowBalanceAlertAt: 'lowBalanceAlertAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.WalletTransactionScalarFieldEnum = {
+  id: 'id',
+  walletId: 'walletId',
+  type: 'type',
+  service: 'service',
+  amountPaise: 'amountPaise',
+  balanceAfter: 'balanceAfter',
+  clientId: 'clientId',
+  taskId: 'taskId',
+  userId: 'userId',
+  referenceId: 'referenceId',
+  description: 'description',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.ClientGroupScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  primaryClientId: 'primaryClientId',
+  billingName: 'billingName',
+  billingEmail: 'billingEmail',
+  billingMobile: 'billingMobile',
+  billingAddress: 'billingAddress',
+  billingGstin: 'billingGstin',
+  billingState: 'billingState',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.InvoiceSettingsScalarFieldEnum = {
+  id: 'id',
+  firmName: 'firmName',
+  gstin: 'gstin',
+  pan: 'pan',
+  address: 'address',
+  city: 'city',
+  state: 'state',
+  pincode: 'pincode',
+  email: 'email',
+  phone: 'phone',
+  logoUrl: 'logoUrl',
+  prefix: 'prefix',
+  nextNumber: 'nextNumber',
+  padding: 'padding',
+  gstEnabled: 'gstEnabled',
+  defaultTaxRate: 'defaultTaxRate',
+  defaultSacCode: 'defaultSacCode',
+  bankName: 'bankName',
+  accountName: 'accountName',
+  accountNumber: 'accountNumber',
+  ifscCode: 'ifscCode',
+  upiId: 'upiId',
+  defaultDueDays: 'defaultDueDays',
+  defaultNotes: 'defaultNotes',
+  defaultTerms: 'defaultTerms',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.InvoiceScalarFieldEnum = {
+  id: 'id',
+  invoiceNumber: 'invoiceNumber',
+  type: 'type',
+  status: 'status',
+  clientId: 'clientId',
+  clientGroupId: 'clientGroupId',
+  isGroupInvoice: 'isGroupInvoice',
+  billToName: 'billToName',
+  billToGstin: 'billToGstin',
+  billToPan: 'billToPan',
+  billToAddress: 'billToAddress',
+  billToState: 'billToState',
+  billToEmail: 'billToEmail',
+  billToMobile: 'billToMobile',
+  issueDate: 'issueDate',
+  dueDate: 'dueDate',
+  placeOfSupply: 'placeOfSupply',
+  isInterState: 'isInterState',
+  subtotalPaise: 'subtotalPaise',
+  discountPaise: 'discountPaise',
+  cgstPaise: 'cgstPaise',
+  sgstPaise: 'sgstPaise',
+  igstPaise: 'igstPaise',
+  totalPaise: 'totalPaise',
+  paidPaise: 'paidPaise',
+  balancePaise: 'balancePaise',
+  notes: 'notes',
+  terms: 'terms',
+  pdfKey: 'pdfKey',
+  pdfUrl: 'pdfUrl',
+  sentAt: 'sentAt',
+  createdById: 'createdById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.InvoiceItemScalarFieldEnum = {
+  id: 'id',
+  invoiceId: 'invoiceId',
+  clientId: 'clientId',
+  memberName: 'memberName',
+  memberPan: 'memberPan',
+  taskId: 'taskId',
+  description: 'description',
+  sacCode: 'sacCode',
+  quantity: 'quantity',
+  ratePaise: 'ratePaise',
+  discountPaise: 'discountPaise',
+  taxRate: 'taxRate',
+  taxablePaise: 'taxablePaise',
+  taxPaise: 'taxPaise',
+  totalPaise: 'totalPaise',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.InvoicePaymentScalarFieldEnum = {
+  id: 'id',
+  invoiceId: 'invoiceId',
+  amountPaise: 'amountPaise',
+  method: 'method',
+  referenceNo: 'referenceNo',
+  paidAt: 'paidAt',
+  notes: 'notes',
+  recordedById: 'recordedById',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.ClientDocumentScalarFieldEnum = {
+  id: 'id',
+  clientId: 'clientId',
+  taskId: 'taskId',
+  fileName: 'fileName',
+  fileSize: 'fileSize',
+  mimeType: 'mimeType',
+  spacesKey: 'spacesKey',
+  uploadedBy: 'uploadedBy',
+  category: 'category',
+  notes: 'notes',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.ClientPortalAuditLogScalarFieldEnum = {
+  id: 'id',
+  clientId: 'clientId',
+  action: 'action',
+  resourceType: 'resourceType',
+  resourceId: 'resourceId',
+  details: 'details',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.DocumentRequestScalarFieldEnum = {
+  id: 'id',
+  clientId: 'clientId',
+  taskId: 'taskId',
+  occurrenceId: 'occurrenceId',
+  title: 'title',
+  description: 'description',
+  status: 'status',
+  requestedById: 'requestedById',
+  assignedToId: 'assignedToId',
+  documentId: 'documentId',
+  reviewNote: 'reviewNote',
+  dueDate: 'dueDate',
+  uploadedAt: 'uploadedAt',
+  reviewedAt: 'reviewedAt',
+  reviewedById: 'reviewedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.OrgEmailConfigScalarFieldEnum = {
+  id: 'id',
+  addonEnabled: 'addonEnabled',
+  isEnabled: 'isEnabled',
+  provider: 'provider',
+  fromName: 'fromName',
+  fromEmail: 'fromEmail',
+  replyTo: 'replyTo',
+  smtpHost: 'smtpHost',
+  smtpPort: 'smtpPort',
+  smtpSecure: 'smtpSecure',
+  smtpUser: 'smtpUser',
+  smtpPassEncrypted: 'smtpPassEncrypted',
+  lastVerifiedAt: 'lastVerifiedAt',
+  lastError: 'lastError',
+  imapEnabled: 'imapEnabled',
+  imapHost: 'imapHost',
+  imapPort: 'imapPort',
+  imapSecure: 'imapSecure',
+  lastSyncedUid: 'lastSyncedUid',
+  lastSyncedAt: 'lastSyncedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.InboxThreadScalarFieldEnum = {
+  id: 'id',
+  subject: 'subject',
+  normalizedSubject: 'normalizedSubject',
+  clientId: 'clientId',
+  participantEmail: 'participantEmail',
+  participantName: 'participantName',
+  assignedToId: 'assignedToId',
+  status: 'status',
+  isRead: 'isRead',
+  lastMessageAt: 'lastMessageAt',
+  snippet: 'snippet',
+  taskId: 'taskId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.InboxMessageScalarFieldEnum = {
+  id: 'id',
+  threadId: 'threadId',
+  direction: 'direction',
+  messageId: 'messageId',
+  inReplyTo: 'inReplyTo',
+  imapUid: 'imapUid',
+  fromEmail: 'fromEmail',
+  fromName: 'fromName',
+  toEmail: 'toEmail',
+  ccEmails: 'ccEmails',
+  subject: 'subject',
+  textBody: 'textBody',
+  htmlBody: 'htmlBody',
+  attachments: 'attachments',
+  sentByUserId: 'sentByUserId',
+  sentAt: 'sentAt',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.AuditLogScalarFieldEnum = {
+  id: 'id',
+  actorId: 'actorId',
+  actorName: 'actorName',
+  actorEmail: 'actorEmail',
+  actorRole: 'actorRole',
+  action: 'action',
+  method: 'method',
+  path: 'path',
+  resourceType: 'resourceType',
+  resourceId: 'resourceId',
+  statusCode: 'statusCode',
+  details: 'details',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -548,9 +833,68 @@ exports.ReminderStatus = exports.$Enums.ReminderStatus = {
   CANCELLED: 'CANCELLED'
 };
 
+exports.WalletTxType = exports.$Enums.WalletTxType = {
+  CREDIT: 'CREDIT',
+  DEBIT: 'DEBIT'
+};
+
+exports.WalletServiceType = exports.$Enums.WalletServiceType = {
+  WALLET_RECHARGE: 'WALLET_RECHARGE',
+  GST_LOOKUP: 'GST_LOOKUP',
+  GST_RETURNS_FETCH: 'GST_RETURNS_FETCH',
+  GST_BULK_SYNC: 'GST_BULK_SYNC',
+  WHATSAPP_NOTIFICATION: 'WHATSAPP_NOTIFICATION',
+  REFUND: 'REFUND',
+  ADMIN_ADJUSTMENT: 'ADMIN_ADJUSTMENT'
+};
+
+exports.InvoiceType = exports.$Enums.InvoiceType = {
+  TAX_INVOICE: 'TAX_INVOICE',
+  PROFORMA: 'PROFORMA',
+  CREDIT_NOTE: 'CREDIT_NOTE'
+};
+
+exports.InvoiceStatus = exports.$Enums.InvoiceStatus = {
+  DRAFT: 'DRAFT',
+  SENT: 'SENT',
+  PARTIALLY_PAID: 'PARTIALLY_PAID',
+  PAID: 'PAID',
+  OVERDUE: 'OVERDUE',
+  CANCELLED: 'CANCELLED'
+};
+
+exports.InvoicePaymentMethod = exports.$Enums.InvoicePaymentMethod = {
+  CASH: 'CASH',
+  BANK_TRANSFER: 'BANK_TRANSFER',
+  UPI: 'UPI',
+  CHEQUE: 'CHEQUE',
+  RAZORPAY: 'RAZORPAY',
+  OTHER: 'OTHER'
+};
+
+exports.DocumentRequestStatus = exports.$Enums.DocumentRequestStatus = {
+  PENDING: 'PENDING',
+  UPLOADED: 'UPLOADED',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+};
+
+exports.InboxThreadStatus = exports.$Enums.InboxThreadStatus = {
+  OPEN: 'OPEN',
+  IN_PROGRESS: 'IN_PROGRESS',
+  RESOLVED: 'RESOLVED',
+  ARCHIVED: 'ARCHIVED'
+};
+
+exports.InboxDirection = exports.$Enums.InboxDirection = {
+  INBOUND: 'INBOUND',
+  OUTBOUND: 'OUTBOUND'
+};
+
 exports.Prisma.ModelName = {
   Client: 'Client',
   Project: 'Project',
+  ProjectHead: 'ProjectHead',
   Task: 'Task',
   TaskCustomField: 'TaskCustomField',
   TaskCustomValue: 'TaskCustomValue',
@@ -566,6 +910,7 @@ exports.Prisma.ModelName = {
   Conversation: 'Conversation',
   ConversationMember: 'ConversationMember',
   Message: 'Message',
+  MessageDelivery: 'MessageDelivery',
   MessageRead: 'MessageRead',
   DirectoryUser: 'DirectoryUser',
   EmailLog: 'EmailLog',
@@ -575,7 +920,21 @@ exports.Prisma.ModelName = {
   LicenseHistory: 'LicenseHistory',
   LicenseAttachment: 'LicenseAttachment',
   ScheduledReminder: 'ScheduledReminder',
-  GstReturnStatus: 'GstReturnStatus'
+  GstReturnStatus: 'GstReturnStatus',
+  Wallet: 'Wallet',
+  WalletTransaction: 'WalletTransaction',
+  ClientGroup: 'ClientGroup',
+  InvoiceSettings: 'InvoiceSettings',
+  Invoice: 'Invoice',
+  InvoiceItem: 'InvoiceItem',
+  InvoicePayment: 'InvoicePayment',
+  ClientDocument: 'ClientDocument',
+  ClientPortalAuditLog: 'ClientPortalAuditLog',
+  DocumentRequest: 'DocumentRequest',
+  OrgEmailConfig: 'OrgEmailConfig',
+  InboxThread: 'InboxThread',
+  InboxMessage: 'InboxMessage',
+  AuditLog: 'AuditLog'
 };
 
 /**

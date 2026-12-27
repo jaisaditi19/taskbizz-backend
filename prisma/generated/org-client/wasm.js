@@ -135,7 +135,12 @@ exports.Prisma.ClientScalarFieldEnum = {
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   status: 'status',
-  groupId: 'groupId'
+  groupId: 'groupId',
+  portalEnabled: 'portalEnabled',
+  portalOtpHash: 'portalOtpHash',
+  portalOtpExpires: 'portalOtpExpires',
+  portalOtpSentAt: 'portalOtpSentAt',
+  portalLastLoginAt: 'portalLastLoginAt'
 };
 
 exports.Prisma.ProjectScalarFieldEnum = {
@@ -595,6 +600,132 @@ exports.Prisma.InvoicePaymentScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.ClientDocumentScalarFieldEnum = {
+  id: 'id',
+  clientId: 'clientId',
+  taskId: 'taskId',
+  fileName: 'fileName',
+  fileSize: 'fileSize',
+  mimeType: 'mimeType',
+  spacesKey: 'spacesKey',
+  uploadedBy: 'uploadedBy',
+  category: 'category',
+  notes: 'notes',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.ClientPortalAuditLogScalarFieldEnum = {
+  id: 'id',
+  clientId: 'clientId',
+  action: 'action',
+  resourceType: 'resourceType',
+  resourceId: 'resourceId',
+  details: 'details',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.DocumentRequestScalarFieldEnum = {
+  id: 'id',
+  clientId: 'clientId',
+  taskId: 'taskId',
+  occurrenceId: 'occurrenceId',
+  title: 'title',
+  description: 'description',
+  status: 'status',
+  requestedById: 'requestedById',
+  assignedToId: 'assignedToId',
+  documentId: 'documentId',
+  reviewNote: 'reviewNote',
+  dueDate: 'dueDate',
+  uploadedAt: 'uploadedAt',
+  reviewedAt: 'reviewedAt',
+  reviewedById: 'reviewedById',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.OrgEmailConfigScalarFieldEnum = {
+  id: 'id',
+  addonEnabled: 'addonEnabled',
+  isEnabled: 'isEnabled',
+  provider: 'provider',
+  fromName: 'fromName',
+  fromEmail: 'fromEmail',
+  replyTo: 'replyTo',
+  smtpHost: 'smtpHost',
+  smtpPort: 'smtpPort',
+  smtpSecure: 'smtpSecure',
+  smtpUser: 'smtpUser',
+  smtpPassEncrypted: 'smtpPassEncrypted',
+  lastVerifiedAt: 'lastVerifiedAt',
+  lastError: 'lastError',
+  imapEnabled: 'imapEnabled',
+  imapHost: 'imapHost',
+  imapPort: 'imapPort',
+  imapSecure: 'imapSecure',
+  lastSyncedUid: 'lastSyncedUid',
+  lastSyncedAt: 'lastSyncedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.InboxThreadScalarFieldEnum = {
+  id: 'id',
+  subject: 'subject',
+  normalizedSubject: 'normalizedSubject',
+  clientId: 'clientId',
+  participantEmail: 'participantEmail',
+  participantName: 'participantName',
+  assignedToId: 'assignedToId',
+  status: 'status',
+  isRead: 'isRead',
+  lastMessageAt: 'lastMessageAt',
+  snippet: 'snippet',
+  taskId: 'taskId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.InboxMessageScalarFieldEnum = {
+  id: 'id',
+  threadId: 'threadId',
+  direction: 'direction',
+  messageId: 'messageId',
+  inReplyTo: 'inReplyTo',
+  imapUid: 'imapUid',
+  fromEmail: 'fromEmail',
+  fromName: 'fromName',
+  toEmail: 'toEmail',
+  ccEmails: 'ccEmails',
+  subject: 'subject',
+  textBody: 'textBody',
+  htmlBody: 'htmlBody',
+  attachments: 'attachments',
+  sentByUserId: 'sentByUserId',
+  sentAt: 'sentAt',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.AuditLogScalarFieldEnum = {
+  id: 'id',
+  actorId: 'actorId',
+  actorName: 'actorName',
+  actorEmail: 'actorEmail',
+  actorRole: 'actorRole',
+  action: 'action',
+  method: 'method',
+  path: 'path',
+  resourceType: 'resourceType',
+  resourceId: 'resourceId',
+  statusCode: 'statusCode',
+  details: 'details',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -741,6 +872,25 @@ exports.InvoicePaymentMethod = exports.$Enums.InvoicePaymentMethod = {
   OTHER: 'OTHER'
 };
 
+exports.DocumentRequestStatus = exports.$Enums.DocumentRequestStatus = {
+  PENDING: 'PENDING',
+  UPLOADED: 'UPLOADED',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+};
+
+exports.InboxThreadStatus = exports.$Enums.InboxThreadStatus = {
+  OPEN: 'OPEN',
+  IN_PROGRESS: 'IN_PROGRESS',
+  RESOLVED: 'RESOLVED',
+  ARCHIVED: 'ARCHIVED'
+};
+
+exports.InboxDirection = exports.$Enums.InboxDirection = {
+  INBOUND: 'INBOUND',
+  OUTBOUND: 'OUTBOUND'
+};
+
 exports.Prisma.ModelName = {
   Client: 'Client',
   Project: 'Project',
@@ -777,7 +927,14 @@ exports.Prisma.ModelName = {
   InvoiceSettings: 'InvoiceSettings',
   Invoice: 'Invoice',
   InvoiceItem: 'InvoiceItem',
-  InvoicePayment: 'InvoicePayment'
+  InvoicePayment: 'InvoicePayment',
+  ClientDocument: 'ClientDocument',
+  ClientPortalAuditLog: 'ClientPortalAuditLog',
+  DocumentRequest: 'DocumentRequest',
+  OrgEmailConfig: 'OrgEmailConfig',
+  InboxThread: 'InboxThread',
+  InboxMessage: 'InboxMessage',
+  AuditLog: 'AuditLog'
 };
 
 /**

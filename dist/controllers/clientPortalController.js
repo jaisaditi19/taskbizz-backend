@@ -20,7 +20,7 @@ exports.uploadForDocumentRequest = uploadForDocumentRequest;
 const crypto_1 = __importDefault(require("crypto"));
 const jsonwebtoken_1 = __importDefault(require("jsonwebtoken"));
 const container_1 = require("../di/container");
-const mailerSend_1 = require("../utils/mailerSend");
+const orgEmailDispatcher_1 = require("../utils/orgEmailDispatcher");
 const walletRates_1 = require("../config/walletRates");
 const clientInvoicePdf_1 = require("../utils/clientInvoicePdf");
 const spacesUtils_1 = require("../utils/spacesUtils");
@@ -186,7 +186,7 @@ async function requestClientOtp(req, res) {
                 portalOtpSentAt: new Date(),
             },
         });
-        await (0, mailerSend_1.sendAuthEmail)({
+        await (0, orgEmailDispatcher_1.sendOrgEmail)(orgPrisma, {
             to: client.email,
             subject: `${otp} is your ${org.name} Client Portal OTP`,
             text: `Hello ${client.name},\n\nYour OTP to sign in to the ${org.name} Client Portal is: ${otp}\n\nThis OTP is valid for 10 minutes.`,

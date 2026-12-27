@@ -601,6 +601,9 @@ const loginUser = async (req, res) => {
                     phoneIdentifier ? { phone: phoneIdentifier } : undefined,
                 ].filter(Boolean),
             },
+            include: {
+                organization: { select: { mfaEnforced: true } },
+            },
         });
         if (!user || !user.password) {
             return res.status(400).json({ message: "Invalid credentials" });
@@ -665,6 +668,25 @@ const loginUser = async (req, res) => {
                 failedLoginAttempts: 0,
             },
         });
+        // Enforce Org-level MFA if enabled by the Org Admin
+        if (user.organization?.mfaEnforced) {
+            if (user.twoFactorEnabled && user.twoFactorSecretEnc) {
+                const tempToken = jsonwebtoken_1.default.sign({ id: user.id, purpose: "2FA_CHALLENGE" }, process.env.JWT_SECRET, { expiresIn: "5m" });
+                return res.status(200).json({
+                    requires2FA: true,
+                    tempToken,
+                    userId: user.id,
+                });
+            }
+            else {
+                const setupToken = jsonwebtoken_1.default.sign({ id: user.id, purpose: "2FA_SETUP" }, process.env.JWT_SECRET, { expiresIn: "10m" });
+                return res.status(200).json({
+                    requires2FASetup: true,
+                    setupToken,
+                    userId: user.id,
+                });
+            }
+        }
         // Sign tokens
         const accessToken = signAccessToken({
             id: user.id,

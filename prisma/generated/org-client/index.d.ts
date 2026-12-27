@@ -203,6 +203,31 @@ export type ClientDocument = $Result.DefaultSelection<Prisma.$ClientDocumentPayl
  * 
  */
 export type ClientPortalAuditLog = $Result.DefaultSelection<Prisma.$ClientPortalAuditLogPayload>
+/**
+ * Model DocumentRequest
+ * 
+ */
+export type DocumentRequest = $Result.DefaultSelection<Prisma.$DocumentRequestPayload>
+/**
+ * Model OrgEmailConfig
+ * 
+ */
+export type OrgEmailConfig = $Result.DefaultSelection<Prisma.$OrgEmailConfigPayload>
+/**
+ * Model InboxThread
+ * 
+ */
+export type InboxThread = $Result.DefaultSelection<Prisma.$InboxThreadPayload>
+/**
+ * Model InboxMessage
+ * 
+ */
+export type InboxMessage = $Result.DefaultSelection<Prisma.$InboxMessagePayload>
+/**
+ * Model AuditLog
+ * 
+ */
+export type AuditLog = $Result.DefaultSelection<Prisma.$AuditLogPayload>
 
 /**
  * Enums
@@ -379,6 +404,34 @@ export const InvoicePaymentMethod: {
 
 export type InvoicePaymentMethod = (typeof InvoicePaymentMethod)[keyof typeof InvoicePaymentMethod]
 
+
+export const DocumentRequestStatus: {
+  PENDING: 'PENDING',
+  UPLOADED: 'UPLOADED',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED'
+};
+
+export type DocumentRequestStatus = (typeof DocumentRequestStatus)[keyof typeof DocumentRequestStatus]
+
+
+export const InboxThreadStatus: {
+  OPEN: 'OPEN',
+  IN_PROGRESS: 'IN_PROGRESS',
+  RESOLVED: 'RESOLVED',
+  ARCHIVED: 'ARCHIVED'
+};
+
+export type InboxThreadStatus = (typeof InboxThreadStatus)[keyof typeof InboxThreadStatus]
+
+
+export const InboxDirection: {
+  INBOUND: 'INBOUND',
+  OUTBOUND: 'OUTBOUND'
+};
+
+export type InboxDirection = (typeof InboxDirection)[keyof typeof InboxDirection]
+
 }
 
 export type ClientStatus = $Enums.ClientStatus
@@ -448,6 +501,18 @@ export const InvoiceStatus: typeof $Enums.InvoiceStatus
 export type InvoicePaymentMethod = $Enums.InvoicePaymentMethod
 
 export const InvoicePaymentMethod: typeof $Enums.InvoicePaymentMethod
+
+export type DocumentRequestStatus = $Enums.DocumentRequestStatus
+
+export const DocumentRequestStatus: typeof $Enums.DocumentRequestStatus
+
+export type InboxThreadStatus = $Enums.InboxThreadStatus
+
+export const InboxThreadStatus: typeof $Enums.InboxThreadStatus
+
+export type InboxDirection = $Enums.InboxDirection
+
+export const InboxDirection: typeof $Enums.InboxDirection
 
 /**
  * ##  Prisma Client ʲˢ
@@ -953,6 +1018,56 @@ export class PrismaClient<
     * ```
     */
   get clientPortalAuditLog(): Prisma.ClientPortalAuditLogDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.documentRequest`: Exposes CRUD operations for the **DocumentRequest** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more DocumentRequests
+    * const documentRequests = await prisma.documentRequest.findMany()
+    * ```
+    */
+  get documentRequest(): Prisma.DocumentRequestDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.orgEmailConfig`: Exposes CRUD operations for the **OrgEmailConfig** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more OrgEmailConfigs
+    * const orgEmailConfigs = await prisma.orgEmailConfig.findMany()
+    * ```
+    */
+  get orgEmailConfig(): Prisma.OrgEmailConfigDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.inboxThread`: Exposes CRUD operations for the **InboxThread** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more InboxThreads
+    * const inboxThreads = await prisma.inboxThread.findMany()
+    * ```
+    */
+  get inboxThread(): Prisma.InboxThreadDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.inboxMessage`: Exposes CRUD operations for the **InboxMessage** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more InboxMessages
+    * const inboxMessages = await prisma.inboxMessage.findMany()
+    * ```
+    */
+  get inboxMessage(): Prisma.InboxMessageDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.auditLog`: Exposes CRUD operations for the **AuditLog** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AuditLogs
+    * const auditLogs = await prisma.auditLog.findMany()
+    * ```
+    */
+  get auditLog(): Prisma.AuditLogDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1430,7 +1545,12 @@ export namespace Prisma {
     InvoiceItem: 'InvoiceItem',
     InvoicePayment: 'InvoicePayment',
     ClientDocument: 'ClientDocument',
-    ClientPortalAuditLog: 'ClientPortalAuditLog'
+    ClientPortalAuditLog: 'ClientPortalAuditLog',
+    DocumentRequest: 'DocumentRequest',
+    OrgEmailConfig: 'OrgEmailConfig',
+    InboxThread: 'InboxThread',
+    InboxMessage: 'InboxMessage',
+    AuditLog: 'AuditLog'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1449,7 +1569,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "client" | "project" | "projectHead" | "task" | "taskCustomField" | "taskCustomValue" | "taskOccurrence" | "taskAssignee" | "taskOccurrenceAssignee" | "taskAttachment" | "taskOccurrenceAttachment" | "completionLog" | "reminder" | "calendarEntry" | "notification" | "conversation" | "conversationMember" | "message" | "messageDelivery" | "messageRead" | "directoryUser" | "emailLog" | "leaveRequest" | "license" | "licenseAssignee" | "licenseHistory" | "licenseAttachment" | "scheduledReminder" | "gstReturnStatus" | "wallet" | "walletTransaction" | "clientGroup" | "invoiceSettings" | "invoice" | "invoiceItem" | "invoicePayment" | "clientDocument" | "clientPortalAuditLog"
+      modelProps: "client" | "project" | "projectHead" | "task" | "taskCustomField" | "taskCustomValue" | "taskOccurrence" | "taskAssignee" | "taskOccurrenceAssignee" | "taskAttachment" | "taskOccurrenceAttachment" | "completionLog" | "reminder" | "calendarEntry" | "notification" | "conversation" | "conversationMember" | "message" | "messageDelivery" | "messageRead" | "directoryUser" | "emailLog" | "leaveRequest" | "license" | "licenseAssignee" | "licenseHistory" | "licenseAttachment" | "scheduledReminder" | "gstReturnStatus" | "wallet" | "walletTransaction" | "clientGroup" | "invoiceSettings" | "invoice" | "invoiceItem" | "invoicePayment" | "clientDocument" | "clientPortalAuditLog" | "documentRequest" | "orgEmailConfig" | "inboxThread" | "inboxMessage" | "auditLog"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -4265,6 +4385,376 @@ export namespace Prisma {
           }
         }
       }
+      DocumentRequest: {
+        payload: Prisma.$DocumentRequestPayload<ExtArgs>
+        fields: Prisma.DocumentRequestFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.DocumentRequestFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentRequestPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.DocumentRequestFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentRequestPayload>
+          }
+          findFirst: {
+            args: Prisma.DocumentRequestFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentRequestPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.DocumentRequestFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentRequestPayload>
+          }
+          findMany: {
+            args: Prisma.DocumentRequestFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentRequestPayload>[]
+          }
+          create: {
+            args: Prisma.DocumentRequestCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentRequestPayload>
+          }
+          createMany: {
+            args: Prisma.DocumentRequestCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.DocumentRequestCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentRequestPayload>[]
+          }
+          delete: {
+            args: Prisma.DocumentRequestDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentRequestPayload>
+          }
+          update: {
+            args: Prisma.DocumentRequestUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentRequestPayload>
+          }
+          deleteMany: {
+            args: Prisma.DocumentRequestDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.DocumentRequestUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.DocumentRequestUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentRequestPayload>[]
+          }
+          upsert: {
+            args: Prisma.DocumentRequestUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DocumentRequestPayload>
+          }
+          aggregate: {
+            args: Prisma.DocumentRequestAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateDocumentRequest>
+          }
+          groupBy: {
+            args: Prisma.DocumentRequestGroupByArgs<ExtArgs>
+            result: $Utils.Optional<DocumentRequestGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.DocumentRequestCountArgs<ExtArgs>
+            result: $Utils.Optional<DocumentRequestCountAggregateOutputType> | number
+          }
+        }
+      }
+      OrgEmailConfig: {
+        payload: Prisma.$OrgEmailConfigPayload<ExtArgs>
+        fields: Prisma.OrgEmailConfigFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.OrgEmailConfigFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrgEmailConfigPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.OrgEmailConfigFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrgEmailConfigPayload>
+          }
+          findFirst: {
+            args: Prisma.OrgEmailConfigFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrgEmailConfigPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.OrgEmailConfigFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrgEmailConfigPayload>
+          }
+          findMany: {
+            args: Prisma.OrgEmailConfigFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrgEmailConfigPayload>[]
+          }
+          create: {
+            args: Prisma.OrgEmailConfigCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrgEmailConfigPayload>
+          }
+          createMany: {
+            args: Prisma.OrgEmailConfigCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.OrgEmailConfigCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrgEmailConfigPayload>[]
+          }
+          delete: {
+            args: Prisma.OrgEmailConfigDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrgEmailConfigPayload>
+          }
+          update: {
+            args: Prisma.OrgEmailConfigUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrgEmailConfigPayload>
+          }
+          deleteMany: {
+            args: Prisma.OrgEmailConfigDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.OrgEmailConfigUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.OrgEmailConfigUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrgEmailConfigPayload>[]
+          }
+          upsert: {
+            args: Prisma.OrgEmailConfigUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$OrgEmailConfigPayload>
+          }
+          aggregate: {
+            args: Prisma.OrgEmailConfigAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateOrgEmailConfig>
+          }
+          groupBy: {
+            args: Prisma.OrgEmailConfigGroupByArgs<ExtArgs>
+            result: $Utils.Optional<OrgEmailConfigGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.OrgEmailConfigCountArgs<ExtArgs>
+            result: $Utils.Optional<OrgEmailConfigCountAggregateOutputType> | number
+          }
+        }
+      }
+      InboxThread: {
+        payload: Prisma.$InboxThreadPayload<ExtArgs>
+        fields: Prisma.InboxThreadFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.InboxThreadFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InboxThreadPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.InboxThreadFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InboxThreadPayload>
+          }
+          findFirst: {
+            args: Prisma.InboxThreadFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InboxThreadPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.InboxThreadFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InboxThreadPayload>
+          }
+          findMany: {
+            args: Prisma.InboxThreadFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InboxThreadPayload>[]
+          }
+          create: {
+            args: Prisma.InboxThreadCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InboxThreadPayload>
+          }
+          createMany: {
+            args: Prisma.InboxThreadCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.InboxThreadCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InboxThreadPayload>[]
+          }
+          delete: {
+            args: Prisma.InboxThreadDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InboxThreadPayload>
+          }
+          update: {
+            args: Prisma.InboxThreadUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InboxThreadPayload>
+          }
+          deleteMany: {
+            args: Prisma.InboxThreadDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.InboxThreadUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.InboxThreadUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InboxThreadPayload>[]
+          }
+          upsert: {
+            args: Prisma.InboxThreadUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InboxThreadPayload>
+          }
+          aggregate: {
+            args: Prisma.InboxThreadAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateInboxThread>
+          }
+          groupBy: {
+            args: Prisma.InboxThreadGroupByArgs<ExtArgs>
+            result: $Utils.Optional<InboxThreadGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.InboxThreadCountArgs<ExtArgs>
+            result: $Utils.Optional<InboxThreadCountAggregateOutputType> | number
+          }
+        }
+      }
+      InboxMessage: {
+        payload: Prisma.$InboxMessagePayload<ExtArgs>
+        fields: Prisma.InboxMessageFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.InboxMessageFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InboxMessagePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.InboxMessageFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InboxMessagePayload>
+          }
+          findFirst: {
+            args: Prisma.InboxMessageFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InboxMessagePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.InboxMessageFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InboxMessagePayload>
+          }
+          findMany: {
+            args: Prisma.InboxMessageFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InboxMessagePayload>[]
+          }
+          create: {
+            args: Prisma.InboxMessageCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InboxMessagePayload>
+          }
+          createMany: {
+            args: Prisma.InboxMessageCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.InboxMessageCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InboxMessagePayload>[]
+          }
+          delete: {
+            args: Prisma.InboxMessageDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InboxMessagePayload>
+          }
+          update: {
+            args: Prisma.InboxMessageUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InboxMessagePayload>
+          }
+          deleteMany: {
+            args: Prisma.InboxMessageDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.InboxMessageUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.InboxMessageUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InboxMessagePayload>[]
+          }
+          upsert: {
+            args: Prisma.InboxMessageUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InboxMessagePayload>
+          }
+          aggregate: {
+            args: Prisma.InboxMessageAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateInboxMessage>
+          }
+          groupBy: {
+            args: Prisma.InboxMessageGroupByArgs<ExtArgs>
+            result: $Utils.Optional<InboxMessageGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.InboxMessageCountArgs<ExtArgs>
+            result: $Utils.Optional<InboxMessageCountAggregateOutputType> | number
+          }
+        }
+      }
+      AuditLog: {
+        payload: Prisma.$AuditLogPayload<ExtArgs>
+        fields: Prisma.AuditLogFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AuditLogFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditLogPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AuditLogFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditLogPayload>
+          }
+          findFirst: {
+            args: Prisma.AuditLogFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditLogPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AuditLogFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditLogPayload>
+          }
+          findMany: {
+            args: Prisma.AuditLogFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditLogPayload>[]
+          }
+          create: {
+            args: Prisma.AuditLogCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditLogPayload>
+          }
+          createMany: {
+            args: Prisma.AuditLogCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AuditLogCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditLogPayload>[]
+          }
+          delete: {
+            args: Prisma.AuditLogDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditLogPayload>
+          }
+          update: {
+            args: Prisma.AuditLogUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditLogPayload>
+          }
+          deleteMany: {
+            args: Prisma.AuditLogDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AuditLogUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AuditLogUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditLogPayload>[]
+          }
+          upsert: {
+            args: Prisma.AuditLogUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditLogPayload>
+          }
+          aggregate: {
+            args: Prisma.AuditLogAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAuditLog>
+          }
+          groupBy: {
+            args: Prisma.AuditLogGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AuditLogGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AuditLogCountArgs<ExtArgs>
+            result: $Utils.Optional<AuditLogCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -4395,6 +4885,11 @@ export namespace Prisma {
     invoicePayment?: InvoicePaymentOmit
     clientDocument?: ClientDocumentOmit
     clientPortalAuditLog?: ClientPortalAuditLogOmit
+    documentRequest?: DocumentRequestOmit
+    orgEmailConfig?: OrgEmailConfigOmit
+    inboxThread?: InboxThreadOmit
+    inboxMessage?: InboxMessageOmit
+    auditLog?: AuditLogOmit
   }
 
   /* Types for Logging */
@@ -4499,6 +4994,8 @@ export namespace Prisma {
     invoiceItems: number
     portalDocuments: number
     portalAuditLogs: number
+    documentRequests: number
+    inboxThreads: number
   }
 
   export type ClientCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4507,6 +5004,8 @@ export namespace Prisma {
     invoiceItems?: boolean | ClientCountOutputTypeCountInvoiceItemsArgs
     portalDocuments?: boolean | ClientCountOutputTypeCountPortalDocumentsArgs
     portalAuditLogs?: boolean | ClientCountOutputTypeCountPortalAuditLogsArgs
+    documentRequests?: boolean | ClientCountOutputTypeCountDocumentRequestsArgs
+    inboxThreads?: boolean | ClientCountOutputTypeCountInboxThreadsArgs
   }
 
   // Custom InputTypes
@@ -4553,6 +5052,20 @@ export namespace Prisma {
    */
   export type ClientCountOutputTypeCountPortalAuditLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ClientPortalAuditLogWhereInput
+  }
+
+  /**
+   * ClientCountOutputType without action
+   */
+  export type ClientCountOutputTypeCountDocumentRequestsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DocumentRequestWhereInput
+  }
+
+  /**
+   * ClientCountOutputType without action
+   */
+  export type ClientCountOutputTypeCountInboxThreadsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InboxThreadWhereInput
   }
 
 
@@ -4608,6 +5121,7 @@ export namespace Prisma {
     customValues: number
     emailLogs: number
     invoiceItems: number
+    documentRequests: number
   }
 
   export type TaskCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4618,6 +5132,7 @@ export namespace Prisma {
     customValues?: boolean | TaskCountOutputTypeCountCustomValuesArgs
     emailLogs?: boolean | TaskCountOutputTypeCountEmailLogsArgs
     invoiceItems?: boolean | TaskCountOutputTypeCountInvoiceItemsArgs
+    documentRequests?: boolean | TaskCountOutputTypeCountDocumentRequestsArgs
   }
 
   // Custom InputTypes
@@ -4680,6 +5195,13 @@ export namespace Prisma {
     where?: InvoiceItemWhereInput
   }
 
+  /**
+   * TaskCountOutputType without action
+   */
+  export type TaskCountOutputTypeCountDocumentRequestsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DocumentRequestWhereInput
+  }
+
 
   /**
    * Count Type TaskCustomFieldCountOutputType
@@ -4718,12 +5240,14 @@ export namespace Prisma {
 
   export type TaskOccurrenceCountOutputType = {
     assignees: number
+    documentRequests: number
     attachments: number
     emailLogs: number
   }
 
   export type TaskOccurrenceCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     assignees?: boolean | TaskOccurrenceCountOutputTypeCountAssigneesArgs
+    documentRequests?: boolean | TaskOccurrenceCountOutputTypeCountDocumentRequestsArgs
     attachments?: boolean | TaskOccurrenceCountOutputTypeCountAttachmentsArgs
     emailLogs?: boolean | TaskOccurrenceCountOutputTypeCountEmailLogsArgs
   }
@@ -4744,6 +5268,13 @@ export namespace Prisma {
    */
   export type TaskOccurrenceCountOutputTypeCountAssigneesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: TaskOccurrenceAssigneeWhereInput
+  }
+
+  /**
+   * TaskOccurrenceCountOutputType without action
+   */
+  export type TaskOccurrenceCountOutputTypeCountDocumentRequestsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DocumentRequestWhereInput
   }
 
   /**
@@ -5051,6 +5582,68 @@ export namespace Prisma {
 
 
   /**
+   * Count Type ClientDocumentCountOutputType
+   */
+
+  export type ClientDocumentCountOutputType = {
+    documentRequests: number
+  }
+
+  export type ClientDocumentCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    documentRequests?: boolean | ClientDocumentCountOutputTypeCountDocumentRequestsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ClientDocumentCountOutputType without action
+   */
+  export type ClientDocumentCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClientDocumentCountOutputType
+     */
+    select?: ClientDocumentCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ClientDocumentCountOutputType without action
+   */
+  export type ClientDocumentCountOutputTypeCountDocumentRequestsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DocumentRequestWhereInput
+  }
+
+
+  /**
+   * Count Type InboxThreadCountOutputType
+   */
+
+  export type InboxThreadCountOutputType = {
+    messages: number
+  }
+
+  export type InboxThreadCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    messages?: boolean | InboxThreadCountOutputTypeCountMessagesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * InboxThreadCountOutputType without action
+   */
+  export type InboxThreadCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InboxThreadCountOutputType
+     */
+    select?: InboxThreadCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * InboxThreadCountOutputType without action
+   */
+  export type InboxThreadCountOutputTypeCountMessagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InboxMessageWhereInput
+  }
+
+
+  /**
    * Models
    */
 
@@ -5344,6 +5937,8 @@ export namespace Prisma {
     invoiceItems?: boolean | Client$invoiceItemsArgs<ExtArgs>
     portalDocuments?: boolean | Client$portalDocumentsArgs<ExtArgs>
     portalAuditLogs?: boolean | Client$portalAuditLogsArgs<ExtArgs>
+    documentRequests?: boolean | Client$documentRequestsArgs<ExtArgs>
+    inboxThreads?: boolean | Client$inboxThreadsArgs<ExtArgs>
     _count?: boolean | ClientCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["client"]>
 
@@ -5426,6 +6021,8 @@ export namespace Prisma {
     invoiceItems?: boolean | Client$invoiceItemsArgs<ExtArgs>
     portalDocuments?: boolean | Client$portalDocumentsArgs<ExtArgs>
     portalAuditLogs?: boolean | Client$portalAuditLogsArgs<ExtArgs>
+    documentRequests?: boolean | Client$documentRequestsArgs<ExtArgs>
+    inboxThreads?: boolean | Client$inboxThreadsArgs<ExtArgs>
     _count?: boolean | ClientCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ClientIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5444,6 +6041,8 @@ export namespace Prisma {
       invoiceItems: Prisma.$InvoiceItemPayload<ExtArgs>[]
       portalDocuments: Prisma.$ClientDocumentPayload<ExtArgs>[]
       portalAuditLogs: Prisma.$ClientPortalAuditLogPayload<ExtArgs>[]
+      documentRequests: Prisma.$DocumentRequestPayload<ExtArgs>[]
+      inboxThreads: Prisma.$InboxThreadPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -5866,6 +6465,8 @@ export namespace Prisma {
     invoiceItems<T extends Client$invoiceItemsArgs<ExtArgs> = {}>(args?: Subset<T, Client$invoiceItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoiceItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     portalDocuments<T extends Client$portalDocumentsArgs<ExtArgs> = {}>(args?: Subset<T, Client$portalDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClientDocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     portalAuditLogs<T extends Client$portalAuditLogsArgs<ExtArgs> = {}>(args?: Subset<T, Client$portalAuditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ClientPortalAuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    documentRequests<T extends Client$documentRequestsArgs<ExtArgs> = {}>(args?: Subset<T, Client$documentRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    inboxThreads<T extends Client$inboxThreadsArgs<ExtArgs> = {}>(args?: Subset<T, Client$inboxThreadsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InboxThreadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6447,6 +7048,54 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ClientPortalAuditLogScalarFieldEnum | ClientPortalAuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * Client.documentRequests
+   */
+  export type Client$documentRequestsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentRequest
+     */
+    select?: DocumentRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentRequest
+     */
+    omit?: DocumentRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentRequestInclude<ExtArgs> | null
+    where?: DocumentRequestWhereInput
+    orderBy?: DocumentRequestOrderByWithRelationInput | DocumentRequestOrderByWithRelationInput[]
+    cursor?: DocumentRequestWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: DocumentRequestScalarFieldEnum | DocumentRequestScalarFieldEnum[]
+  }
+
+  /**
+   * Client.inboxThreads
+   */
+  export type Client$inboxThreadsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InboxThread
+     */
+    select?: InboxThreadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InboxThread
+     */
+    omit?: InboxThreadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InboxThreadInclude<ExtArgs> | null
+    where?: InboxThreadWhereInput
+    orderBy?: InboxThreadOrderByWithRelationInput | InboxThreadOrderByWithRelationInput[]
+    cursor?: InboxThreadWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: InboxThreadScalarFieldEnum | InboxThreadScalarFieldEnum[]
   }
 
   /**
@@ -8957,6 +9606,7 @@ export namespace Prisma {
     customValues?: boolean | Task$customValuesArgs<ExtArgs>
     emailLogs?: boolean | Task$emailLogsArgs<ExtArgs>
     invoiceItems?: boolean | Task$invoiceItemsArgs<ExtArgs>
+    documentRequests?: boolean | Task$documentRequestsArgs<ExtArgs>
     _count?: boolean | TaskCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["task"]>
 
@@ -9047,6 +9697,7 @@ export namespace Prisma {
     customValues?: boolean | Task$customValuesArgs<ExtArgs>
     emailLogs?: boolean | Task$emailLogsArgs<ExtArgs>
     invoiceItems?: boolean | Task$invoiceItemsArgs<ExtArgs>
+    documentRequests?: boolean | Task$documentRequestsArgs<ExtArgs>
     _count?: boolean | TaskCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type TaskIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -9067,6 +9718,7 @@ export namespace Prisma {
       customValues: Prisma.$TaskCustomValuePayload<ExtArgs>[]
       emailLogs: Prisma.$EmailLogPayload<ExtArgs>[]
       invoiceItems: Prisma.$InvoiceItemPayload<ExtArgs>[]
+      documentRequests: Prisma.$DocumentRequestPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -9493,6 +10145,7 @@ export namespace Prisma {
     customValues<T extends Task$customValuesArgs<ExtArgs> = {}>(args?: Subset<T, Task$customValuesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskCustomValuePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     emailLogs<T extends Task$emailLogsArgs<ExtArgs> = {}>(args?: Subset<T, Task$emailLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmailLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     invoiceItems<T extends Task$invoiceItemsArgs<ExtArgs> = {}>(args?: Subset<T, Task$invoiceItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoiceItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    documentRequests<T extends Task$documentRequestsArgs<ExtArgs> = {}>(args?: Subset<T, Task$documentRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -10124,6 +10777,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: InvoiceItemScalarFieldEnum | InvoiceItemScalarFieldEnum[]
+  }
+
+  /**
+   * Task.documentRequests
+   */
+  export type Task$documentRequestsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentRequest
+     */
+    select?: DocumentRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentRequest
+     */
+    omit?: DocumentRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentRequestInclude<ExtArgs> | null
+    where?: DocumentRequestWhereInput
+    orderBy?: DocumentRequestOrderByWithRelationInput | DocumentRequestOrderByWithRelationInput[]
+    cursor?: DocumentRequestWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: DocumentRequestScalarFieldEnum | DocumentRequestScalarFieldEnum[]
   }
 
   /**
@@ -12629,6 +13306,7 @@ export namespace Prisma {
     startEmailSentAt?: boolean
     assignees?: boolean | TaskOccurrence$assigneesArgs<ExtArgs>
     task?: boolean | TaskDefaultArgs<ExtArgs>
+    documentRequests?: boolean | TaskOccurrence$documentRequestsArgs<ExtArgs>
     attachments?: boolean | TaskOccurrence$attachmentsArgs<ExtArgs>
     emailLogs?: boolean | TaskOccurrence$emailLogsArgs<ExtArgs>
     _count?: boolean | TaskOccurrenceCountOutputTypeDefaultArgs<ExtArgs>
@@ -12718,6 +13396,7 @@ export namespace Prisma {
   export type TaskOccurrenceInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     assignees?: boolean | TaskOccurrence$assigneesArgs<ExtArgs>
     task?: boolean | TaskDefaultArgs<ExtArgs>
+    documentRequests?: boolean | TaskOccurrence$documentRequestsArgs<ExtArgs>
     attachments?: boolean | TaskOccurrence$attachmentsArgs<ExtArgs>
     emailLogs?: boolean | TaskOccurrence$emailLogsArgs<ExtArgs>
     _count?: boolean | TaskOccurrenceCountOutputTypeDefaultArgs<ExtArgs>
@@ -12734,6 +13413,7 @@ export namespace Prisma {
     objects: {
       assignees: Prisma.$TaskOccurrenceAssigneePayload<ExtArgs>[]
       task: Prisma.$TaskPayload<ExtArgs>
+      documentRequests: Prisma.$DocumentRequestPayload<ExtArgs>[]
       attachments: Prisma.$TaskOccurrenceAttachmentPayload<ExtArgs>[]
       emailLogs: Prisma.$EmailLogPayload<ExtArgs>[]
     }
@@ -13157,6 +13837,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     assignees<T extends TaskOccurrence$assigneesArgs<ExtArgs> = {}>(args?: Subset<T, TaskOccurrence$assigneesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskOccurrenceAssigneePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     task<T extends TaskDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TaskDefaultArgs<ExtArgs>>): Prisma__TaskClient<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    documentRequests<T extends TaskOccurrence$documentRequestsArgs<ExtArgs> = {}>(args?: Subset<T, TaskOccurrence$documentRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     attachments<T extends TaskOccurrence$attachmentsArgs<ExtArgs> = {}>(args?: Subset<T, TaskOccurrence$attachmentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaskOccurrenceAttachmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     emailLogs<T extends TaskOccurrence$emailLogsArgs<ExtArgs> = {}>(args?: Subset<T, TaskOccurrence$emailLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmailLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
@@ -13628,6 +14309,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: TaskOccurrenceAssigneeScalarFieldEnum | TaskOccurrenceAssigneeScalarFieldEnum[]
+  }
+
+  /**
+   * TaskOccurrence.documentRequests
+   */
+  export type TaskOccurrence$documentRequestsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentRequest
+     */
+    select?: DocumentRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentRequest
+     */
+    omit?: DocumentRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentRequestInclude<ExtArgs> | null
+    where?: DocumentRequestWhereInput
+    orderBy?: DocumentRequestOrderByWithRelationInput | DocumentRequestOrderByWithRelationInput[]
+    cursor?: DocumentRequestWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: DocumentRequestScalarFieldEnum | DocumentRequestScalarFieldEnum[]
   }
 
   /**
@@ -47080,6 +47785,8 @@ export namespace Prisma {
     notes?: boolean
     createdAt?: boolean
     client?: boolean | ClientDefaultArgs<ExtArgs>
+    documentRequests?: boolean | ClientDocument$documentRequestsArgs<ExtArgs>
+    _count?: boolean | ClientDocumentCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["clientDocument"]>
 
   export type ClientDocumentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -47129,6 +47836,8 @@ export namespace Prisma {
   export type ClientDocumentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clientId" | "taskId" | "fileName" | "fileSize" | "mimeType" | "spacesKey" | "uploadedBy" | "category" | "notes" | "createdAt", ExtArgs["result"]["clientDocument"]>
   export type ClientDocumentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     client?: boolean | ClientDefaultArgs<ExtArgs>
+    documentRequests?: boolean | ClientDocument$documentRequestsArgs<ExtArgs>
+    _count?: boolean | ClientDocumentCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ClientDocumentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     client?: boolean | ClientDefaultArgs<ExtArgs>
@@ -47141,6 +47850,7 @@ export namespace Prisma {
     name: "ClientDocument"
     objects: {
       client: Prisma.$ClientPayload<ExtArgs>
+      documentRequests: Prisma.$DocumentRequestPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -47549,6 +48259,7 @@ export namespace Prisma {
   export interface Prisma__ClientDocumentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     client<T extends ClientDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ClientDefaultArgs<ExtArgs>>): Prisma__ClientClient<$Result.GetResult<Prisma.$ClientPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    documentRequests<T extends ClientDocument$documentRequestsArgs<ExtArgs> = {}>(args?: Subset<T, ClientDocument$documentRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -47982,6 +48693,30 @@ export namespace Prisma {
      * Limit how many ClientDocuments to delete.
      */
     limit?: number
+  }
+
+  /**
+   * ClientDocument.documentRequests
+   */
+  export type ClientDocument$documentRequestsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentRequest
+     */
+    select?: DocumentRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentRequest
+     */
+    omit?: DocumentRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentRequestInclude<ExtArgs> | null
+    where?: DocumentRequestWhereInput
+    orderBy?: DocumentRequestOrderByWithRelationInput | DocumentRequestOrderByWithRelationInput[]
+    cursor?: DocumentRequestWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: DocumentRequestScalarFieldEnum | DocumentRequestScalarFieldEnum[]
   }
 
   /**
@@ -49110,6 +49845,6182 @@ export namespace Prisma {
 
 
   /**
+   * Model DocumentRequest
+   */
+
+  export type AggregateDocumentRequest = {
+    _count: DocumentRequestCountAggregateOutputType | null
+    _min: DocumentRequestMinAggregateOutputType | null
+    _max: DocumentRequestMaxAggregateOutputType | null
+  }
+
+  export type DocumentRequestMinAggregateOutputType = {
+    id: string | null
+    clientId: string | null
+    taskId: string | null
+    occurrenceId: string | null
+    title: string | null
+    description: string | null
+    status: $Enums.DocumentRequestStatus | null
+    requestedById: string | null
+    assignedToId: string | null
+    documentId: string | null
+    reviewNote: string | null
+    dueDate: Date | null
+    uploadedAt: Date | null
+    reviewedAt: Date | null
+    reviewedById: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type DocumentRequestMaxAggregateOutputType = {
+    id: string | null
+    clientId: string | null
+    taskId: string | null
+    occurrenceId: string | null
+    title: string | null
+    description: string | null
+    status: $Enums.DocumentRequestStatus | null
+    requestedById: string | null
+    assignedToId: string | null
+    documentId: string | null
+    reviewNote: string | null
+    dueDate: Date | null
+    uploadedAt: Date | null
+    reviewedAt: Date | null
+    reviewedById: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type DocumentRequestCountAggregateOutputType = {
+    id: number
+    clientId: number
+    taskId: number
+    occurrenceId: number
+    title: number
+    description: number
+    status: number
+    requestedById: number
+    assignedToId: number
+    documentId: number
+    reviewNote: number
+    dueDate: number
+    uploadedAt: number
+    reviewedAt: number
+    reviewedById: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type DocumentRequestMinAggregateInputType = {
+    id?: true
+    clientId?: true
+    taskId?: true
+    occurrenceId?: true
+    title?: true
+    description?: true
+    status?: true
+    requestedById?: true
+    assignedToId?: true
+    documentId?: true
+    reviewNote?: true
+    dueDate?: true
+    uploadedAt?: true
+    reviewedAt?: true
+    reviewedById?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type DocumentRequestMaxAggregateInputType = {
+    id?: true
+    clientId?: true
+    taskId?: true
+    occurrenceId?: true
+    title?: true
+    description?: true
+    status?: true
+    requestedById?: true
+    assignedToId?: true
+    documentId?: true
+    reviewNote?: true
+    dueDate?: true
+    uploadedAt?: true
+    reviewedAt?: true
+    reviewedById?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type DocumentRequestCountAggregateInputType = {
+    id?: true
+    clientId?: true
+    taskId?: true
+    occurrenceId?: true
+    title?: true
+    description?: true
+    status?: true
+    requestedById?: true
+    assignedToId?: true
+    documentId?: true
+    reviewNote?: true
+    dueDate?: true
+    uploadedAt?: true
+    reviewedAt?: true
+    reviewedById?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type DocumentRequestAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DocumentRequest to aggregate.
+     */
+    where?: DocumentRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DocumentRequests to fetch.
+     */
+    orderBy?: DocumentRequestOrderByWithRelationInput | DocumentRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: DocumentRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DocumentRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DocumentRequests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned DocumentRequests
+    **/
+    _count?: true | DocumentRequestCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: DocumentRequestMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: DocumentRequestMaxAggregateInputType
+  }
+
+  export type GetDocumentRequestAggregateType<T extends DocumentRequestAggregateArgs> = {
+        [P in keyof T & keyof AggregateDocumentRequest]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateDocumentRequest[P]>
+      : GetScalarType<T[P], AggregateDocumentRequest[P]>
+  }
+
+
+
+
+  export type DocumentRequestGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DocumentRequestWhereInput
+    orderBy?: DocumentRequestOrderByWithAggregationInput | DocumentRequestOrderByWithAggregationInput[]
+    by: DocumentRequestScalarFieldEnum[] | DocumentRequestScalarFieldEnum
+    having?: DocumentRequestScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: DocumentRequestCountAggregateInputType | true
+    _min?: DocumentRequestMinAggregateInputType
+    _max?: DocumentRequestMaxAggregateInputType
+  }
+
+  export type DocumentRequestGroupByOutputType = {
+    id: string
+    clientId: string
+    taskId: string | null
+    occurrenceId: string | null
+    title: string
+    description: string | null
+    status: $Enums.DocumentRequestStatus
+    requestedById: string | null
+    assignedToId: string | null
+    documentId: string | null
+    reviewNote: string | null
+    dueDate: Date | null
+    uploadedAt: Date | null
+    reviewedAt: Date | null
+    reviewedById: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: DocumentRequestCountAggregateOutputType | null
+    _min: DocumentRequestMinAggregateOutputType | null
+    _max: DocumentRequestMaxAggregateOutputType | null
+  }
+
+  type GetDocumentRequestGroupByPayload<T extends DocumentRequestGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<DocumentRequestGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof DocumentRequestGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], DocumentRequestGroupByOutputType[P]>
+            : GetScalarType<T[P], DocumentRequestGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type DocumentRequestSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    clientId?: boolean
+    taskId?: boolean
+    occurrenceId?: boolean
+    title?: boolean
+    description?: boolean
+    status?: boolean
+    requestedById?: boolean
+    assignedToId?: boolean
+    documentId?: boolean
+    reviewNote?: boolean
+    dueDate?: boolean
+    uploadedAt?: boolean
+    reviewedAt?: boolean
+    reviewedById?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    client?: boolean | ClientDefaultArgs<ExtArgs>
+    task?: boolean | DocumentRequest$taskArgs<ExtArgs>
+    occurrence?: boolean | DocumentRequest$occurrenceArgs<ExtArgs>
+    document?: boolean | DocumentRequest$documentArgs<ExtArgs>
+  }, ExtArgs["result"]["documentRequest"]>
+
+  export type DocumentRequestSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    clientId?: boolean
+    taskId?: boolean
+    occurrenceId?: boolean
+    title?: boolean
+    description?: boolean
+    status?: boolean
+    requestedById?: boolean
+    assignedToId?: boolean
+    documentId?: boolean
+    reviewNote?: boolean
+    dueDate?: boolean
+    uploadedAt?: boolean
+    reviewedAt?: boolean
+    reviewedById?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    client?: boolean | ClientDefaultArgs<ExtArgs>
+    task?: boolean | DocumentRequest$taskArgs<ExtArgs>
+    occurrence?: boolean | DocumentRequest$occurrenceArgs<ExtArgs>
+    document?: boolean | DocumentRequest$documentArgs<ExtArgs>
+  }, ExtArgs["result"]["documentRequest"]>
+
+  export type DocumentRequestSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    clientId?: boolean
+    taskId?: boolean
+    occurrenceId?: boolean
+    title?: boolean
+    description?: boolean
+    status?: boolean
+    requestedById?: boolean
+    assignedToId?: boolean
+    documentId?: boolean
+    reviewNote?: boolean
+    dueDate?: boolean
+    uploadedAt?: boolean
+    reviewedAt?: boolean
+    reviewedById?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    client?: boolean | ClientDefaultArgs<ExtArgs>
+    task?: boolean | DocumentRequest$taskArgs<ExtArgs>
+    occurrence?: boolean | DocumentRequest$occurrenceArgs<ExtArgs>
+    document?: boolean | DocumentRequest$documentArgs<ExtArgs>
+  }, ExtArgs["result"]["documentRequest"]>
+
+  export type DocumentRequestSelectScalar = {
+    id?: boolean
+    clientId?: boolean
+    taskId?: boolean
+    occurrenceId?: boolean
+    title?: boolean
+    description?: boolean
+    status?: boolean
+    requestedById?: boolean
+    assignedToId?: boolean
+    documentId?: boolean
+    reviewNote?: boolean
+    dueDate?: boolean
+    uploadedAt?: boolean
+    reviewedAt?: boolean
+    reviewedById?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type DocumentRequestOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "clientId" | "taskId" | "occurrenceId" | "title" | "description" | "status" | "requestedById" | "assignedToId" | "documentId" | "reviewNote" | "dueDate" | "uploadedAt" | "reviewedAt" | "reviewedById" | "createdAt" | "updatedAt", ExtArgs["result"]["documentRequest"]>
+  export type DocumentRequestInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    client?: boolean | ClientDefaultArgs<ExtArgs>
+    task?: boolean | DocumentRequest$taskArgs<ExtArgs>
+    occurrence?: boolean | DocumentRequest$occurrenceArgs<ExtArgs>
+    document?: boolean | DocumentRequest$documentArgs<ExtArgs>
+  }
+  export type DocumentRequestIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    client?: boolean | ClientDefaultArgs<ExtArgs>
+    task?: boolean | DocumentRequest$taskArgs<ExtArgs>
+    occurrence?: boolean | DocumentRequest$occurrenceArgs<ExtArgs>
+    document?: boolean | DocumentRequest$documentArgs<ExtArgs>
+  }
+  export type DocumentRequestIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    client?: boolean | ClientDefaultArgs<ExtArgs>
+    task?: boolean | DocumentRequest$taskArgs<ExtArgs>
+    occurrence?: boolean | DocumentRequest$occurrenceArgs<ExtArgs>
+    document?: boolean | DocumentRequest$documentArgs<ExtArgs>
+  }
+
+  export type $DocumentRequestPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "DocumentRequest"
+    objects: {
+      client: Prisma.$ClientPayload<ExtArgs>
+      task: Prisma.$TaskPayload<ExtArgs> | null
+      occurrence: Prisma.$TaskOccurrencePayload<ExtArgs> | null
+      document: Prisma.$ClientDocumentPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      clientId: string
+      taskId: string | null
+      occurrenceId: string | null
+      title: string
+      description: string | null
+      status: $Enums.DocumentRequestStatus
+      requestedById: string | null
+      assignedToId: string | null
+      documentId: string | null
+      reviewNote: string | null
+      dueDate: Date | null
+      uploadedAt: Date | null
+      reviewedAt: Date | null
+      reviewedById: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["documentRequest"]>
+    composites: {}
+  }
+
+  type DocumentRequestGetPayload<S extends boolean | null | undefined | DocumentRequestDefaultArgs> = $Result.GetResult<Prisma.$DocumentRequestPayload, S>
+
+  type DocumentRequestCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<DocumentRequestFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: DocumentRequestCountAggregateInputType | true
+    }
+
+  export interface DocumentRequestDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['DocumentRequest'], meta: { name: 'DocumentRequest' } }
+    /**
+     * Find zero or one DocumentRequest that matches the filter.
+     * @param {DocumentRequestFindUniqueArgs} args - Arguments to find a DocumentRequest
+     * @example
+     * // Get one DocumentRequest
+     * const documentRequest = await prisma.documentRequest.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends DocumentRequestFindUniqueArgs>(args: SelectSubset<T, DocumentRequestFindUniqueArgs<ExtArgs>>): Prisma__DocumentRequestClient<$Result.GetResult<Prisma.$DocumentRequestPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one DocumentRequest that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {DocumentRequestFindUniqueOrThrowArgs} args - Arguments to find a DocumentRequest
+     * @example
+     * // Get one DocumentRequest
+     * const documentRequest = await prisma.documentRequest.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends DocumentRequestFindUniqueOrThrowArgs>(args: SelectSubset<T, DocumentRequestFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DocumentRequestClient<$Result.GetResult<Prisma.$DocumentRequestPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first DocumentRequest that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentRequestFindFirstArgs} args - Arguments to find a DocumentRequest
+     * @example
+     * // Get one DocumentRequest
+     * const documentRequest = await prisma.documentRequest.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends DocumentRequestFindFirstArgs>(args?: SelectSubset<T, DocumentRequestFindFirstArgs<ExtArgs>>): Prisma__DocumentRequestClient<$Result.GetResult<Prisma.$DocumentRequestPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first DocumentRequest that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentRequestFindFirstOrThrowArgs} args - Arguments to find a DocumentRequest
+     * @example
+     * // Get one DocumentRequest
+     * const documentRequest = await prisma.documentRequest.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends DocumentRequestFindFirstOrThrowArgs>(args?: SelectSubset<T, DocumentRequestFindFirstOrThrowArgs<ExtArgs>>): Prisma__DocumentRequestClient<$Result.GetResult<Prisma.$DocumentRequestPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more DocumentRequests that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentRequestFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all DocumentRequests
+     * const documentRequests = await prisma.documentRequest.findMany()
+     * 
+     * // Get first 10 DocumentRequests
+     * const documentRequests = await prisma.documentRequest.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const documentRequestWithIdOnly = await prisma.documentRequest.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends DocumentRequestFindManyArgs>(args?: SelectSubset<T, DocumentRequestFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a DocumentRequest.
+     * @param {DocumentRequestCreateArgs} args - Arguments to create a DocumentRequest.
+     * @example
+     * // Create one DocumentRequest
+     * const DocumentRequest = await prisma.documentRequest.create({
+     *   data: {
+     *     // ... data to create a DocumentRequest
+     *   }
+     * })
+     * 
+     */
+    create<T extends DocumentRequestCreateArgs>(args: SelectSubset<T, DocumentRequestCreateArgs<ExtArgs>>): Prisma__DocumentRequestClient<$Result.GetResult<Prisma.$DocumentRequestPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many DocumentRequests.
+     * @param {DocumentRequestCreateManyArgs} args - Arguments to create many DocumentRequests.
+     * @example
+     * // Create many DocumentRequests
+     * const documentRequest = await prisma.documentRequest.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends DocumentRequestCreateManyArgs>(args?: SelectSubset<T, DocumentRequestCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many DocumentRequests and returns the data saved in the database.
+     * @param {DocumentRequestCreateManyAndReturnArgs} args - Arguments to create many DocumentRequests.
+     * @example
+     * // Create many DocumentRequests
+     * const documentRequest = await prisma.documentRequest.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many DocumentRequests and only return the `id`
+     * const documentRequestWithIdOnly = await prisma.documentRequest.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends DocumentRequestCreateManyAndReturnArgs>(args?: SelectSubset<T, DocumentRequestCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentRequestPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a DocumentRequest.
+     * @param {DocumentRequestDeleteArgs} args - Arguments to delete one DocumentRequest.
+     * @example
+     * // Delete one DocumentRequest
+     * const DocumentRequest = await prisma.documentRequest.delete({
+     *   where: {
+     *     // ... filter to delete one DocumentRequest
+     *   }
+     * })
+     * 
+     */
+    delete<T extends DocumentRequestDeleteArgs>(args: SelectSubset<T, DocumentRequestDeleteArgs<ExtArgs>>): Prisma__DocumentRequestClient<$Result.GetResult<Prisma.$DocumentRequestPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one DocumentRequest.
+     * @param {DocumentRequestUpdateArgs} args - Arguments to update one DocumentRequest.
+     * @example
+     * // Update one DocumentRequest
+     * const documentRequest = await prisma.documentRequest.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends DocumentRequestUpdateArgs>(args: SelectSubset<T, DocumentRequestUpdateArgs<ExtArgs>>): Prisma__DocumentRequestClient<$Result.GetResult<Prisma.$DocumentRequestPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more DocumentRequests.
+     * @param {DocumentRequestDeleteManyArgs} args - Arguments to filter DocumentRequests to delete.
+     * @example
+     * // Delete a few DocumentRequests
+     * const { count } = await prisma.documentRequest.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends DocumentRequestDeleteManyArgs>(args?: SelectSubset<T, DocumentRequestDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DocumentRequests.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentRequestUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many DocumentRequests
+     * const documentRequest = await prisma.documentRequest.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends DocumentRequestUpdateManyArgs>(args: SelectSubset<T, DocumentRequestUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DocumentRequests and returns the data updated in the database.
+     * @param {DocumentRequestUpdateManyAndReturnArgs} args - Arguments to update many DocumentRequests.
+     * @example
+     * // Update many DocumentRequests
+     * const documentRequest = await prisma.documentRequest.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more DocumentRequests and only return the `id`
+     * const documentRequestWithIdOnly = await prisma.documentRequest.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends DocumentRequestUpdateManyAndReturnArgs>(args: SelectSubset<T, DocumentRequestUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DocumentRequestPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one DocumentRequest.
+     * @param {DocumentRequestUpsertArgs} args - Arguments to update or create a DocumentRequest.
+     * @example
+     * // Update or create a DocumentRequest
+     * const documentRequest = await prisma.documentRequest.upsert({
+     *   create: {
+     *     // ... data to create a DocumentRequest
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the DocumentRequest we want to update
+     *   }
+     * })
+     */
+    upsert<T extends DocumentRequestUpsertArgs>(args: SelectSubset<T, DocumentRequestUpsertArgs<ExtArgs>>): Prisma__DocumentRequestClient<$Result.GetResult<Prisma.$DocumentRequestPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of DocumentRequests.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentRequestCountArgs} args - Arguments to filter DocumentRequests to count.
+     * @example
+     * // Count the number of DocumentRequests
+     * const count = await prisma.documentRequest.count({
+     *   where: {
+     *     // ... the filter for the DocumentRequests we want to count
+     *   }
+     * })
+    **/
+    count<T extends DocumentRequestCountArgs>(
+      args?: Subset<T, DocumentRequestCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], DocumentRequestCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a DocumentRequest.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentRequestAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends DocumentRequestAggregateArgs>(args: Subset<T, DocumentRequestAggregateArgs>): Prisma.PrismaPromise<GetDocumentRequestAggregateType<T>>
+
+    /**
+     * Group by DocumentRequest.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DocumentRequestGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends DocumentRequestGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: DocumentRequestGroupByArgs['orderBy'] }
+        : { orderBy?: DocumentRequestGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, DocumentRequestGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetDocumentRequestGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the DocumentRequest model
+   */
+  readonly fields: DocumentRequestFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for DocumentRequest.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__DocumentRequestClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    client<T extends ClientDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ClientDefaultArgs<ExtArgs>>): Prisma__ClientClient<$Result.GetResult<Prisma.$ClientPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    task<T extends DocumentRequest$taskArgs<ExtArgs> = {}>(args?: Subset<T, DocumentRequest$taskArgs<ExtArgs>>): Prisma__TaskClient<$Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    occurrence<T extends DocumentRequest$occurrenceArgs<ExtArgs> = {}>(args?: Subset<T, DocumentRequest$occurrenceArgs<ExtArgs>>): Prisma__TaskOccurrenceClient<$Result.GetResult<Prisma.$TaskOccurrencePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    document<T extends DocumentRequest$documentArgs<ExtArgs> = {}>(args?: Subset<T, DocumentRequest$documentArgs<ExtArgs>>): Prisma__ClientDocumentClient<$Result.GetResult<Prisma.$ClientDocumentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the DocumentRequest model
+   */
+  interface DocumentRequestFieldRefs {
+    readonly id: FieldRef<"DocumentRequest", 'String'>
+    readonly clientId: FieldRef<"DocumentRequest", 'String'>
+    readonly taskId: FieldRef<"DocumentRequest", 'String'>
+    readonly occurrenceId: FieldRef<"DocumentRequest", 'String'>
+    readonly title: FieldRef<"DocumentRequest", 'String'>
+    readonly description: FieldRef<"DocumentRequest", 'String'>
+    readonly status: FieldRef<"DocumentRequest", 'DocumentRequestStatus'>
+    readonly requestedById: FieldRef<"DocumentRequest", 'String'>
+    readonly assignedToId: FieldRef<"DocumentRequest", 'String'>
+    readonly documentId: FieldRef<"DocumentRequest", 'String'>
+    readonly reviewNote: FieldRef<"DocumentRequest", 'String'>
+    readonly dueDate: FieldRef<"DocumentRequest", 'DateTime'>
+    readonly uploadedAt: FieldRef<"DocumentRequest", 'DateTime'>
+    readonly reviewedAt: FieldRef<"DocumentRequest", 'DateTime'>
+    readonly reviewedById: FieldRef<"DocumentRequest", 'String'>
+    readonly createdAt: FieldRef<"DocumentRequest", 'DateTime'>
+    readonly updatedAt: FieldRef<"DocumentRequest", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * DocumentRequest findUnique
+   */
+  export type DocumentRequestFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentRequest
+     */
+    select?: DocumentRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentRequest
+     */
+    omit?: DocumentRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which DocumentRequest to fetch.
+     */
+    where: DocumentRequestWhereUniqueInput
+  }
+
+  /**
+   * DocumentRequest findUniqueOrThrow
+   */
+  export type DocumentRequestFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentRequest
+     */
+    select?: DocumentRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentRequest
+     */
+    omit?: DocumentRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which DocumentRequest to fetch.
+     */
+    where: DocumentRequestWhereUniqueInput
+  }
+
+  /**
+   * DocumentRequest findFirst
+   */
+  export type DocumentRequestFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentRequest
+     */
+    select?: DocumentRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentRequest
+     */
+    omit?: DocumentRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which DocumentRequest to fetch.
+     */
+    where?: DocumentRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DocumentRequests to fetch.
+     */
+    orderBy?: DocumentRequestOrderByWithRelationInput | DocumentRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DocumentRequests.
+     */
+    cursor?: DocumentRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DocumentRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DocumentRequests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DocumentRequests.
+     */
+    distinct?: DocumentRequestScalarFieldEnum | DocumentRequestScalarFieldEnum[]
+  }
+
+  /**
+   * DocumentRequest findFirstOrThrow
+   */
+  export type DocumentRequestFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentRequest
+     */
+    select?: DocumentRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentRequest
+     */
+    omit?: DocumentRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which DocumentRequest to fetch.
+     */
+    where?: DocumentRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DocumentRequests to fetch.
+     */
+    orderBy?: DocumentRequestOrderByWithRelationInput | DocumentRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DocumentRequests.
+     */
+    cursor?: DocumentRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DocumentRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DocumentRequests.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DocumentRequests.
+     */
+    distinct?: DocumentRequestScalarFieldEnum | DocumentRequestScalarFieldEnum[]
+  }
+
+  /**
+   * DocumentRequest findMany
+   */
+  export type DocumentRequestFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentRequest
+     */
+    select?: DocumentRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentRequest
+     */
+    omit?: DocumentRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentRequestInclude<ExtArgs> | null
+    /**
+     * Filter, which DocumentRequests to fetch.
+     */
+    where?: DocumentRequestWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DocumentRequests to fetch.
+     */
+    orderBy?: DocumentRequestOrderByWithRelationInput | DocumentRequestOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing DocumentRequests.
+     */
+    cursor?: DocumentRequestWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DocumentRequests from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DocumentRequests.
+     */
+    skip?: number
+    distinct?: DocumentRequestScalarFieldEnum | DocumentRequestScalarFieldEnum[]
+  }
+
+  /**
+   * DocumentRequest create
+   */
+  export type DocumentRequestCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentRequest
+     */
+    select?: DocumentRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentRequest
+     */
+    omit?: DocumentRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentRequestInclude<ExtArgs> | null
+    /**
+     * The data needed to create a DocumentRequest.
+     */
+    data: XOR<DocumentRequestCreateInput, DocumentRequestUncheckedCreateInput>
+  }
+
+  /**
+   * DocumentRequest createMany
+   */
+  export type DocumentRequestCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many DocumentRequests.
+     */
+    data: DocumentRequestCreateManyInput | DocumentRequestCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DocumentRequest createManyAndReturn
+   */
+  export type DocumentRequestCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentRequest
+     */
+    select?: DocumentRequestSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentRequest
+     */
+    omit?: DocumentRequestOmit<ExtArgs> | null
+    /**
+     * The data used to create many DocumentRequests.
+     */
+    data: DocumentRequestCreateManyInput | DocumentRequestCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentRequestIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * DocumentRequest update
+   */
+  export type DocumentRequestUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentRequest
+     */
+    select?: DocumentRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentRequest
+     */
+    omit?: DocumentRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentRequestInclude<ExtArgs> | null
+    /**
+     * The data needed to update a DocumentRequest.
+     */
+    data: XOR<DocumentRequestUpdateInput, DocumentRequestUncheckedUpdateInput>
+    /**
+     * Choose, which DocumentRequest to update.
+     */
+    where: DocumentRequestWhereUniqueInput
+  }
+
+  /**
+   * DocumentRequest updateMany
+   */
+  export type DocumentRequestUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update DocumentRequests.
+     */
+    data: XOR<DocumentRequestUpdateManyMutationInput, DocumentRequestUncheckedUpdateManyInput>
+    /**
+     * Filter which DocumentRequests to update
+     */
+    where?: DocumentRequestWhereInput
+    /**
+     * Limit how many DocumentRequests to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * DocumentRequest updateManyAndReturn
+   */
+  export type DocumentRequestUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentRequest
+     */
+    select?: DocumentRequestSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentRequest
+     */
+    omit?: DocumentRequestOmit<ExtArgs> | null
+    /**
+     * The data used to update DocumentRequests.
+     */
+    data: XOR<DocumentRequestUpdateManyMutationInput, DocumentRequestUncheckedUpdateManyInput>
+    /**
+     * Filter which DocumentRequests to update
+     */
+    where?: DocumentRequestWhereInput
+    /**
+     * Limit how many DocumentRequests to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentRequestIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * DocumentRequest upsert
+   */
+  export type DocumentRequestUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentRequest
+     */
+    select?: DocumentRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentRequest
+     */
+    omit?: DocumentRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentRequestInclude<ExtArgs> | null
+    /**
+     * The filter to search for the DocumentRequest to update in case it exists.
+     */
+    where: DocumentRequestWhereUniqueInput
+    /**
+     * In case the DocumentRequest found by the `where` argument doesn't exist, create a new DocumentRequest with this data.
+     */
+    create: XOR<DocumentRequestCreateInput, DocumentRequestUncheckedCreateInput>
+    /**
+     * In case the DocumentRequest was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<DocumentRequestUpdateInput, DocumentRequestUncheckedUpdateInput>
+  }
+
+  /**
+   * DocumentRequest delete
+   */
+  export type DocumentRequestDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentRequest
+     */
+    select?: DocumentRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentRequest
+     */
+    omit?: DocumentRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentRequestInclude<ExtArgs> | null
+    /**
+     * Filter which DocumentRequest to delete.
+     */
+    where: DocumentRequestWhereUniqueInput
+  }
+
+  /**
+   * DocumentRequest deleteMany
+   */
+  export type DocumentRequestDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DocumentRequests to delete
+     */
+    where?: DocumentRequestWhereInput
+    /**
+     * Limit how many DocumentRequests to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * DocumentRequest.task
+   */
+  export type DocumentRequest$taskArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Task
+     */
+    select?: TaskSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Task
+     */
+    omit?: TaskOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskInclude<ExtArgs> | null
+    where?: TaskWhereInput
+  }
+
+  /**
+   * DocumentRequest.occurrence
+   */
+  export type DocumentRequest$occurrenceArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaskOccurrence
+     */
+    select?: TaskOccurrenceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaskOccurrence
+     */
+    omit?: TaskOccurrenceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaskOccurrenceInclude<ExtArgs> | null
+    where?: TaskOccurrenceWhereInput
+  }
+
+  /**
+   * DocumentRequest.document
+   */
+  export type DocumentRequest$documentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ClientDocument
+     */
+    select?: ClientDocumentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ClientDocument
+     */
+    omit?: ClientDocumentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClientDocumentInclude<ExtArgs> | null
+    where?: ClientDocumentWhereInput
+  }
+
+  /**
+   * DocumentRequest without action
+   */
+  export type DocumentRequestDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DocumentRequest
+     */
+    select?: DocumentRequestSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DocumentRequest
+     */
+    omit?: DocumentRequestOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DocumentRequestInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model OrgEmailConfig
+   */
+
+  export type AggregateOrgEmailConfig = {
+    _count: OrgEmailConfigCountAggregateOutputType | null
+    _avg: OrgEmailConfigAvgAggregateOutputType | null
+    _sum: OrgEmailConfigSumAggregateOutputType | null
+    _min: OrgEmailConfigMinAggregateOutputType | null
+    _max: OrgEmailConfigMaxAggregateOutputType | null
+  }
+
+  export type OrgEmailConfigAvgAggregateOutputType = {
+    smtpPort: number | null
+    imapPort: number | null
+    lastSyncedUid: number | null
+  }
+
+  export type OrgEmailConfigSumAggregateOutputType = {
+    smtpPort: number | null
+    imapPort: number | null
+    lastSyncedUid: number | null
+  }
+
+  export type OrgEmailConfigMinAggregateOutputType = {
+    id: string | null
+    addonEnabled: boolean | null
+    isEnabled: boolean | null
+    provider: string | null
+    fromName: string | null
+    fromEmail: string | null
+    replyTo: string | null
+    smtpHost: string | null
+    smtpPort: number | null
+    smtpSecure: boolean | null
+    smtpUser: string | null
+    smtpPassEncrypted: string | null
+    lastVerifiedAt: Date | null
+    lastError: string | null
+    imapEnabled: boolean | null
+    imapHost: string | null
+    imapPort: number | null
+    imapSecure: boolean | null
+    lastSyncedUid: number | null
+    lastSyncedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type OrgEmailConfigMaxAggregateOutputType = {
+    id: string | null
+    addonEnabled: boolean | null
+    isEnabled: boolean | null
+    provider: string | null
+    fromName: string | null
+    fromEmail: string | null
+    replyTo: string | null
+    smtpHost: string | null
+    smtpPort: number | null
+    smtpSecure: boolean | null
+    smtpUser: string | null
+    smtpPassEncrypted: string | null
+    lastVerifiedAt: Date | null
+    lastError: string | null
+    imapEnabled: boolean | null
+    imapHost: string | null
+    imapPort: number | null
+    imapSecure: boolean | null
+    lastSyncedUid: number | null
+    lastSyncedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type OrgEmailConfigCountAggregateOutputType = {
+    id: number
+    addonEnabled: number
+    isEnabled: number
+    provider: number
+    fromName: number
+    fromEmail: number
+    replyTo: number
+    smtpHost: number
+    smtpPort: number
+    smtpSecure: number
+    smtpUser: number
+    smtpPassEncrypted: number
+    lastVerifiedAt: number
+    lastError: number
+    imapEnabled: number
+    imapHost: number
+    imapPort: number
+    imapSecure: number
+    lastSyncedUid: number
+    lastSyncedAt: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type OrgEmailConfigAvgAggregateInputType = {
+    smtpPort?: true
+    imapPort?: true
+    lastSyncedUid?: true
+  }
+
+  export type OrgEmailConfigSumAggregateInputType = {
+    smtpPort?: true
+    imapPort?: true
+    lastSyncedUid?: true
+  }
+
+  export type OrgEmailConfigMinAggregateInputType = {
+    id?: true
+    addonEnabled?: true
+    isEnabled?: true
+    provider?: true
+    fromName?: true
+    fromEmail?: true
+    replyTo?: true
+    smtpHost?: true
+    smtpPort?: true
+    smtpSecure?: true
+    smtpUser?: true
+    smtpPassEncrypted?: true
+    lastVerifiedAt?: true
+    lastError?: true
+    imapEnabled?: true
+    imapHost?: true
+    imapPort?: true
+    imapSecure?: true
+    lastSyncedUid?: true
+    lastSyncedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type OrgEmailConfigMaxAggregateInputType = {
+    id?: true
+    addonEnabled?: true
+    isEnabled?: true
+    provider?: true
+    fromName?: true
+    fromEmail?: true
+    replyTo?: true
+    smtpHost?: true
+    smtpPort?: true
+    smtpSecure?: true
+    smtpUser?: true
+    smtpPassEncrypted?: true
+    lastVerifiedAt?: true
+    lastError?: true
+    imapEnabled?: true
+    imapHost?: true
+    imapPort?: true
+    imapSecure?: true
+    lastSyncedUid?: true
+    lastSyncedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type OrgEmailConfigCountAggregateInputType = {
+    id?: true
+    addonEnabled?: true
+    isEnabled?: true
+    provider?: true
+    fromName?: true
+    fromEmail?: true
+    replyTo?: true
+    smtpHost?: true
+    smtpPort?: true
+    smtpSecure?: true
+    smtpUser?: true
+    smtpPassEncrypted?: true
+    lastVerifiedAt?: true
+    lastError?: true
+    imapEnabled?: true
+    imapHost?: true
+    imapPort?: true
+    imapSecure?: true
+    lastSyncedUid?: true
+    lastSyncedAt?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type OrgEmailConfigAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OrgEmailConfig to aggregate.
+     */
+    where?: OrgEmailConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrgEmailConfigs to fetch.
+     */
+    orderBy?: OrgEmailConfigOrderByWithRelationInput | OrgEmailConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: OrgEmailConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrgEmailConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrgEmailConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned OrgEmailConfigs
+    **/
+    _count?: true | OrgEmailConfigCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: OrgEmailConfigAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: OrgEmailConfigSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: OrgEmailConfigMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: OrgEmailConfigMaxAggregateInputType
+  }
+
+  export type GetOrgEmailConfigAggregateType<T extends OrgEmailConfigAggregateArgs> = {
+        [P in keyof T & keyof AggregateOrgEmailConfig]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateOrgEmailConfig[P]>
+      : GetScalarType<T[P], AggregateOrgEmailConfig[P]>
+  }
+
+
+
+
+  export type OrgEmailConfigGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: OrgEmailConfigWhereInput
+    orderBy?: OrgEmailConfigOrderByWithAggregationInput | OrgEmailConfigOrderByWithAggregationInput[]
+    by: OrgEmailConfigScalarFieldEnum[] | OrgEmailConfigScalarFieldEnum
+    having?: OrgEmailConfigScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: OrgEmailConfigCountAggregateInputType | true
+    _avg?: OrgEmailConfigAvgAggregateInputType
+    _sum?: OrgEmailConfigSumAggregateInputType
+    _min?: OrgEmailConfigMinAggregateInputType
+    _max?: OrgEmailConfigMaxAggregateInputType
+  }
+
+  export type OrgEmailConfigGroupByOutputType = {
+    id: string
+    addonEnabled: boolean
+    isEnabled: boolean
+    provider: string
+    fromName: string
+    fromEmail: string
+    replyTo: string | null
+    smtpHost: string
+    smtpPort: number
+    smtpSecure: boolean
+    smtpUser: string
+    smtpPassEncrypted: string
+    lastVerifiedAt: Date | null
+    lastError: string | null
+    imapEnabled: boolean
+    imapHost: string | null
+    imapPort: number
+    imapSecure: boolean
+    lastSyncedUid: number
+    lastSyncedAt: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: OrgEmailConfigCountAggregateOutputType | null
+    _avg: OrgEmailConfigAvgAggregateOutputType | null
+    _sum: OrgEmailConfigSumAggregateOutputType | null
+    _min: OrgEmailConfigMinAggregateOutputType | null
+    _max: OrgEmailConfigMaxAggregateOutputType | null
+  }
+
+  type GetOrgEmailConfigGroupByPayload<T extends OrgEmailConfigGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<OrgEmailConfigGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof OrgEmailConfigGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], OrgEmailConfigGroupByOutputType[P]>
+            : GetScalarType<T[P], OrgEmailConfigGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type OrgEmailConfigSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    addonEnabled?: boolean
+    isEnabled?: boolean
+    provider?: boolean
+    fromName?: boolean
+    fromEmail?: boolean
+    replyTo?: boolean
+    smtpHost?: boolean
+    smtpPort?: boolean
+    smtpSecure?: boolean
+    smtpUser?: boolean
+    smtpPassEncrypted?: boolean
+    lastVerifiedAt?: boolean
+    lastError?: boolean
+    imapEnabled?: boolean
+    imapHost?: boolean
+    imapPort?: boolean
+    imapSecure?: boolean
+    lastSyncedUid?: boolean
+    lastSyncedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["orgEmailConfig"]>
+
+  export type OrgEmailConfigSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    addonEnabled?: boolean
+    isEnabled?: boolean
+    provider?: boolean
+    fromName?: boolean
+    fromEmail?: boolean
+    replyTo?: boolean
+    smtpHost?: boolean
+    smtpPort?: boolean
+    smtpSecure?: boolean
+    smtpUser?: boolean
+    smtpPassEncrypted?: boolean
+    lastVerifiedAt?: boolean
+    lastError?: boolean
+    imapEnabled?: boolean
+    imapHost?: boolean
+    imapPort?: boolean
+    imapSecure?: boolean
+    lastSyncedUid?: boolean
+    lastSyncedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["orgEmailConfig"]>
+
+  export type OrgEmailConfigSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    addonEnabled?: boolean
+    isEnabled?: boolean
+    provider?: boolean
+    fromName?: boolean
+    fromEmail?: boolean
+    replyTo?: boolean
+    smtpHost?: boolean
+    smtpPort?: boolean
+    smtpSecure?: boolean
+    smtpUser?: boolean
+    smtpPassEncrypted?: boolean
+    lastVerifiedAt?: boolean
+    lastError?: boolean
+    imapEnabled?: boolean
+    imapHost?: boolean
+    imapPort?: boolean
+    imapSecure?: boolean
+    lastSyncedUid?: boolean
+    lastSyncedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["orgEmailConfig"]>
+
+  export type OrgEmailConfigSelectScalar = {
+    id?: boolean
+    addonEnabled?: boolean
+    isEnabled?: boolean
+    provider?: boolean
+    fromName?: boolean
+    fromEmail?: boolean
+    replyTo?: boolean
+    smtpHost?: boolean
+    smtpPort?: boolean
+    smtpSecure?: boolean
+    smtpUser?: boolean
+    smtpPassEncrypted?: boolean
+    lastVerifiedAt?: boolean
+    lastError?: boolean
+    imapEnabled?: boolean
+    imapHost?: boolean
+    imapPort?: boolean
+    imapSecure?: boolean
+    lastSyncedUid?: boolean
+    lastSyncedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type OrgEmailConfigOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "addonEnabled" | "isEnabled" | "provider" | "fromName" | "fromEmail" | "replyTo" | "smtpHost" | "smtpPort" | "smtpSecure" | "smtpUser" | "smtpPassEncrypted" | "lastVerifiedAt" | "lastError" | "imapEnabled" | "imapHost" | "imapPort" | "imapSecure" | "lastSyncedUid" | "lastSyncedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["orgEmailConfig"]>
+
+  export type $OrgEmailConfigPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "OrgEmailConfig"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      addonEnabled: boolean
+      isEnabled: boolean
+      provider: string
+      fromName: string
+      fromEmail: string
+      replyTo: string | null
+      smtpHost: string
+      smtpPort: number
+      smtpSecure: boolean
+      smtpUser: string
+      smtpPassEncrypted: string
+      lastVerifiedAt: Date | null
+      lastError: string | null
+      imapEnabled: boolean
+      imapHost: string | null
+      imapPort: number
+      imapSecure: boolean
+      lastSyncedUid: number
+      lastSyncedAt: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["orgEmailConfig"]>
+    composites: {}
+  }
+
+  type OrgEmailConfigGetPayload<S extends boolean | null | undefined | OrgEmailConfigDefaultArgs> = $Result.GetResult<Prisma.$OrgEmailConfigPayload, S>
+
+  type OrgEmailConfigCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<OrgEmailConfigFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: OrgEmailConfigCountAggregateInputType | true
+    }
+
+  export interface OrgEmailConfigDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['OrgEmailConfig'], meta: { name: 'OrgEmailConfig' } }
+    /**
+     * Find zero or one OrgEmailConfig that matches the filter.
+     * @param {OrgEmailConfigFindUniqueArgs} args - Arguments to find a OrgEmailConfig
+     * @example
+     * // Get one OrgEmailConfig
+     * const orgEmailConfig = await prisma.orgEmailConfig.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends OrgEmailConfigFindUniqueArgs>(args: SelectSubset<T, OrgEmailConfigFindUniqueArgs<ExtArgs>>): Prisma__OrgEmailConfigClient<$Result.GetResult<Prisma.$OrgEmailConfigPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one OrgEmailConfig that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {OrgEmailConfigFindUniqueOrThrowArgs} args - Arguments to find a OrgEmailConfig
+     * @example
+     * // Get one OrgEmailConfig
+     * const orgEmailConfig = await prisma.orgEmailConfig.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends OrgEmailConfigFindUniqueOrThrowArgs>(args: SelectSubset<T, OrgEmailConfigFindUniqueOrThrowArgs<ExtArgs>>): Prisma__OrgEmailConfigClient<$Result.GetResult<Prisma.$OrgEmailConfigPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OrgEmailConfig that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrgEmailConfigFindFirstArgs} args - Arguments to find a OrgEmailConfig
+     * @example
+     * // Get one OrgEmailConfig
+     * const orgEmailConfig = await prisma.orgEmailConfig.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends OrgEmailConfigFindFirstArgs>(args?: SelectSubset<T, OrgEmailConfigFindFirstArgs<ExtArgs>>): Prisma__OrgEmailConfigClient<$Result.GetResult<Prisma.$OrgEmailConfigPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first OrgEmailConfig that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrgEmailConfigFindFirstOrThrowArgs} args - Arguments to find a OrgEmailConfig
+     * @example
+     * // Get one OrgEmailConfig
+     * const orgEmailConfig = await prisma.orgEmailConfig.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends OrgEmailConfigFindFirstOrThrowArgs>(args?: SelectSubset<T, OrgEmailConfigFindFirstOrThrowArgs<ExtArgs>>): Prisma__OrgEmailConfigClient<$Result.GetResult<Prisma.$OrgEmailConfigPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more OrgEmailConfigs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrgEmailConfigFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all OrgEmailConfigs
+     * const orgEmailConfigs = await prisma.orgEmailConfig.findMany()
+     * 
+     * // Get first 10 OrgEmailConfigs
+     * const orgEmailConfigs = await prisma.orgEmailConfig.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const orgEmailConfigWithIdOnly = await prisma.orgEmailConfig.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends OrgEmailConfigFindManyArgs>(args?: SelectSubset<T, OrgEmailConfigFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrgEmailConfigPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a OrgEmailConfig.
+     * @param {OrgEmailConfigCreateArgs} args - Arguments to create a OrgEmailConfig.
+     * @example
+     * // Create one OrgEmailConfig
+     * const OrgEmailConfig = await prisma.orgEmailConfig.create({
+     *   data: {
+     *     // ... data to create a OrgEmailConfig
+     *   }
+     * })
+     * 
+     */
+    create<T extends OrgEmailConfigCreateArgs>(args: SelectSubset<T, OrgEmailConfigCreateArgs<ExtArgs>>): Prisma__OrgEmailConfigClient<$Result.GetResult<Prisma.$OrgEmailConfigPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many OrgEmailConfigs.
+     * @param {OrgEmailConfigCreateManyArgs} args - Arguments to create many OrgEmailConfigs.
+     * @example
+     * // Create many OrgEmailConfigs
+     * const orgEmailConfig = await prisma.orgEmailConfig.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends OrgEmailConfigCreateManyArgs>(args?: SelectSubset<T, OrgEmailConfigCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many OrgEmailConfigs and returns the data saved in the database.
+     * @param {OrgEmailConfigCreateManyAndReturnArgs} args - Arguments to create many OrgEmailConfigs.
+     * @example
+     * // Create many OrgEmailConfigs
+     * const orgEmailConfig = await prisma.orgEmailConfig.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many OrgEmailConfigs and only return the `id`
+     * const orgEmailConfigWithIdOnly = await prisma.orgEmailConfig.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends OrgEmailConfigCreateManyAndReturnArgs>(args?: SelectSubset<T, OrgEmailConfigCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrgEmailConfigPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a OrgEmailConfig.
+     * @param {OrgEmailConfigDeleteArgs} args - Arguments to delete one OrgEmailConfig.
+     * @example
+     * // Delete one OrgEmailConfig
+     * const OrgEmailConfig = await prisma.orgEmailConfig.delete({
+     *   where: {
+     *     // ... filter to delete one OrgEmailConfig
+     *   }
+     * })
+     * 
+     */
+    delete<T extends OrgEmailConfigDeleteArgs>(args: SelectSubset<T, OrgEmailConfigDeleteArgs<ExtArgs>>): Prisma__OrgEmailConfigClient<$Result.GetResult<Prisma.$OrgEmailConfigPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one OrgEmailConfig.
+     * @param {OrgEmailConfigUpdateArgs} args - Arguments to update one OrgEmailConfig.
+     * @example
+     * // Update one OrgEmailConfig
+     * const orgEmailConfig = await prisma.orgEmailConfig.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends OrgEmailConfigUpdateArgs>(args: SelectSubset<T, OrgEmailConfigUpdateArgs<ExtArgs>>): Prisma__OrgEmailConfigClient<$Result.GetResult<Prisma.$OrgEmailConfigPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more OrgEmailConfigs.
+     * @param {OrgEmailConfigDeleteManyArgs} args - Arguments to filter OrgEmailConfigs to delete.
+     * @example
+     * // Delete a few OrgEmailConfigs
+     * const { count } = await prisma.orgEmailConfig.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends OrgEmailConfigDeleteManyArgs>(args?: SelectSubset<T, OrgEmailConfigDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more OrgEmailConfigs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrgEmailConfigUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many OrgEmailConfigs
+     * const orgEmailConfig = await prisma.orgEmailConfig.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends OrgEmailConfigUpdateManyArgs>(args: SelectSubset<T, OrgEmailConfigUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more OrgEmailConfigs and returns the data updated in the database.
+     * @param {OrgEmailConfigUpdateManyAndReturnArgs} args - Arguments to update many OrgEmailConfigs.
+     * @example
+     * // Update many OrgEmailConfigs
+     * const orgEmailConfig = await prisma.orgEmailConfig.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more OrgEmailConfigs and only return the `id`
+     * const orgEmailConfigWithIdOnly = await prisma.orgEmailConfig.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends OrgEmailConfigUpdateManyAndReturnArgs>(args: SelectSubset<T, OrgEmailConfigUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrgEmailConfigPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one OrgEmailConfig.
+     * @param {OrgEmailConfigUpsertArgs} args - Arguments to update or create a OrgEmailConfig.
+     * @example
+     * // Update or create a OrgEmailConfig
+     * const orgEmailConfig = await prisma.orgEmailConfig.upsert({
+     *   create: {
+     *     // ... data to create a OrgEmailConfig
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the OrgEmailConfig we want to update
+     *   }
+     * })
+     */
+    upsert<T extends OrgEmailConfigUpsertArgs>(args: SelectSubset<T, OrgEmailConfigUpsertArgs<ExtArgs>>): Prisma__OrgEmailConfigClient<$Result.GetResult<Prisma.$OrgEmailConfigPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of OrgEmailConfigs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrgEmailConfigCountArgs} args - Arguments to filter OrgEmailConfigs to count.
+     * @example
+     * // Count the number of OrgEmailConfigs
+     * const count = await prisma.orgEmailConfig.count({
+     *   where: {
+     *     // ... the filter for the OrgEmailConfigs we want to count
+     *   }
+     * })
+    **/
+    count<T extends OrgEmailConfigCountArgs>(
+      args?: Subset<T, OrgEmailConfigCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], OrgEmailConfigCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a OrgEmailConfig.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrgEmailConfigAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends OrgEmailConfigAggregateArgs>(args: Subset<T, OrgEmailConfigAggregateArgs>): Prisma.PrismaPromise<GetOrgEmailConfigAggregateType<T>>
+
+    /**
+     * Group by OrgEmailConfig.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {OrgEmailConfigGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends OrgEmailConfigGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: OrgEmailConfigGroupByArgs['orderBy'] }
+        : { orderBy?: OrgEmailConfigGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, OrgEmailConfigGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetOrgEmailConfigGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the OrgEmailConfig model
+   */
+  readonly fields: OrgEmailConfigFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for OrgEmailConfig.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__OrgEmailConfigClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the OrgEmailConfig model
+   */
+  interface OrgEmailConfigFieldRefs {
+    readonly id: FieldRef<"OrgEmailConfig", 'String'>
+    readonly addonEnabled: FieldRef<"OrgEmailConfig", 'Boolean'>
+    readonly isEnabled: FieldRef<"OrgEmailConfig", 'Boolean'>
+    readonly provider: FieldRef<"OrgEmailConfig", 'String'>
+    readonly fromName: FieldRef<"OrgEmailConfig", 'String'>
+    readonly fromEmail: FieldRef<"OrgEmailConfig", 'String'>
+    readonly replyTo: FieldRef<"OrgEmailConfig", 'String'>
+    readonly smtpHost: FieldRef<"OrgEmailConfig", 'String'>
+    readonly smtpPort: FieldRef<"OrgEmailConfig", 'Int'>
+    readonly smtpSecure: FieldRef<"OrgEmailConfig", 'Boolean'>
+    readonly smtpUser: FieldRef<"OrgEmailConfig", 'String'>
+    readonly smtpPassEncrypted: FieldRef<"OrgEmailConfig", 'String'>
+    readonly lastVerifiedAt: FieldRef<"OrgEmailConfig", 'DateTime'>
+    readonly lastError: FieldRef<"OrgEmailConfig", 'String'>
+    readonly imapEnabled: FieldRef<"OrgEmailConfig", 'Boolean'>
+    readonly imapHost: FieldRef<"OrgEmailConfig", 'String'>
+    readonly imapPort: FieldRef<"OrgEmailConfig", 'Int'>
+    readonly imapSecure: FieldRef<"OrgEmailConfig", 'Boolean'>
+    readonly lastSyncedUid: FieldRef<"OrgEmailConfig", 'Int'>
+    readonly lastSyncedAt: FieldRef<"OrgEmailConfig", 'DateTime'>
+    readonly createdAt: FieldRef<"OrgEmailConfig", 'DateTime'>
+    readonly updatedAt: FieldRef<"OrgEmailConfig", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * OrgEmailConfig findUnique
+   */
+  export type OrgEmailConfigFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrgEmailConfig
+     */
+    select?: OrgEmailConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrgEmailConfig
+     */
+    omit?: OrgEmailConfigOmit<ExtArgs> | null
+    /**
+     * Filter, which OrgEmailConfig to fetch.
+     */
+    where: OrgEmailConfigWhereUniqueInput
+  }
+
+  /**
+   * OrgEmailConfig findUniqueOrThrow
+   */
+  export type OrgEmailConfigFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrgEmailConfig
+     */
+    select?: OrgEmailConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrgEmailConfig
+     */
+    omit?: OrgEmailConfigOmit<ExtArgs> | null
+    /**
+     * Filter, which OrgEmailConfig to fetch.
+     */
+    where: OrgEmailConfigWhereUniqueInput
+  }
+
+  /**
+   * OrgEmailConfig findFirst
+   */
+  export type OrgEmailConfigFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrgEmailConfig
+     */
+    select?: OrgEmailConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrgEmailConfig
+     */
+    omit?: OrgEmailConfigOmit<ExtArgs> | null
+    /**
+     * Filter, which OrgEmailConfig to fetch.
+     */
+    where?: OrgEmailConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrgEmailConfigs to fetch.
+     */
+    orderBy?: OrgEmailConfigOrderByWithRelationInput | OrgEmailConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OrgEmailConfigs.
+     */
+    cursor?: OrgEmailConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrgEmailConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrgEmailConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OrgEmailConfigs.
+     */
+    distinct?: OrgEmailConfigScalarFieldEnum | OrgEmailConfigScalarFieldEnum[]
+  }
+
+  /**
+   * OrgEmailConfig findFirstOrThrow
+   */
+  export type OrgEmailConfigFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrgEmailConfig
+     */
+    select?: OrgEmailConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrgEmailConfig
+     */
+    omit?: OrgEmailConfigOmit<ExtArgs> | null
+    /**
+     * Filter, which OrgEmailConfig to fetch.
+     */
+    where?: OrgEmailConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrgEmailConfigs to fetch.
+     */
+    orderBy?: OrgEmailConfigOrderByWithRelationInput | OrgEmailConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for OrgEmailConfigs.
+     */
+    cursor?: OrgEmailConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrgEmailConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrgEmailConfigs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of OrgEmailConfigs.
+     */
+    distinct?: OrgEmailConfigScalarFieldEnum | OrgEmailConfigScalarFieldEnum[]
+  }
+
+  /**
+   * OrgEmailConfig findMany
+   */
+  export type OrgEmailConfigFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrgEmailConfig
+     */
+    select?: OrgEmailConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrgEmailConfig
+     */
+    omit?: OrgEmailConfigOmit<ExtArgs> | null
+    /**
+     * Filter, which OrgEmailConfigs to fetch.
+     */
+    where?: OrgEmailConfigWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of OrgEmailConfigs to fetch.
+     */
+    orderBy?: OrgEmailConfigOrderByWithRelationInput | OrgEmailConfigOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing OrgEmailConfigs.
+     */
+    cursor?: OrgEmailConfigWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` OrgEmailConfigs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` OrgEmailConfigs.
+     */
+    skip?: number
+    distinct?: OrgEmailConfigScalarFieldEnum | OrgEmailConfigScalarFieldEnum[]
+  }
+
+  /**
+   * OrgEmailConfig create
+   */
+  export type OrgEmailConfigCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrgEmailConfig
+     */
+    select?: OrgEmailConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrgEmailConfig
+     */
+    omit?: OrgEmailConfigOmit<ExtArgs> | null
+    /**
+     * The data needed to create a OrgEmailConfig.
+     */
+    data: XOR<OrgEmailConfigCreateInput, OrgEmailConfigUncheckedCreateInput>
+  }
+
+  /**
+   * OrgEmailConfig createMany
+   */
+  export type OrgEmailConfigCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many OrgEmailConfigs.
+     */
+    data: OrgEmailConfigCreateManyInput | OrgEmailConfigCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * OrgEmailConfig createManyAndReturn
+   */
+  export type OrgEmailConfigCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrgEmailConfig
+     */
+    select?: OrgEmailConfigSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrgEmailConfig
+     */
+    omit?: OrgEmailConfigOmit<ExtArgs> | null
+    /**
+     * The data used to create many OrgEmailConfigs.
+     */
+    data: OrgEmailConfigCreateManyInput | OrgEmailConfigCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * OrgEmailConfig update
+   */
+  export type OrgEmailConfigUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrgEmailConfig
+     */
+    select?: OrgEmailConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrgEmailConfig
+     */
+    omit?: OrgEmailConfigOmit<ExtArgs> | null
+    /**
+     * The data needed to update a OrgEmailConfig.
+     */
+    data: XOR<OrgEmailConfigUpdateInput, OrgEmailConfigUncheckedUpdateInput>
+    /**
+     * Choose, which OrgEmailConfig to update.
+     */
+    where: OrgEmailConfigWhereUniqueInput
+  }
+
+  /**
+   * OrgEmailConfig updateMany
+   */
+  export type OrgEmailConfigUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update OrgEmailConfigs.
+     */
+    data: XOR<OrgEmailConfigUpdateManyMutationInput, OrgEmailConfigUncheckedUpdateManyInput>
+    /**
+     * Filter which OrgEmailConfigs to update
+     */
+    where?: OrgEmailConfigWhereInput
+    /**
+     * Limit how many OrgEmailConfigs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * OrgEmailConfig updateManyAndReturn
+   */
+  export type OrgEmailConfigUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrgEmailConfig
+     */
+    select?: OrgEmailConfigSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrgEmailConfig
+     */
+    omit?: OrgEmailConfigOmit<ExtArgs> | null
+    /**
+     * The data used to update OrgEmailConfigs.
+     */
+    data: XOR<OrgEmailConfigUpdateManyMutationInput, OrgEmailConfigUncheckedUpdateManyInput>
+    /**
+     * Filter which OrgEmailConfigs to update
+     */
+    where?: OrgEmailConfigWhereInput
+    /**
+     * Limit how many OrgEmailConfigs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * OrgEmailConfig upsert
+   */
+  export type OrgEmailConfigUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrgEmailConfig
+     */
+    select?: OrgEmailConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrgEmailConfig
+     */
+    omit?: OrgEmailConfigOmit<ExtArgs> | null
+    /**
+     * The filter to search for the OrgEmailConfig to update in case it exists.
+     */
+    where: OrgEmailConfigWhereUniqueInput
+    /**
+     * In case the OrgEmailConfig found by the `where` argument doesn't exist, create a new OrgEmailConfig with this data.
+     */
+    create: XOR<OrgEmailConfigCreateInput, OrgEmailConfigUncheckedCreateInput>
+    /**
+     * In case the OrgEmailConfig was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<OrgEmailConfigUpdateInput, OrgEmailConfigUncheckedUpdateInput>
+  }
+
+  /**
+   * OrgEmailConfig delete
+   */
+  export type OrgEmailConfigDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrgEmailConfig
+     */
+    select?: OrgEmailConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrgEmailConfig
+     */
+    omit?: OrgEmailConfigOmit<ExtArgs> | null
+    /**
+     * Filter which OrgEmailConfig to delete.
+     */
+    where: OrgEmailConfigWhereUniqueInput
+  }
+
+  /**
+   * OrgEmailConfig deleteMany
+   */
+  export type OrgEmailConfigDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which OrgEmailConfigs to delete
+     */
+    where?: OrgEmailConfigWhereInput
+    /**
+     * Limit how many OrgEmailConfigs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * OrgEmailConfig without action
+   */
+  export type OrgEmailConfigDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the OrgEmailConfig
+     */
+    select?: OrgEmailConfigSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the OrgEmailConfig
+     */
+    omit?: OrgEmailConfigOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model InboxThread
+   */
+
+  export type AggregateInboxThread = {
+    _count: InboxThreadCountAggregateOutputType | null
+    _min: InboxThreadMinAggregateOutputType | null
+    _max: InboxThreadMaxAggregateOutputType | null
+  }
+
+  export type InboxThreadMinAggregateOutputType = {
+    id: string | null
+    subject: string | null
+    normalizedSubject: string | null
+    clientId: string | null
+    participantEmail: string | null
+    participantName: string | null
+    assignedToId: string | null
+    status: $Enums.InboxThreadStatus | null
+    isRead: boolean | null
+    lastMessageAt: Date | null
+    snippet: string | null
+    taskId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type InboxThreadMaxAggregateOutputType = {
+    id: string | null
+    subject: string | null
+    normalizedSubject: string | null
+    clientId: string | null
+    participantEmail: string | null
+    participantName: string | null
+    assignedToId: string | null
+    status: $Enums.InboxThreadStatus | null
+    isRead: boolean | null
+    lastMessageAt: Date | null
+    snippet: string | null
+    taskId: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type InboxThreadCountAggregateOutputType = {
+    id: number
+    subject: number
+    normalizedSubject: number
+    clientId: number
+    participantEmail: number
+    participantName: number
+    assignedToId: number
+    status: number
+    isRead: number
+    lastMessageAt: number
+    snippet: number
+    taskId: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type InboxThreadMinAggregateInputType = {
+    id?: true
+    subject?: true
+    normalizedSubject?: true
+    clientId?: true
+    participantEmail?: true
+    participantName?: true
+    assignedToId?: true
+    status?: true
+    isRead?: true
+    lastMessageAt?: true
+    snippet?: true
+    taskId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type InboxThreadMaxAggregateInputType = {
+    id?: true
+    subject?: true
+    normalizedSubject?: true
+    clientId?: true
+    participantEmail?: true
+    participantName?: true
+    assignedToId?: true
+    status?: true
+    isRead?: true
+    lastMessageAt?: true
+    snippet?: true
+    taskId?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type InboxThreadCountAggregateInputType = {
+    id?: true
+    subject?: true
+    normalizedSubject?: true
+    clientId?: true
+    participantEmail?: true
+    participantName?: true
+    assignedToId?: true
+    status?: true
+    isRead?: true
+    lastMessageAt?: true
+    snippet?: true
+    taskId?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type InboxThreadAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which InboxThread to aggregate.
+     */
+    where?: InboxThreadWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InboxThreads to fetch.
+     */
+    orderBy?: InboxThreadOrderByWithRelationInput | InboxThreadOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: InboxThreadWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InboxThreads from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InboxThreads.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned InboxThreads
+    **/
+    _count?: true | InboxThreadCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: InboxThreadMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: InboxThreadMaxAggregateInputType
+  }
+
+  export type GetInboxThreadAggregateType<T extends InboxThreadAggregateArgs> = {
+        [P in keyof T & keyof AggregateInboxThread]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateInboxThread[P]>
+      : GetScalarType<T[P], AggregateInboxThread[P]>
+  }
+
+
+
+
+  export type InboxThreadGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InboxThreadWhereInput
+    orderBy?: InboxThreadOrderByWithAggregationInput | InboxThreadOrderByWithAggregationInput[]
+    by: InboxThreadScalarFieldEnum[] | InboxThreadScalarFieldEnum
+    having?: InboxThreadScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: InboxThreadCountAggregateInputType | true
+    _min?: InboxThreadMinAggregateInputType
+    _max?: InboxThreadMaxAggregateInputType
+  }
+
+  export type InboxThreadGroupByOutputType = {
+    id: string
+    subject: string
+    normalizedSubject: string
+    clientId: string | null
+    participantEmail: string
+    participantName: string | null
+    assignedToId: string | null
+    status: $Enums.InboxThreadStatus
+    isRead: boolean
+    lastMessageAt: Date
+    snippet: string | null
+    taskId: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: InboxThreadCountAggregateOutputType | null
+    _min: InboxThreadMinAggregateOutputType | null
+    _max: InboxThreadMaxAggregateOutputType | null
+  }
+
+  type GetInboxThreadGroupByPayload<T extends InboxThreadGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<InboxThreadGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof InboxThreadGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], InboxThreadGroupByOutputType[P]>
+            : GetScalarType<T[P], InboxThreadGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type InboxThreadSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    subject?: boolean
+    normalizedSubject?: boolean
+    clientId?: boolean
+    participantEmail?: boolean
+    participantName?: boolean
+    assignedToId?: boolean
+    status?: boolean
+    isRead?: boolean
+    lastMessageAt?: boolean
+    snippet?: boolean
+    taskId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    client?: boolean | InboxThread$clientArgs<ExtArgs>
+    messages?: boolean | InboxThread$messagesArgs<ExtArgs>
+    _count?: boolean | InboxThreadCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["inboxThread"]>
+
+  export type InboxThreadSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    subject?: boolean
+    normalizedSubject?: boolean
+    clientId?: boolean
+    participantEmail?: boolean
+    participantName?: boolean
+    assignedToId?: boolean
+    status?: boolean
+    isRead?: boolean
+    lastMessageAt?: boolean
+    snippet?: boolean
+    taskId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    client?: boolean | InboxThread$clientArgs<ExtArgs>
+  }, ExtArgs["result"]["inboxThread"]>
+
+  export type InboxThreadSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    subject?: boolean
+    normalizedSubject?: boolean
+    clientId?: boolean
+    participantEmail?: boolean
+    participantName?: boolean
+    assignedToId?: boolean
+    status?: boolean
+    isRead?: boolean
+    lastMessageAt?: boolean
+    snippet?: boolean
+    taskId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    client?: boolean | InboxThread$clientArgs<ExtArgs>
+  }, ExtArgs["result"]["inboxThread"]>
+
+  export type InboxThreadSelectScalar = {
+    id?: boolean
+    subject?: boolean
+    normalizedSubject?: boolean
+    clientId?: boolean
+    participantEmail?: boolean
+    participantName?: boolean
+    assignedToId?: boolean
+    status?: boolean
+    isRead?: boolean
+    lastMessageAt?: boolean
+    snippet?: boolean
+    taskId?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type InboxThreadOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "subject" | "normalizedSubject" | "clientId" | "participantEmail" | "participantName" | "assignedToId" | "status" | "isRead" | "lastMessageAt" | "snippet" | "taskId" | "createdAt" | "updatedAt", ExtArgs["result"]["inboxThread"]>
+  export type InboxThreadInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    client?: boolean | InboxThread$clientArgs<ExtArgs>
+    messages?: boolean | InboxThread$messagesArgs<ExtArgs>
+    _count?: boolean | InboxThreadCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type InboxThreadIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    client?: boolean | InboxThread$clientArgs<ExtArgs>
+  }
+  export type InboxThreadIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    client?: boolean | InboxThread$clientArgs<ExtArgs>
+  }
+
+  export type $InboxThreadPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "InboxThread"
+    objects: {
+      client: Prisma.$ClientPayload<ExtArgs> | null
+      messages: Prisma.$InboxMessagePayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      subject: string
+      normalizedSubject: string
+      clientId: string | null
+      participantEmail: string
+      participantName: string | null
+      assignedToId: string | null
+      status: $Enums.InboxThreadStatus
+      isRead: boolean
+      lastMessageAt: Date
+      snippet: string | null
+      taskId: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["inboxThread"]>
+    composites: {}
+  }
+
+  type InboxThreadGetPayload<S extends boolean | null | undefined | InboxThreadDefaultArgs> = $Result.GetResult<Prisma.$InboxThreadPayload, S>
+
+  type InboxThreadCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<InboxThreadFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: InboxThreadCountAggregateInputType | true
+    }
+
+  export interface InboxThreadDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['InboxThread'], meta: { name: 'InboxThread' } }
+    /**
+     * Find zero or one InboxThread that matches the filter.
+     * @param {InboxThreadFindUniqueArgs} args - Arguments to find a InboxThread
+     * @example
+     * // Get one InboxThread
+     * const inboxThread = await prisma.inboxThread.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends InboxThreadFindUniqueArgs>(args: SelectSubset<T, InboxThreadFindUniqueArgs<ExtArgs>>): Prisma__InboxThreadClient<$Result.GetResult<Prisma.$InboxThreadPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one InboxThread that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {InboxThreadFindUniqueOrThrowArgs} args - Arguments to find a InboxThread
+     * @example
+     * // Get one InboxThread
+     * const inboxThread = await prisma.inboxThread.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends InboxThreadFindUniqueOrThrowArgs>(args: SelectSubset<T, InboxThreadFindUniqueOrThrowArgs<ExtArgs>>): Prisma__InboxThreadClient<$Result.GetResult<Prisma.$InboxThreadPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first InboxThread that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InboxThreadFindFirstArgs} args - Arguments to find a InboxThread
+     * @example
+     * // Get one InboxThread
+     * const inboxThread = await prisma.inboxThread.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends InboxThreadFindFirstArgs>(args?: SelectSubset<T, InboxThreadFindFirstArgs<ExtArgs>>): Prisma__InboxThreadClient<$Result.GetResult<Prisma.$InboxThreadPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first InboxThread that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InboxThreadFindFirstOrThrowArgs} args - Arguments to find a InboxThread
+     * @example
+     * // Get one InboxThread
+     * const inboxThread = await prisma.inboxThread.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends InboxThreadFindFirstOrThrowArgs>(args?: SelectSubset<T, InboxThreadFindFirstOrThrowArgs<ExtArgs>>): Prisma__InboxThreadClient<$Result.GetResult<Prisma.$InboxThreadPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more InboxThreads that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InboxThreadFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all InboxThreads
+     * const inboxThreads = await prisma.inboxThread.findMany()
+     * 
+     * // Get first 10 InboxThreads
+     * const inboxThreads = await prisma.inboxThread.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const inboxThreadWithIdOnly = await prisma.inboxThread.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends InboxThreadFindManyArgs>(args?: SelectSubset<T, InboxThreadFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InboxThreadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a InboxThread.
+     * @param {InboxThreadCreateArgs} args - Arguments to create a InboxThread.
+     * @example
+     * // Create one InboxThread
+     * const InboxThread = await prisma.inboxThread.create({
+     *   data: {
+     *     // ... data to create a InboxThread
+     *   }
+     * })
+     * 
+     */
+    create<T extends InboxThreadCreateArgs>(args: SelectSubset<T, InboxThreadCreateArgs<ExtArgs>>): Prisma__InboxThreadClient<$Result.GetResult<Prisma.$InboxThreadPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many InboxThreads.
+     * @param {InboxThreadCreateManyArgs} args - Arguments to create many InboxThreads.
+     * @example
+     * // Create many InboxThreads
+     * const inboxThread = await prisma.inboxThread.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends InboxThreadCreateManyArgs>(args?: SelectSubset<T, InboxThreadCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many InboxThreads and returns the data saved in the database.
+     * @param {InboxThreadCreateManyAndReturnArgs} args - Arguments to create many InboxThreads.
+     * @example
+     * // Create many InboxThreads
+     * const inboxThread = await prisma.inboxThread.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many InboxThreads and only return the `id`
+     * const inboxThreadWithIdOnly = await prisma.inboxThread.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends InboxThreadCreateManyAndReturnArgs>(args?: SelectSubset<T, InboxThreadCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InboxThreadPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a InboxThread.
+     * @param {InboxThreadDeleteArgs} args - Arguments to delete one InboxThread.
+     * @example
+     * // Delete one InboxThread
+     * const InboxThread = await prisma.inboxThread.delete({
+     *   where: {
+     *     // ... filter to delete one InboxThread
+     *   }
+     * })
+     * 
+     */
+    delete<T extends InboxThreadDeleteArgs>(args: SelectSubset<T, InboxThreadDeleteArgs<ExtArgs>>): Prisma__InboxThreadClient<$Result.GetResult<Prisma.$InboxThreadPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one InboxThread.
+     * @param {InboxThreadUpdateArgs} args - Arguments to update one InboxThread.
+     * @example
+     * // Update one InboxThread
+     * const inboxThread = await prisma.inboxThread.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends InboxThreadUpdateArgs>(args: SelectSubset<T, InboxThreadUpdateArgs<ExtArgs>>): Prisma__InboxThreadClient<$Result.GetResult<Prisma.$InboxThreadPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more InboxThreads.
+     * @param {InboxThreadDeleteManyArgs} args - Arguments to filter InboxThreads to delete.
+     * @example
+     * // Delete a few InboxThreads
+     * const { count } = await prisma.inboxThread.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends InboxThreadDeleteManyArgs>(args?: SelectSubset<T, InboxThreadDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more InboxThreads.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InboxThreadUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many InboxThreads
+     * const inboxThread = await prisma.inboxThread.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends InboxThreadUpdateManyArgs>(args: SelectSubset<T, InboxThreadUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more InboxThreads and returns the data updated in the database.
+     * @param {InboxThreadUpdateManyAndReturnArgs} args - Arguments to update many InboxThreads.
+     * @example
+     * // Update many InboxThreads
+     * const inboxThread = await prisma.inboxThread.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more InboxThreads and only return the `id`
+     * const inboxThreadWithIdOnly = await prisma.inboxThread.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends InboxThreadUpdateManyAndReturnArgs>(args: SelectSubset<T, InboxThreadUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InboxThreadPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one InboxThread.
+     * @param {InboxThreadUpsertArgs} args - Arguments to update or create a InboxThread.
+     * @example
+     * // Update or create a InboxThread
+     * const inboxThread = await prisma.inboxThread.upsert({
+     *   create: {
+     *     // ... data to create a InboxThread
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the InboxThread we want to update
+     *   }
+     * })
+     */
+    upsert<T extends InboxThreadUpsertArgs>(args: SelectSubset<T, InboxThreadUpsertArgs<ExtArgs>>): Prisma__InboxThreadClient<$Result.GetResult<Prisma.$InboxThreadPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of InboxThreads.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InboxThreadCountArgs} args - Arguments to filter InboxThreads to count.
+     * @example
+     * // Count the number of InboxThreads
+     * const count = await prisma.inboxThread.count({
+     *   where: {
+     *     // ... the filter for the InboxThreads we want to count
+     *   }
+     * })
+    **/
+    count<T extends InboxThreadCountArgs>(
+      args?: Subset<T, InboxThreadCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], InboxThreadCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a InboxThread.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InboxThreadAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends InboxThreadAggregateArgs>(args: Subset<T, InboxThreadAggregateArgs>): Prisma.PrismaPromise<GetInboxThreadAggregateType<T>>
+
+    /**
+     * Group by InboxThread.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InboxThreadGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends InboxThreadGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: InboxThreadGroupByArgs['orderBy'] }
+        : { orderBy?: InboxThreadGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, InboxThreadGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetInboxThreadGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the InboxThread model
+   */
+  readonly fields: InboxThreadFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for InboxThread.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__InboxThreadClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    client<T extends InboxThread$clientArgs<ExtArgs> = {}>(args?: Subset<T, InboxThread$clientArgs<ExtArgs>>): Prisma__ClientClient<$Result.GetResult<Prisma.$ClientPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    messages<T extends InboxThread$messagesArgs<ExtArgs> = {}>(args?: Subset<T, InboxThread$messagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InboxMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the InboxThread model
+   */
+  interface InboxThreadFieldRefs {
+    readonly id: FieldRef<"InboxThread", 'String'>
+    readonly subject: FieldRef<"InboxThread", 'String'>
+    readonly normalizedSubject: FieldRef<"InboxThread", 'String'>
+    readonly clientId: FieldRef<"InboxThread", 'String'>
+    readonly participantEmail: FieldRef<"InboxThread", 'String'>
+    readonly participantName: FieldRef<"InboxThread", 'String'>
+    readonly assignedToId: FieldRef<"InboxThread", 'String'>
+    readonly status: FieldRef<"InboxThread", 'InboxThreadStatus'>
+    readonly isRead: FieldRef<"InboxThread", 'Boolean'>
+    readonly lastMessageAt: FieldRef<"InboxThread", 'DateTime'>
+    readonly snippet: FieldRef<"InboxThread", 'String'>
+    readonly taskId: FieldRef<"InboxThread", 'String'>
+    readonly createdAt: FieldRef<"InboxThread", 'DateTime'>
+    readonly updatedAt: FieldRef<"InboxThread", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * InboxThread findUnique
+   */
+  export type InboxThreadFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InboxThread
+     */
+    select?: InboxThreadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InboxThread
+     */
+    omit?: InboxThreadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InboxThreadInclude<ExtArgs> | null
+    /**
+     * Filter, which InboxThread to fetch.
+     */
+    where: InboxThreadWhereUniqueInput
+  }
+
+  /**
+   * InboxThread findUniqueOrThrow
+   */
+  export type InboxThreadFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InboxThread
+     */
+    select?: InboxThreadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InboxThread
+     */
+    omit?: InboxThreadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InboxThreadInclude<ExtArgs> | null
+    /**
+     * Filter, which InboxThread to fetch.
+     */
+    where: InboxThreadWhereUniqueInput
+  }
+
+  /**
+   * InboxThread findFirst
+   */
+  export type InboxThreadFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InboxThread
+     */
+    select?: InboxThreadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InboxThread
+     */
+    omit?: InboxThreadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InboxThreadInclude<ExtArgs> | null
+    /**
+     * Filter, which InboxThread to fetch.
+     */
+    where?: InboxThreadWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InboxThreads to fetch.
+     */
+    orderBy?: InboxThreadOrderByWithRelationInput | InboxThreadOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for InboxThreads.
+     */
+    cursor?: InboxThreadWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InboxThreads from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InboxThreads.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of InboxThreads.
+     */
+    distinct?: InboxThreadScalarFieldEnum | InboxThreadScalarFieldEnum[]
+  }
+
+  /**
+   * InboxThread findFirstOrThrow
+   */
+  export type InboxThreadFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InboxThread
+     */
+    select?: InboxThreadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InboxThread
+     */
+    omit?: InboxThreadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InboxThreadInclude<ExtArgs> | null
+    /**
+     * Filter, which InboxThread to fetch.
+     */
+    where?: InboxThreadWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InboxThreads to fetch.
+     */
+    orderBy?: InboxThreadOrderByWithRelationInput | InboxThreadOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for InboxThreads.
+     */
+    cursor?: InboxThreadWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InboxThreads from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InboxThreads.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of InboxThreads.
+     */
+    distinct?: InboxThreadScalarFieldEnum | InboxThreadScalarFieldEnum[]
+  }
+
+  /**
+   * InboxThread findMany
+   */
+  export type InboxThreadFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InboxThread
+     */
+    select?: InboxThreadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InboxThread
+     */
+    omit?: InboxThreadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InboxThreadInclude<ExtArgs> | null
+    /**
+     * Filter, which InboxThreads to fetch.
+     */
+    where?: InboxThreadWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InboxThreads to fetch.
+     */
+    orderBy?: InboxThreadOrderByWithRelationInput | InboxThreadOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing InboxThreads.
+     */
+    cursor?: InboxThreadWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InboxThreads from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InboxThreads.
+     */
+    skip?: number
+    distinct?: InboxThreadScalarFieldEnum | InboxThreadScalarFieldEnum[]
+  }
+
+  /**
+   * InboxThread create
+   */
+  export type InboxThreadCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InboxThread
+     */
+    select?: InboxThreadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InboxThread
+     */
+    omit?: InboxThreadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InboxThreadInclude<ExtArgs> | null
+    /**
+     * The data needed to create a InboxThread.
+     */
+    data: XOR<InboxThreadCreateInput, InboxThreadUncheckedCreateInput>
+  }
+
+  /**
+   * InboxThread createMany
+   */
+  export type InboxThreadCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many InboxThreads.
+     */
+    data: InboxThreadCreateManyInput | InboxThreadCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * InboxThread createManyAndReturn
+   */
+  export type InboxThreadCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InboxThread
+     */
+    select?: InboxThreadSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the InboxThread
+     */
+    omit?: InboxThreadOmit<ExtArgs> | null
+    /**
+     * The data used to create many InboxThreads.
+     */
+    data: InboxThreadCreateManyInput | InboxThreadCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InboxThreadIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * InboxThread update
+   */
+  export type InboxThreadUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InboxThread
+     */
+    select?: InboxThreadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InboxThread
+     */
+    omit?: InboxThreadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InboxThreadInclude<ExtArgs> | null
+    /**
+     * The data needed to update a InboxThread.
+     */
+    data: XOR<InboxThreadUpdateInput, InboxThreadUncheckedUpdateInput>
+    /**
+     * Choose, which InboxThread to update.
+     */
+    where: InboxThreadWhereUniqueInput
+  }
+
+  /**
+   * InboxThread updateMany
+   */
+  export type InboxThreadUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update InboxThreads.
+     */
+    data: XOR<InboxThreadUpdateManyMutationInput, InboxThreadUncheckedUpdateManyInput>
+    /**
+     * Filter which InboxThreads to update
+     */
+    where?: InboxThreadWhereInput
+    /**
+     * Limit how many InboxThreads to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * InboxThread updateManyAndReturn
+   */
+  export type InboxThreadUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InboxThread
+     */
+    select?: InboxThreadSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the InboxThread
+     */
+    omit?: InboxThreadOmit<ExtArgs> | null
+    /**
+     * The data used to update InboxThreads.
+     */
+    data: XOR<InboxThreadUpdateManyMutationInput, InboxThreadUncheckedUpdateManyInput>
+    /**
+     * Filter which InboxThreads to update
+     */
+    where?: InboxThreadWhereInput
+    /**
+     * Limit how many InboxThreads to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InboxThreadIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * InboxThread upsert
+   */
+  export type InboxThreadUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InboxThread
+     */
+    select?: InboxThreadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InboxThread
+     */
+    omit?: InboxThreadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InboxThreadInclude<ExtArgs> | null
+    /**
+     * The filter to search for the InboxThread to update in case it exists.
+     */
+    where: InboxThreadWhereUniqueInput
+    /**
+     * In case the InboxThread found by the `where` argument doesn't exist, create a new InboxThread with this data.
+     */
+    create: XOR<InboxThreadCreateInput, InboxThreadUncheckedCreateInput>
+    /**
+     * In case the InboxThread was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<InboxThreadUpdateInput, InboxThreadUncheckedUpdateInput>
+  }
+
+  /**
+   * InboxThread delete
+   */
+  export type InboxThreadDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InboxThread
+     */
+    select?: InboxThreadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InboxThread
+     */
+    omit?: InboxThreadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InboxThreadInclude<ExtArgs> | null
+    /**
+     * Filter which InboxThread to delete.
+     */
+    where: InboxThreadWhereUniqueInput
+  }
+
+  /**
+   * InboxThread deleteMany
+   */
+  export type InboxThreadDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which InboxThreads to delete
+     */
+    where?: InboxThreadWhereInput
+    /**
+     * Limit how many InboxThreads to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * InboxThread.client
+   */
+  export type InboxThread$clientArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Client
+     */
+    select?: ClientSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Client
+     */
+    omit?: ClientOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ClientInclude<ExtArgs> | null
+    where?: ClientWhereInput
+  }
+
+  /**
+   * InboxThread.messages
+   */
+  export type InboxThread$messagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InboxMessage
+     */
+    select?: InboxMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InboxMessage
+     */
+    omit?: InboxMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InboxMessageInclude<ExtArgs> | null
+    where?: InboxMessageWhereInput
+    orderBy?: InboxMessageOrderByWithRelationInput | InboxMessageOrderByWithRelationInput[]
+    cursor?: InboxMessageWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: InboxMessageScalarFieldEnum | InboxMessageScalarFieldEnum[]
+  }
+
+  /**
+   * InboxThread without action
+   */
+  export type InboxThreadDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InboxThread
+     */
+    select?: InboxThreadSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InboxThread
+     */
+    omit?: InboxThreadOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InboxThreadInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model InboxMessage
+   */
+
+  export type AggregateInboxMessage = {
+    _count: InboxMessageCountAggregateOutputType | null
+    _avg: InboxMessageAvgAggregateOutputType | null
+    _sum: InboxMessageSumAggregateOutputType | null
+    _min: InboxMessageMinAggregateOutputType | null
+    _max: InboxMessageMaxAggregateOutputType | null
+  }
+
+  export type InboxMessageAvgAggregateOutputType = {
+    imapUid: number | null
+  }
+
+  export type InboxMessageSumAggregateOutputType = {
+    imapUid: number | null
+  }
+
+  export type InboxMessageMinAggregateOutputType = {
+    id: string | null
+    threadId: string | null
+    direction: $Enums.InboxDirection | null
+    messageId: string | null
+    inReplyTo: string | null
+    imapUid: number | null
+    fromEmail: string | null
+    fromName: string | null
+    toEmail: string | null
+    ccEmails: string | null
+    subject: string | null
+    textBody: string | null
+    htmlBody: string | null
+    sentByUserId: string | null
+    sentAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type InboxMessageMaxAggregateOutputType = {
+    id: string | null
+    threadId: string | null
+    direction: $Enums.InboxDirection | null
+    messageId: string | null
+    inReplyTo: string | null
+    imapUid: number | null
+    fromEmail: string | null
+    fromName: string | null
+    toEmail: string | null
+    ccEmails: string | null
+    subject: string | null
+    textBody: string | null
+    htmlBody: string | null
+    sentByUserId: string | null
+    sentAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type InboxMessageCountAggregateOutputType = {
+    id: number
+    threadId: number
+    direction: number
+    messageId: number
+    inReplyTo: number
+    imapUid: number
+    fromEmail: number
+    fromName: number
+    toEmail: number
+    ccEmails: number
+    subject: number
+    textBody: number
+    htmlBody: number
+    attachments: number
+    sentByUserId: number
+    sentAt: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type InboxMessageAvgAggregateInputType = {
+    imapUid?: true
+  }
+
+  export type InboxMessageSumAggregateInputType = {
+    imapUid?: true
+  }
+
+  export type InboxMessageMinAggregateInputType = {
+    id?: true
+    threadId?: true
+    direction?: true
+    messageId?: true
+    inReplyTo?: true
+    imapUid?: true
+    fromEmail?: true
+    fromName?: true
+    toEmail?: true
+    ccEmails?: true
+    subject?: true
+    textBody?: true
+    htmlBody?: true
+    sentByUserId?: true
+    sentAt?: true
+    createdAt?: true
+  }
+
+  export type InboxMessageMaxAggregateInputType = {
+    id?: true
+    threadId?: true
+    direction?: true
+    messageId?: true
+    inReplyTo?: true
+    imapUid?: true
+    fromEmail?: true
+    fromName?: true
+    toEmail?: true
+    ccEmails?: true
+    subject?: true
+    textBody?: true
+    htmlBody?: true
+    sentByUserId?: true
+    sentAt?: true
+    createdAt?: true
+  }
+
+  export type InboxMessageCountAggregateInputType = {
+    id?: true
+    threadId?: true
+    direction?: true
+    messageId?: true
+    inReplyTo?: true
+    imapUid?: true
+    fromEmail?: true
+    fromName?: true
+    toEmail?: true
+    ccEmails?: true
+    subject?: true
+    textBody?: true
+    htmlBody?: true
+    attachments?: true
+    sentByUserId?: true
+    sentAt?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type InboxMessageAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which InboxMessage to aggregate.
+     */
+    where?: InboxMessageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InboxMessages to fetch.
+     */
+    orderBy?: InboxMessageOrderByWithRelationInput | InboxMessageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: InboxMessageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InboxMessages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InboxMessages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned InboxMessages
+    **/
+    _count?: true | InboxMessageCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: InboxMessageAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: InboxMessageSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: InboxMessageMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: InboxMessageMaxAggregateInputType
+  }
+
+  export type GetInboxMessageAggregateType<T extends InboxMessageAggregateArgs> = {
+        [P in keyof T & keyof AggregateInboxMessage]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateInboxMessage[P]>
+      : GetScalarType<T[P], AggregateInboxMessage[P]>
+  }
+
+
+
+
+  export type InboxMessageGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InboxMessageWhereInput
+    orderBy?: InboxMessageOrderByWithAggregationInput | InboxMessageOrderByWithAggregationInput[]
+    by: InboxMessageScalarFieldEnum[] | InboxMessageScalarFieldEnum
+    having?: InboxMessageScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: InboxMessageCountAggregateInputType | true
+    _avg?: InboxMessageAvgAggregateInputType
+    _sum?: InboxMessageSumAggregateInputType
+    _min?: InboxMessageMinAggregateInputType
+    _max?: InboxMessageMaxAggregateInputType
+  }
+
+  export type InboxMessageGroupByOutputType = {
+    id: string
+    threadId: string
+    direction: $Enums.InboxDirection
+    messageId: string | null
+    inReplyTo: string | null
+    imapUid: number | null
+    fromEmail: string
+    fromName: string | null
+    toEmail: string
+    ccEmails: string | null
+    subject: string
+    textBody: string | null
+    htmlBody: string | null
+    attachments: JsonValue | null
+    sentByUserId: string | null
+    sentAt: Date
+    createdAt: Date
+    _count: InboxMessageCountAggregateOutputType | null
+    _avg: InboxMessageAvgAggregateOutputType | null
+    _sum: InboxMessageSumAggregateOutputType | null
+    _min: InboxMessageMinAggregateOutputType | null
+    _max: InboxMessageMaxAggregateOutputType | null
+  }
+
+  type GetInboxMessageGroupByPayload<T extends InboxMessageGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<InboxMessageGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof InboxMessageGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], InboxMessageGroupByOutputType[P]>
+            : GetScalarType<T[P], InboxMessageGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type InboxMessageSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    threadId?: boolean
+    direction?: boolean
+    messageId?: boolean
+    inReplyTo?: boolean
+    imapUid?: boolean
+    fromEmail?: boolean
+    fromName?: boolean
+    toEmail?: boolean
+    ccEmails?: boolean
+    subject?: boolean
+    textBody?: boolean
+    htmlBody?: boolean
+    attachments?: boolean
+    sentByUserId?: boolean
+    sentAt?: boolean
+    createdAt?: boolean
+    thread?: boolean | InboxThreadDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["inboxMessage"]>
+
+  export type InboxMessageSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    threadId?: boolean
+    direction?: boolean
+    messageId?: boolean
+    inReplyTo?: boolean
+    imapUid?: boolean
+    fromEmail?: boolean
+    fromName?: boolean
+    toEmail?: boolean
+    ccEmails?: boolean
+    subject?: boolean
+    textBody?: boolean
+    htmlBody?: boolean
+    attachments?: boolean
+    sentByUserId?: boolean
+    sentAt?: boolean
+    createdAt?: boolean
+    thread?: boolean | InboxThreadDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["inboxMessage"]>
+
+  export type InboxMessageSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    threadId?: boolean
+    direction?: boolean
+    messageId?: boolean
+    inReplyTo?: boolean
+    imapUid?: boolean
+    fromEmail?: boolean
+    fromName?: boolean
+    toEmail?: boolean
+    ccEmails?: boolean
+    subject?: boolean
+    textBody?: boolean
+    htmlBody?: boolean
+    attachments?: boolean
+    sentByUserId?: boolean
+    sentAt?: boolean
+    createdAt?: boolean
+    thread?: boolean | InboxThreadDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["inboxMessage"]>
+
+  export type InboxMessageSelectScalar = {
+    id?: boolean
+    threadId?: boolean
+    direction?: boolean
+    messageId?: boolean
+    inReplyTo?: boolean
+    imapUid?: boolean
+    fromEmail?: boolean
+    fromName?: boolean
+    toEmail?: boolean
+    ccEmails?: boolean
+    subject?: boolean
+    textBody?: boolean
+    htmlBody?: boolean
+    attachments?: boolean
+    sentByUserId?: boolean
+    sentAt?: boolean
+    createdAt?: boolean
+  }
+
+  export type InboxMessageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "threadId" | "direction" | "messageId" | "inReplyTo" | "imapUid" | "fromEmail" | "fromName" | "toEmail" | "ccEmails" | "subject" | "textBody" | "htmlBody" | "attachments" | "sentByUserId" | "sentAt" | "createdAt", ExtArgs["result"]["inboxMessage"]>
+  export type InboxMessageInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    thread?: boolean | InboxThreadDefaultArgs<ExtArgs>
+  }
+  export type InboxMessageIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    thread?: boolean | InboxThreadDefaultArgs<ExtArgs>
+  }
+  export type InboxMessageIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    thread?: boolean | InboxThreadDefaultArgs<ExtArgs>
+  }
+
+  export type $InboxMessagePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "InboxMessage"
+    objects: {
+      thread: Prisma.$InboxThreadPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      threadId: string
+      direction: $Enums.InboxDirection
+      messageId: string | null
+      inReplyTo: string | null
+      imapUid: number | null
+      fromEmail: string
+      fromName: string | null
+      toEmail: string
+      ccEmails: string | null
+      subject: string
+      textBody: string | null
+      htmlBody: string | null
+      attachments: Prisma.JsonValue | null
+      sentByUserId: string | null
+      sentAt: Date
+      createdAt: Date
+    }, ExtArgs["result"]["inboxMessage"]>
+    composites: {}
+  }
+
+  type InboxMessageGetPayload<S extends boolean | null | undefined | InboxMessageDefaultArgs> = $Result.GetResult<Prisma.$InboxMessagePayload, S>
+
+  type InboxMessageCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<InboxMessageFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: InboxMessageCountAggregateInputType | true
+    }
+
+  export interface InboxMessageDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['InboxMessage'], meta: { name: 'InboxMessage' } }
+    /**
+     * Find zero or one InboxMessage that matches the filter.
+     * @param {InboxMessageFindUniqueArgs} args - Arguments to find a InboxMessage
+     * @example
+     * // Get one InboxMessage
+     * const inboxMessage = await prisma.inboxMessage.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends InboxMessageFindUniqueArgs>(args: SelectSubset<T, InboxMessageFindUniqueArgs<ExtArgs>>): Prisma__InboxMessageClient<$Result.GetResult<Prisma.$InboxMessagePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one InboxMessage that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {InboxMessageFindUniqueOrThrowArgs} args - Arguments to find a InboxMessage
+     * @example
+     * // Get one InboxMessage
+     * const inboxMessage = await prisma.inboxMessage.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends InboxMessageFindUniqueOrThrowArgs>(args: SelectSubset<T, InboxMessageFindUniqueOrThrowArgs<ExtArgs>>): Prisma__InboxMessageClient<$Result.GetResult<Prisma.$InboxMessagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first InboxMessage that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InboxMessageFindFirstArgs} args - Arguments to find a InboxMessage
+     * @example
+     * // Get one InboxMessage
+     * const inboxMessage = await prisma.inboxMessage.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends InboxMessageFindFirstArgs>(args?: SelectSubset<T, InboxMessageFindFirstArgs<ExtArgs>>): Prisma__InboxMessageClient<$Result.GetResult<Prisma.$InboxMessagePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first InboxMessage that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InboxMessageFindFirstOrThrowArgs} args - Arguments to find a InboxMessage
+     * @example
+     * // Get one InboxMessage
+     * const inboxMessage = await prisma.inboxMessage.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends InboxMessageFindFirstOrThrowArgs>(args?: SelectSubset<T, InboxMessageFindFirstOrThrowArgs<ExtArgs>>): Prisma__InboxMessageClient<$Result.GetResult<Prisma.$InboxMessagePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more InboxMessages that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InboxMessageFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all InboxMessages
+     * const inboxMessages = await prisma.inboxMessage.findMany()
+     * 
+     * // Get first 10 InboxMessages
+     * const inboxMessages = await prisma.inboxMessage.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const inboxMessageWithIdOnly = await prisma.inboxMessage.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends InboxMessageFindManyArgs>(args?: SelectSubset<T, InboxMessageFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InboxMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a InboxMessage.
+     * @param {InboxMessageCreateArgs} args - Arguments to create a InboxMessage.
+     * @example
+     * // Create one InboxMessage
+     * const InboxMessage = await prisma.inboxMessage.create({
+     *   data: {
+     *     // ... data to create a InboxMessage
+     *   }
+     * })
+     * 
+     */
+    create<T extends InboxMessageCreateArgs>(args: SelectSubset<T, InboxMessageCreateArgs<ExtArgs>>): Prisma__InboxMessageClient<$Result.GetResult<Prisma.$InboxMessagePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many InboxMessages.
+     * @param {InboxMessageCreateManyArgs} args - Arguments to create many InboxMessages.
+     * @example
+     * // Create many InboxMessages
+     * const inboxMessage = await prisma.inboxMessage.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends InboxMessageCreateManyArgs>(args?: SelectSubset<T, InboxMessageCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many InboxMessages and returns the data saved in the database.
+     * @param {InboxMessageCreateManyAndReturnArgs} args - Arguments to create many InboxMessages.
+     * @example
+     * // Create many InboxMessages
+     * const inboxMessage = await prisma.inboxMessage.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many InboxMessages and only return the `id`
+     * const inboxMessageWithIdOnly = await prisma.inboxMessage.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends InboxMessageCreateManyAndReturnArgs>(args?: SelectSubset<T, InboxMessageCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InboxMessagePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a InboxMessage.
+     * @param {InboxMessageDeleteArgs} args - Arguments to delete one InboxMessage.
+     * @example
+     * // Delete one InboxMessage
+     * const InboxMessage = await prisma.inboxMessage.delete({
+     *   where: {
+     *     // ... filter to delete one InboxMessage
+     *   }
+     * })
+     * 
+     */
+    delete<T extends InboxMessageDeleteArgs>(args: SelectSubset<T, InboxMessageDeleteArgs<ExtArgs>>): Prisma__InboxMessageClient<$Result.GetResult<Prisma.$InboxMessagePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one InboxMessage.
+     * @param {InboxMessageUpdateArgs} args - Arguments to update one InboxMessage.
+     * @example
+     * // Update one InboxMessage
+     * const inboxMessage = await prisma.inboxMessage.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends InboxMessageUpdateArgs>(args: SelectSubset<T, InboxMessageUpdateArgs<ExtArgs>>): Prisma__InboxMessageClient<$Result.GetResult<Prisma.$InboxMessagePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more InboxMessages.
+     * @param {InboxMessageDeleteManyArgs} args - Arguments to filter InboxMessages to delete.
+     * @example
+     * // Delete a few InboxMessages
+     * const { count } = await prisma.inboxMessage.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends InboxMessageDeleteManyArgs>(args?: SelectSubset<T, InboxMessageDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more InboxMessages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InboxMessageUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many InboxMessages
+     * const inboxMessage = await prisma.inboxMessage.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends InboxMessageUpdateManyArgs>(args: SelectSubset<T, InboxMessageUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more InboxMessages and returns the data updated in the database.
+     * @param {InboxMessageUpdateManyAndReturnArgs} args - Arguments to update many InboxMessages.
+     * @example
+     * // Update many InboxMessages
+     * const inboxMessage = await prisma.inboxMessage.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more InboxMessages and only return the `id`
+     * const inboxMessageWithIdOnly = await prisma.inboxMessage.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends InboxMessageUpdateManyAndReturnArgs>(args: SelectSubset<T, InboxMessageUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InboxMessagePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one InboxMessage.
+     * @param {InboxMessageUpsertArgs} args - Arguments to update or create a InboxMessage.
+     * @example
+     * // Update or create a InboxMessage
+     * const inboxMessage = await prisma.inboxMessage.upsert({
+     *   create: {
+     *     // ... data to create a InboxMessage
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the InboxMessage we want to update
+     *   }
+     * })
+     */
+    upsert<T extends InboxMessageUpsertArgs>(args: SelectSubset<T, InboxMessageUpsertArgs<ExtArgs>>): Prisma__InboxMessageClient<$Result.GetResult<Prisma.$InboxMessagePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of InboxMessages.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InboxMessageCountArgs} args - Arguments to filter InboxMessages to count.
+     * @example
+     * // Count the number of InboxMessages
+     * const count = await prisma.inboxMessage.count({
+     *   where: {
+     *     // ... the filter for the InboxMessages we want to count
+     *   }
+     * })
+    **/
+    count<T extends InboxMessageCountArgs>(
+      args?: Subset<T, InboxMessageCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], InboxMessageCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a InboxMessage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InboxMessageAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends InboxMessageAggregateArgs>(args: Subset<T, InboxMessageAggregateArgs>): Prisma.PrismaPromise<GetInboxMessageAggregateType<T>>
+
+    /**
+     * Group by InboxMessage.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InboxMessageGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends InboxMessageGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: InboxMessageGroupByArgs['orderBy'] }
+        : { orderBy?: InboxMessageGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, InboxMessageGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetInboxMessageGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the InboxMessage model
+   */
+  readonly fields: InboxMessageFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for InboxMessage.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__InboxMessageClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    thread<T extends InboxThreadDefaultArgs<ExtArgs> = {}>(args?: Subset<T, InboxThreadDefaultArgs<ExtArgs>>): Prisma__InboxThreadClient<$Result.GetResult<Prisma.$InboxThreadPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the InboxMessage model
+   */
+  interface InboxMessageFieldRefs {
+    readonly id: FieldRef<"InboxMessage", 'String'>
+    readonly threadId: FieldRef<"InboxMessage", 'String'>
+    readonly direction: FieldRef<"InboxMessage", 'InboxDirection'>
+    readonly messageId: FieldRef<"InboxMessage", 'String'>
+    readonly inReplyTo: FieldRef<"InboxMessage", 'String'>
+    readonly imapUid: FieldRef<"InboxMessage", 'Int'>
+    readonly fromEmail: FieldRef<"InboxMessage", 'String'>
+    readonly fromName: FieldRef<"InboxMessage", 'String'>
+    readonly toEmail: FieldRef<"InboxMessage", 'String'>
+    readonly ccEmails: FieldRef<"InboxMessage", 'String'>
+    readonly subject: FieldRef<"InboxMessage", 'String'>
+    readonly textBody: FieldRef<"InboxMessage", 'String'>
+    readonly htmlBody: FieldRef<"InboxMessage", 'String'>
+    readonly attachments: FieldRef<"InboxMessage", 'Json'>
+    readonly sentByUserId: FieldRef<"InboxMessage", 'String'>
+    readonly sentAt: FieldRef<"InboxMessage", 'DateTime'>
+    readonly createdAt: FieldRef<"InboxMessage", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * InboxMessage findUnique
+   */
+  export type InboxMessageFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InboxMessage
+     */
+    select?: InboxMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InboxMessage
+     */
+    omit?: InboxMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InboxMessageInclude<ExtArgs> | null
+    /**
+     * Filter, which InboxMessage to fetch.
+     */
+    where: InboxMessageWhereUniqueInput
+  }
+
+  /**
+   * InboxMessage findUniqueOrThrow
+   */
+  export type InboxMessageFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InboxMessage
+     */
+    select?: InboxMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InboxMessage
+     */
+    omit?: InboxMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InboxMessageInclude<ExtArgs> | null
+    /**
+     * Filter, which InboxMessage to fetch.
+     */
+    where: InboxMessageWhereUniqueInput
+  }
+
+  /**
+   * InboxMessage findFirst
+   */
+  export type InboxMessageFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InboxMessage
+     */
+    select?: InboxMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InboxMessage
+     */
+    omit?: InboxMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InboxMessageInclude<ExtArgs> | null
+    /**
+     * Filter, which InboxMessage to fetch.
+     */
+    where?: InboxMessageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InboxMessages to fetch.
+     */
+    orderBy?: InboxMessageOrderByWithRelationInput | InboxMessageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for InboxMessages.
+     */
+    cursor?: InboxMessageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InboxMessages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InboxMessages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of InboxMessages.
+     */
+    distinct?: InboxMessageScalarFieldEnum | InboxMessageScalarFieldEnum[]
+  }
+
+  /**
+   * InboxMessage findFirstOrThrow
+   */
+  export type InboxMessageFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InboxMessage
+     */
+    select?: InboxMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InboxMessage
+     */
+    omit?: InboxMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InboxMessageInclude<ExtArgs> | null
+    /**
+     * Filter, which InboxMessage to fetch.
+     */
+    where?: InboxMessageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InboxMessages to fetch.
+     */
+    orderBy?: InboxMessageOrderByWithRelationInput | InboxMessageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for InboxMessages.
+     */
+    cursor?: InboxMessageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InboxMessages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InboxMessages.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of InboxMessages.
+     */
+    distinct?: InboxMessageScalarFieldEnum | InboxMessageScalarFieldEnum[]
+  }
+
+  /**
+   * InboxMessage findMany
+   */
+  export type InboxMessageFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InboxMessage
+     */
+    select?: InboxMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InboxMessage
+     */
+    omit?: InboxMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InboxMessageInclude<ExtArgs> | null
+    /**
+     * Filter, which InboxMessages to fetch.
+     */
+    where?: InboxMessageWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InboxMessages to fetch.
+     */
+    orderBy?: InboxMessageOrderByWithRelationInput | InboxMessageOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing InboxMessages.
+     */
+    cursor?: InboxMessageWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InboxMessages from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InboxMessages.
+     */
+    skip?: number
+    distinct?: InboxMessageScalarFieldEnum | InboxMessageScalarFieldEnum[]
+  }
+
+  /**
+   * InboxMessage create
+   */
+  export type InboxMessageCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InboxMessage
+     */
+    select?: InboxMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InboxMessage
+     */
+    omit?: InboxMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InboxMessageInclude<ExtArgs> | null
+    /**
+     * The data needed to create a InboxMessage.
+     */
+    data: XOR<InboxMessageCreateInput, InboxMessageUncheckedCreateInput>
+  }
+
+  /**
+   * InboxMessage createMany
+   */
+  export type InboxMessageCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many InboxMessages.
+     */
+    data: InboxMessageCreateManyInput | InboxMessageCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * InboxMessage createManyAndReturn
+   */
+  export type InboxMessageCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InboxMessage
+     */
+    select?: InboxMessageSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the InboxMessage
+     */
+    omit?: InboxMessageOmit<ExtArgs> | null
+    /**
+     * The data used to create many InboxMessages.
+     */
+    data: InboxMessageCreateManyInput | InboxMessageCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InboxMessageIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * InboxMessage update
+   */
+  export type InboxMessageUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InboxMessage
+     */
+    select?: InboxMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InboxMessage
+     */
+    omit?: InboxMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InboxMessageInclude<ExtArgs> | null
+    /**
+     * The data needed to update a InboxMessage.
+     */
+    data: XOR<InboxMessageUpdateInput, InboxMessageUncheckedUpdateInput>
+    /**
+     * Choose, which InboxMessage to update.
+     */
+    where: InboxMessageWhereUniqueInput
+  }
+
+  /**
+   * InboxMessage updateMany
+   */
+  export type InboxMessageUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update InboxMessages.
+     */
+    data: XOR<InboxMessageUpdateManyMutationInput, InboxMessageUncheckedUpdateManyInput>
+    /**
+     * Filter which InboxMessages to update
+     */
+    where?: InboxMessageWhereInput
+    /**
+     * Limit how many InboxMessages to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * InboxMessage updateManyAndReturn
+   */
+  export type InboxMessageUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InboxMessage
+     */
+    select?: InboxMessageSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the InboxMessage
+     */
+    omit?: InboxMessageOmit<ExtArgs> | null
+    /**
+     * The data used to update InboxMessages.
+     */
+    data: XOR<InboxMessageUpdateManyMutationInput, InboxMessageUncheckedUpdateManyInput>
+    /**
+     * Filter which InboxMessages to update
+     */
+    where?: InboxMessageWhereInput
+    /**
+     * Limit how many InboxMessages to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InboxMessageIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * InboxMessage upsert
+   */
+  export type InboxMessageUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InboxMessage
+     */
+    select?: InboxMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InboxMessage
+     */
+    omit?: InboxMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InboxMessageInclude<ExtArgs> | null
+    /**
+     * The filter to search for the InboxMessage to update in case it exists.
+     */
+    where: InboxMessageWhereUniqueInput
+    /**
+     * In case the InboxMessage found by the `where` argument doesn't exist, create a new InboxMessage with this data.
+     */
+    create: XOR<InboxMessageCreateInput, InboxMessageUncheckedCreateInput>
+    /**
+     * In case the InboxMessage was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<InboxMessageUpdateInput, InboxMessageUncheckedUpdateInput>
+  }
+
+  /**
+   * InboxMessage delete
+   */
+  export type InboxMessageDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InboxMessage
+     */
+    select?: InboxMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InboxMessage
+     */
+    omit?: InboxMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InboxMessageInclude<ExtArgs> | null
+    /**
+     * Filter which InboxMessage to delete.
+     */
+    where: InboxMessageWhereUniqueInput
+  }
+
+  /**
+   * InboxMessage deleteMany
+   */
+  export type InboxMessageDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which InboxMessages to delete
+     */
+    where?: InboxMessageWhereInput
+    /**
+     * Limit how many InboxMessages to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * InboxMessage without action
+   */
+  export type InboxMessageDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InboxMessage
+     */
+    select?: InboxMessageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InboxMessage
+     */
+    omit?: InboxMessageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InboxMessageInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model AuditLog
+   */
+
+  export type AggregateAuditLog = {
+    _count: AuditLogCountAggregateOutputType | null
+    _avg: AuditLogAvgAggregateOutputType | null
+    _sum: AuditLogSumAggregateOutputType | null
+    _min: AuditLogMinAggregateOutputType | null
+    _max: AuditLogMaxAggregateOutputType | null
+  }
+
+  export type AuditLogAvgAggregateOutputType = {
+    statusCode: number | null
+  }
+
+  export type AuditLogSumAggregateOutputType = {
+    statusCode: number | null
+  }
+
+  export type AuditLogMinAggregateOutputType = {
+    id: string | null
+    actorId: string | null
+    actorName: string | null
+    actorEmail: string | null
+    actorRole: string | null
+    action: string | null
+    method: string | null
+    path: string | null
+    resourceType: string | null
+    resourceId: string | null
+    statusCode: number | null
+    ipAddress: string | null
+    userAgent: string | null
+    createdAt: Date | null
+  }
+
+  export type AuditLogMaxAggregateOutputType = {
+    id: string | null
+    actorId: string | null
+    actorName: string | null
+    actorEmail: string | null
+    actorRole: string | null
+    action: string | null
+    method: string | null
+    path: string | null
+    resourceType: string | null
+    resourceId: string | null
+    statusCode: number | null
+    ipAddress: string | null
+    userAgent: string | null
+    createdAt: Date | null
+  }
+
+  export type AuditLogCountAggregateOutputType = {
+    id: number
+    actorId: number
+    actorName: number
+    actorEmail: number
+    actorRole: number
+    action: number
+    method: number
+    path: number
+    resourceType: number
+    resourceId: number
+    statusCode: number
+    details: number
+    ipAddress: number
+    userAgent: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type AuditLogAvgAggregateInputType = {
+    statusCode?: true
+  }
+
+  export type AuditLogSumAggregateInputType = {
+    statusCode?: true
+  }
+
+  export type AuditLogMinAggregateInputType = {
+    id?: true
+    actorId?: true
+    actorName?: true
+    actorEmail?: true
+    actorRole?: true
+    action?: true
+    method?: true
+    path?: true
+    resourceType?: true
+    resourceId?: true
+    statusCode?: true
+    ipAddress?: true
+    userAgent?: true
+    createdAt?: true
+  }
+
+  export type AuditLogMaxAggregateInputType = {
+    id?: true
+    actorId?: true
+    actorName?: true
+    actorEmail?: true
+    actorRole?: true
+    action?: true
+    method?: true
+    path?: true
+    resourceType?: true
+    resourceId?: true
+    statusCode?: true
+    ipAddress?: true
+    userAgent?: true
+    createdAt?: true
+  }
+
+  export type AuditLogCountAggregateInputType = {
+    id?: true
+    actorId?: true
+    actorName?: true
+    actorEmail?: true
+    actorRole?: true
+    action?: true
+    method?: true
+    path?: true
+    resourceType?: true
+    resourceId?: true
+    statusCode?: true
+    details?: true
+    ipAddress?: true
+    userAgent?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type AuditLogAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AuditLog to aggregate.
+     */
+    where?: AuditLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AuditLogs to fetch.
+     */
+    orderBy?: AuditLogOrderByWithRelationInput | AuditLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AuditLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AuditLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AuditLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AuditLogs
+    **/
+    _count?: true | AuditLogCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: AuditLogAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: AuditLogSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AuditLogMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AuditLogMaxAggregateInputType
+  }
+
+  export type GetAuditLogAggregateType<T extends AuditLogAggregateArgs> = {
+        [P in keyof T & keyof AggregateAuditLog]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAuditLog[P]>
+      : GetScalarType<T[P], AggregateAuditLog[P]>
+  }
+
+
+
+
+  export type AuditLogGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AuditLogWhereInput
+    orderBy?: AuditLogOrderByWithAggregationInput | AuditLogOrderByWithAggregationInput[]
+    by: AuditLogScalarFieldEnum[] | AuditLogScalarFieldEnum
+    having?: AuditLogScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AuditLogCountAggregateInputType | true
+    _avg?: AuditLogAvgAggregateInputType
+    _sum?: AuditLogSumAggregateInputType
+    _min?: AuditLogMinAggregateInputType
+    _max?: AuditLogMaxAggregateInputType
+  }
+
+  export type AuditLogGroupByOutputType = {
+    id: string
+    actorId: string | null
+    actorName: string | null
+    actorEmail: string | null
+    actorRole: string | null
+    action: string
+    method: string
+    path: string
+    resourceType: string
+    resourceId: string | null
+    statusCode: number
+    details: JsonValue | null
+    ipAddress: string | null
+    userAgent: string | null
+    createdAt: Date
+    _count: AuditLogCountAggregateOutputType | null
+    _avg: AuditLogAvgAggregateOutputType | null
+    _sum: AuditLogSumAggregateOutputType | null
+    _min: AuditLogMinAggregateOutputType | null
+    _max: AuditLogMaxAggregateOutputType | null
+  }
+
+  type GetAuditLogGroupByPayload<T extends AuditLogGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AuditLogGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AuditLogGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AuditLogGroupByOutputType[P]>
+            : GetScalarType<T[P], AuditLogGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AuditLogSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    actorId?: boolean
+    actorName?: boolean
+    actorEmail?: boolean
+    actorRole?: boolean
+    action?: boolean
+    method?: boolean
+    path?: boolean
+    resourceType?: boolean
+    resourceId?: boolean
+    statusCode?: boolean
+    details?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["auditLog"]>
+
+  export type AuditLogSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    actorId?: boolean
+    actorName?: boolean
+    actorEmail?: boolean
+    actorRole?: boolean
+    action?: boolean
+    method?: boolean
+    path?: boolean
+    resourceType?: boolean
+    resourceId?: boolean
+    statusCode?: boolean
+    details?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["auditLog"]>
+
+  export type AuditLogSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    actorId?: boolean
+    actorName?: boolean
+    actorEmail?: boolean
+    actorRole?: boolean
+    action?: boolean
+    method?: boolean
+    path?: boolean
+    resourceType?: boolean
+    resourceId?: boolean
+    statusCode?: boolean
+    details?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["auditLog"]>
+
+  export type AuditLogSelectScalar = {
+    id?: boolean
+    actorId?: boolean
+    actorName?: boolean
+    actorEmail?: boolean
+    actorRole?: boolean
+    action?: boolean
+    method?: boolean
+    path?: boolean
+    resourceType?: boolean
+    resourceId?: boolean
+    statusCode?: boolean
+    details?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    createdAt?: boolean
+  }
+
+  export type AuditLogOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "actorId" | "actorName" | "actorEmail" | "actorRole" | "action" | "method" | "path" | "resourceType" | "resourceId" | "statusCode" | "details" | "ipAddress" | "userAgent" | "createdAt", ExtArgs["result"]["auditLog"]>
+
+  export type $AuditLogPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AuditLog"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      actorId: string | null
+      actorName: string | null
+      actorEmail: string | null
+      actorRole: string | null
+      action: string
+      method: string
+      path: string
+      resourceType: string
+      resourceId: string | null
+      statusCode: number
+      details: Prisma.JsonValue | null
+      ipAddress: string | null
+      userAgent: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["auditLog"]>
+    composites: {}
+  }
+
+  type AuditLogGetPayload<S extends boolean | null | undefined | AuditLogDefaultArgs> = $Result.GetResult<Prisma.$AuditLogPayload, S>
+
+  type AuditLogCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AuditLogFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AuditLogCountAggregateInputType | true
+    }
+
+  export interface AuditLogDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AuditLog'], meta: { name: 'AuditLog' } }
+    /**
+     * Find zero or one AuditLog that matches the filter.
+     * @param {AuditLogFindUniqueArgs} args - Arguments to find a AuditLog
+     * @example
+     * // Get one AuditLog
+     * const auditLog = await prisma.auditLog.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AuditLogFindUniqueArgs>(args: SelectSubset<T, AuditLogFindUniqueArgs<ExtArgs>>): Prisma__AuditLogClient<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AuditLog that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AuditLogFindUniqueOrThrowArgs} args - Arguments to find a AuditLog
+     * @example
+     * // Get one AuditLog
+     * const auditLog = await prisma.auditLog.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AuditLogFindUniqueOrThrowArgs>(args: SelectSubset<T, AuditLogFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AuditLogClient<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AuditLog that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuditLogFindFirstArgs} args - Arguments to find a AuditLog
+     * @example
+     * // Get one AuditLog
+     * const auditLog = await prisma.auditLog.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AuditLogFindFirstArgs>(args?: SelectSubset<T, AuditLogFindFirstArgs<ExtArgs>>): Prisma__AuditLogClient<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AuditLog that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuditLogFindFirstOrThrowArgs} args - Arguments to find a AuditLog
+     * @example
+     * // Get one AuditLog
+     * const auditLog = await prisma.auditLog.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AuditLogFindFirstOrThrowArgs>(args?: SelectSubset<T, AuditLogFindFirstOrThrowArgs<ExtArgs>>): Prisma__AuditLogClient<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AuditLogs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuditLogFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AuditLogs
+     * const auditLogs = await prisma.auditLog.findMany()
+     * 
+     * // Get first 10 AuditLogs
+     * const auditLogs = await prisma.auditLog.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const auditLogWithIdOnly = await prisma.auditLog.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AuditLogFindManyArgs>(args?: SelectSubset<T, AuditLogFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AuditLog.
+     * @param {AuditLogCreateArgs} args - Arguments to create a AuditLog.
+     * @example
+     * // Create one AuditLog
+     * const AuditLog = await prisma.auditLog.create({
+     *   data: {
+     *     // ... data to create a AuditLog
+     *   }
+     * })
+     * 
+     */
+    create<T extends AuditLogCreateArgs>(args: SelectSubset<T, AuditLogCreateArgs<ExtArgs>>): Prisma__AuditLogClient<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AuditLogs.
+     * @param {AuditLogCreateManyArgs} args - Arguments to create many AuditLogs.
+     * @example
+     * // Create many AuditLogs
+     * const auditLog = await prisma.auditLog.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AuditLogCreateManyArgs>(args?: SelectSubset<T, AuditLogCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AuditLogs and returns the data saved in the database.
+     * @param {AuditLogCreateManyAndReturnArgs} args - Arguments to create many AuditLogs.
+     * @example
+     * // Create many AuditLogs
+     * const auditLog = await prisma.auditLog.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AuditLogs and only return the `id`
+     * const auditLogWithIdOnly = await prisma.auditLog.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AuditLogCreateManyAndReturnArgs>(args?: SelectSubset<T, AuditLogCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a AuditLog.
+     * @param {AuditLogDeleteArgs} args - Arguments to delete one AuditLog.
+     * @example
+     * // Delete one AuditLog
+     * const AuditLog = await prisma.auditLog.delete({
+     *   where: {
+     *     // ... filter to delete one AuditLog
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AuditLogDeleteArgs>(args: SelectSubset<T, AuditLogDeleteArgs<ExtArgs>>): Prisma__AuditLogClient<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AuditLog.
+     * @param {AuditLogUpdateArgs} args - Arguments to update one AuditLog.
+     * @example
+     * // Update one AuditLog
+     * const auditLog = await prisma.auditLog.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AuditLogUpdateArgs>(args: SelectSubset<T, AuditLogUpdateArgs<ExtArgs>>): Prisma__AuditLogClient<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AuditLogs.
+     * @param {AuditLogDeleteManyArgs} args - Arguments to filter AuditLogs to delete.
+     * @example
+     * // Delete a few AuditLogs
+     * const { count } = await prisma.auditLog.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AuditLogDeleteManyArgs>(args?: SelectSubset<T, AuditLogDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AuditLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuditLogUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AuditLogs
+     * const auditLog = await prisma.auditLog.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AuditLogUpdateManyArgs>(args: SelectSubset<T, AuditLogUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AuditLogs and returns the data updated in the database.
+     * @param {AuditLogUpdateManyAndReturnArgs} args - Arguments to update many AuditLogs.
+     * @example
+     * // Update many AuditLogs
+     * const auditLog = await prisma.auditLog.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more AuditLogs and only return the `id`
+     * const auditLogWithIdOnly = await prisma.auditLog.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AuditLogUpdateManyAndReturnArgs>(args: SelectSubset<T, AuditLogUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one AuditLog.
+     * @param {AuditLogUpsertArgs} args - Arguments to update or create a AuditLog.
+     * @example
+     * // Update or create a AuditLog
+     * const auditLog = await prisma.auditLog.upsert({
+     *   create: {
+     *     // ... data to create a AuditLog
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AuditLog we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AuditLogUpsertArgs>(args: SelectSubset<T, AuditLogUpsertArgs<ExtArgs>>): Prisma__AuditLogClient<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AuditLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuditLogCountArgs} args - Arguments to filter AuditLogs to count.
+     * @example
+     * // Count the number of AuditLogs
+     * const count = await prisma.auditLog.count({
+     *   where: {
+     *     // ... the filter for the AuditLogs we want to count
+     *   }
+     * })
+    **/
+    count<T extends AuditLogCountArgs>(
+      args?: Subset<T, AuditLogCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AuditLogCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AuditLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuditLogAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AuditLogAggregateArgs>(args: Subset<T, AuditLogAggregateArgs>): Prisma.PrismaPromise<GetAuditLogAggregateType<T>>
+
+    /**
+     * Group by AuditLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuditLogGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AuditLogGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AuditLogGroupByArgs['orderBy'] }
+        : { orderBy?: AuditLogGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AuditLogGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAuditLogGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AuditLog model
+   */
+  readonly fields: AuditLogFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AuditLog.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AuditLogClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AuditLog model
+   */
+  interface AuditLogFieldRefs {
+    readonly id: FieldRef<"AuditLog", 'String'>
+    readonly actorId: FieldRef<"AuditLog", 'String'>
+    readonly actorName: FieldRef<"AuditLog", 'String'>
+    readonly actorEmail: FieldRef<"AuditLog", 'String'>
+    readonly actorRole: FieldRef<"AuditLog", 'String'>
+    readonly action: FieldRef<"AuditLog", 'String'>
+    readonly method: FieldRef<"AuditLog", 'String'>
+    readonly path: FieldRef<"AuditLog", 'String'>
+    readonly resourceType: FieldRef<"AuditLog", 'String'>
+    readonly resourceId: FieldRef<"AuditLog", 'String'>
+    readonly statusCode: FieldRef<"AuditLog", 'Int'>
+    readonly details: FieldRef<"AuditLog", 'Json'>
+    readonly ipAddress: FieldRef<"AuditLog", 'String'>
+    readonly userAgent: FieldRef<"AuditLog", 'String'>
+    readonly createdAt: FieldRef<"AuditLog", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AuditLog findUnique
+   */
+  export type AuditLogFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * Filter, which AuditLog to fetch.
+     */
+    where: AuditLogWhereUniqueInput
+  }
+
+  /**
+   * AuditLog findUniqueOrThrow
+   */
+  export type AuditLogFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * Filter, which AuditLog to fetch.
+     */
+    where: AuditLogWhereUniqueInput
+  }
+
+  /**
+   * AuditLog findFirst
+   */
+  export type AuditLogFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * Filter, which AuditLog to fetch.
+     */
+    where?: AuditLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AuditLogs to fetch.
+     */
+    orderBy?: AuditLogOrderByWithRelationInput | AuditLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AuditLogs.
+     */
+    cursor?: AuditLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AuditLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AuditLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AuditLogs.
+     */
+    distinct?: AuditLogScalarFieldEnum | AuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * AuditLog findFirstOrThrow
+   */
+  export type AuditLogFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * Filter, which AuditLog to fetch.
+     */
+    where?: AuditLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AuditLogs to fetch.
+     */
+    orderBy?: AuditLogOrderByWithRelationInput | AuditLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AuditLogs.
+     */
+    cursor?: AuditLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AuditLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AuditLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AuditLogs.
+     */
+    distinct?: AuditLogScalarFieldEnum | AuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * AuditLog findMany
+   */
+  export type AuditLogFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * Filter, which AuditLogs to fetch.
+     */
+    where?: AuditLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AuditLogs to fetch.
+     */
+    orderBy?: AuditLogOrderByWithRelationInput | AuditLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AuditLogs.
+     */
+    cursor?: AuditLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AuditLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AuditLogs.
+     */
+    skip?: number
+    distinct?: AuditLogScalarFieldEnum | AuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * AuditLog create
+   */
+  export type AuditLogCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * The data needed to create a AuditLog.
+     */
+    data: XOR<AuditLogCreateInput, AuditLogUncheckedCreateInput>
+  }
+
+  /**
+   * AuditLog createMany
+   */
+  export type AuditLogCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AuditLogs.
+     */
+    data: AuditLogCreateManyInput | AuditLogCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AuditLog createManyAndReturn
+   */
+  export type AuditLogCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * The data used to create many AuditLogs.
+     */
+    data: AuditLogCreateManyInput | AuditLogCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AuditLog update
+   */
+  export type AuditLogUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * The data needed to update a AuditLog.
+     */
+    data: XOR<AuditLogUpdateInput, AuditLogUncheckedUpdateInput>
+    /**
+     * Choose, which AuditLog to update.
+     */
+    where: AuditLogWhereUniqueInput
+  }
+
+  /**
+   * AuditLog updateMany
+   */
+  export type AuditLogUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AuditLogs.
+     */
+    data: XOR<AuditLogUpdateManyMutationInput, AuditLogUncheckedUpdateManyInput>
+    /**
+     * Filter which AuditLogs to update
+     */
+    where?: AuditLogWhereInput
+    /**
+     * Limit how many AuditLogs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AuditLog updateManyAndReturn
+   */
+  export type AuditLogUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * The data used to update AuditLogs.
+     */
+    data: XOR<AuditLogUpdateManyMutationInput, AuditLogUncheckedUpdateManyInput>
+    /**
+     * Filter which AuditLogs to update
+     */
+    where?: AuditLogWhereInput
+    /**
+     * Limit how many AuditLogs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AuditLog upsert
+   */
+  export type AuditLogUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * The filter to search for the AuditLog to update in case it exists.
+     */
+    where: AuditLogWhereUniqueInput
+    /**
+     * In case the AuditLog found by the `where` argument doesn't exist, create a new AuditLog with this data.
+     */
+    create: XOR<AuditLogCreateInput, AuditLogUncheckedCreateInput>
+    /**
+     * In case the AuditLog was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AuditLogUpdateInput, AuditLogUncheckedUpdateInput>
+  }
+
+  /**
+   * AuditLog delete
+   */
+  export type AuditLogDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * Filter which AuditLog to delete.
+     */
+    where: AuditLogWhereUniqueInput
+  }
+
+  /**
+   * AuditLog deleteMany
+   */
+  export type AuditLogDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AuditLogs to delete
+     */
+    where?: AuditLogWhereInput
+    /**
+     * Limit how many AuditLogs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AuditLog without action
+   */
+  export type AuditLogDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -49743,6 +56654,121 @@ export namespace Prisma {
   export type ClientPortalAuditLogScalarFieldEnum = (typeof ClientPortalAuditLogScalarFieldEnum)[keyof typeof ClientPortalAuditLogScalarFieldEnum]
 
 
+  export const DocumentRequestScalarFieldEnum: {
+    id: 'id',
+    clientId: 'clientId',
+    taskId: 'taskId',
+    occurrenceId: 'occurrenceId',
+    title: 'title',
+    description: 'description',
+    status: 'status',
+    requestedById: 'requestedById',
+    assignedToId: 'assignedToId',
+    documentId: 'documentId',
+    reviewNote: 'reviewNote',
+    dueDate: 'dueDate',
+    uploadedAt: 'uploadedAt',
+    reviewedAt: 'reviewedAt',
+    reviewedById: 'reviewedById',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type DocumentRequestScalarFieldEnum = (typeof DocumentRequestScalarFieldEnum)[keyof typeof DocumentRequestScalarFieldEnum]
+
+
+  export const OrgEmailConfigScalarFieldEnum: {
+    id: 'id',
+    addonEnabled: 'addonEnabled',
+    isEnabled: 'isEnabled',
+    provider: 'provider',
+    fromName: 'fromName',
+    fromEmail: 'fromEmail',
+    replyTo: 'replyTo',
+    smtpHost: 'smtpHost',
+    smtpPort: 'smtpPort',
+    smtpSecure: 'smtpSecure',
+    smtpUser: 'smtpUser',
+    smtpPassEncrypted: 'smtpPassEncrypted',
+    lastVerifiedAt: 'lastVerifiedAt',
+    lastError: 'lastError',
+    imapEnabled: 'imapEnabled',
+    imapHost: 'imapHost',
+    imapPort: 'imapPort',
+    imapSecure: 'imapSecure',
+    lastSyncedUid: 'lastSyncedUid',
+    lastSyncedAt: 'lastSyncedAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type OrgEmailConfigScalarFieldEnum = (typeof OrgEmailConfigScalarFieldEnum)[keyof typeof OrgEmailConfigScalarFieldEnum]
+
+
+  export const InboxThreadScalarFieldEnum: {
+    id: 'id',
+    subject: 'subject',
+    normalizedSubject: 'normalizedSubject',
+    clientId: 'clientId',
+    participantEmail: 'participantEmail',
+    participantName: 'participantName',
+    assignedToId: 'assignedToId',
+    status: 'status',
+    isRead: 'isRead',
+    lastMessageAt: 'lastMessageAt',
+    snippet: 'snippet',
+    taskId: 'taskId',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type InboxThreadScalarFieldEnum = (typeof InboxThreadScalarFieldEnum)[keyof typeof InboxThreadScalarFieldEnum]
+
+
+  export const InboxMessageScalarFieldEnum: {
+    id: 'id',
+    threadId: 'threadId',
+    direction: 'direction',
+    messageId: 'messageId',
+    inReplyTo: 'inReplyTo',
+    imapUid: 'imapUid',
+    fromEmail: 'fromEmail',
+    fromName: 'fromName',
+    toEmail: 'toEmail',
+    ccEmails: 'ccEmails',
+    subject: 'subject',
+    textBody: 'textBody',
+    htmlBody: 'htmlBody',
+    attachments: 'attachments',
+    sentByUserId: 'sentByUserId',
+    sentAt: 'sentAt',
+    createdAt: 'createdAt'
+  };
+
+  export type InboxMessageScalarFieldEnum = (typeof InboxMessageScalarFieldEnum)[keyof typeof InboxMessageScalarFieldEnum]
+
+
+  export const AuditLogScalarFieldEnum: {
+    id: 'id',
+    actorId: 'actorId',
+    actorName: 'actorName',
+    actorEmail: 'actorEmail',
+    actorRole: 'actorRole',
+    action: 'action',
+    method: 'method',
+    path: 'path',
+    resourceType: 'resourceType',
+    resourceId: 'resourceId',
+    statusCode: 'statusCode',
+    details: 'details',
+    ipAddress: 'ipAddress',
+    userAgent: 'userAgent',
+    createdAt: 'createdAt'
+  };
+
+  export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -50102,6 +57128,48 @@ export namespace Prisma {
    */
   export type ListEnumInvoicePaymentMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvoicePaymentMethod[]'>
     
+
+
+  /**
+   * Reference to a field of type 'DocumentRequestStatus'
+   */
+  export type EnumDocumentRequestStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DocumentRequestStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'DocumentRequestStatus[]'
+   */
+  export type ListEnumDocumentRequestStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DocumentRequestStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'InboxThreadStatus'
+   */
+  export type EnumInboxThreadStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InboxThreadStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'InboxThreadStatus[]'
+   */
+  export type ListEnumInboxThreadStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InboxThreadStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'InboxDirection'
+   */
+  export type EnumInboxDirectionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InboxDirection'>
+    
+
+
+  /**
+   * Reference to a field of type 'InboxDirection[]'
+   */
+  export type ListEnumInboxDirectionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InboxDirection[]'>
+    
   /**
    * Deep Input Types
    */
@@ -50137,6 +57205,8 @@ export namespace Prisma {
     invoiceItems?: InvoiceItemListRelationFilter
     portalDocuments?: ClientDocumentListRelationFilter
     portalAuditLogs?: ClientPortalAuditLogListRelationFilter
+    documentRequests?: DocumentRequestListRelationFilter
+    inboxThreads?: InboxThreadListRelationFilter
   }
 
   export type ClientOrderByWithRelationInput = {
@@ -50166,6 +57236,8 @@ export namespace Prisma {
     invoiceItems?: InvoiceItemOrderByRelationAggregateInput
     portalDocuments?: ClientDocumentOrderByRelationAggregateInput
     portalAuditLogs?: ClientPortalAuditLogOrderByRelationAggregateInput
+    documentRequests?: DocumentRequestOrderByRelationAggregateInput
+    inboxThreads?: InboxThreadOrderByRelationAggregateInput
   }
 
   export type ClientWhereUniqueInput = Prisma.AtLeast<{
@@ -50198,6 +57270,8 @@ export namespace Prisma {
     invoiceItems?: InvoiceItemListRelationFilter
     portalDocuments?: ClientDocumentListRelationFilter
     portalAuditLogs?: ClientPortalAuditLogListRelationFilter
+    documentRequests?: DocumentRequestListRelationFilter
+    inboxThreads?: InboxThreadListRelationFilter
   }, "id">
 
   export type ClientOrderByWithAggregationInput = {
@@ -50395,6 +57469,7 @@ export namespace Prisma {
     customValues?: TaskCustomValueListRelationFilter
     emailLogs?: EmailLogListRelationFilter
     invoiceItems?: InvoiceItemListRelationFilter
+    documentRequests?: DocumentRequestListRelationFilter
   }
 
   export type TaskOrderByWithRelationInput = {
@@ -50428,6 +57503,7 @@ export namespace Prisma {
     customValues?: TaskCustomValueOrderByRelationAggregateInput
     emailLogs?: EmailLogOrderByRelationAggregateInput
     invoiceItems?: InvoiceItemOrderByRelationAggregateInput
+    documentRequests?: DocumentRequestOrderByRelationAggregateInput
   }
 
   export type TaskWhereUniqueInput = Prisma.AtLeast<{
@@ -50465,6 +57541,7 @@ export namespace Prisma {
     customValues?: TaskCustomValueListRelationFilter
     emailLogs?: EmailLogListRelationFilter
     invoiceItems?: InvoiceItemListRelationFilter
+    documentRequests?: DocumentRequestListRelationFilter
   }, "id" | "projectId_taskId">
 
   export type TaskOrderByWithAggregationInput = {
@@ -50667,6 +57744,7 @@ export namespace Prisma {
     startEmailSentAt?: DateTimeNullableFilter<"TaskOccurrence"> | Date | string | null
     assignees?: TaskOccurrenceAssigneeListRelationFilter
     task?: XOR<TaskScalarRelationFilter, TaskWhereInput>
+    documentRequests?: DocumentRequestListRelationFilter
     attachments?: TaskOccurrenceAttachmentListRelationFilter
     emailLogs?: EmailLogListRelationFilter
   }
@@ -50697,6 +57775,7 @@ export namespace Prisma {
     startEmailSentAt?: SortOrderInput | SortOrder
     assignees?: TaskOccurrenceAssigneeOrderByRelationAggregateInput
     task?: TaskOrderByWithRelationInput
+    documentRequests?: DocumentRequestOrderByRelationAggregateInput
     attachments?: TaskOccurrenceAttachmentOrderByRelationAggregateInput
     emailLogs?: EmailLogOrderByRelationAggregateInput
   }
@@ -50731,6 +57810,7 @@ export namespace Prisma {
     startEmailSentAt?: DateTimeNullableFilter<"TaskOccurrence"> | Date | string | null
     assignees?: TaskOccurrenceAssigneeListRelationFilter
     task?: XOR<TaskScalarRelationFilter, TaskWhereInput>
+    documentRequests?: DocumentRequestListRelationFilter
     attachments?: TaskOccurrenceAttachmentListRelationFilter
     emailLogs?: EmailLogListRelationFilter
   }, "id" | "taskId_occurrenceIndex">
@@ -53185,6 +60265,7 @@ export namespace Prisma {
     notes?: StringNullableFilter<"ClientDocument"> | string | null
     createdAt?: DateTimeFilter<"ClientDocument"> | Date | string
     client?: XOR<ClientScalarRelationFilter, ClientWhereInput>
+    documentRequests?: DocumentRequestListRelationFilter
   }
 
   export type ClientDocumentOrderByWithRelationInput = {
@@ -53200,6 +60281,7 @@ export namespace Prisma {
     notes?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     client?: ClientOrderByWithRelationInput
+    documentRequests?: DocumentRequestOrderByRelationAggregateInput
   }
 
   export type ClientDocumentWhereUniqueInput = Prisma.AtLeast<{
@@ -53218,6 +60300,7 @@ export namespace Prisma {
     notes?: StringNullableFilter<"ClientDocument"> | string | null
     createdAt?: DateTimeFilter<"ClientDocument"> | Date | string
     client?: XOR<ClientScalarRelationFilter, ClientWhereInput>
+    documentRequests?: DocumentRequestListRelationFilter
   }, "id">
 
   export type ClientDocumentOrderByWithAggregationInput = {
@@ -53331,6 +60414,593 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"ClientPortalAuditLog"> | Date | string
   }
 
+  export type DocumentRequestWhereInput = {
+    AND?: DocumentRequestWhereInput | DocumentRequestWhereInput[]
+    OR?: DocumentRequestWhereInput[]
+    NOT?: DocumentRequestWhereInput | DocumentRequestWhereInput[]
+    id?: StringFilter<"DocumentRequest"> | string
+    clientId?: StringFilter<"DocumentRequest"> | string
+    taskId?: StringNullableFilter<"DocumentRequest"> | string | null
+    occurrenceId?: StringNullableFilter<"DocumentRequest"> | string | null
+    title?: StringFilter<"DocumentRequest"> | string
+    description?: StringNullableFilter<"DocumentRequest"> | string | null
+    status?: EnumDocumentRequestStatusFilter<"DocumentRequest"> | $Enums.DocumentRequestStatus
+    requestedById?: StringNullableFilter<"DocumentRequest"> | string | null
+    assignedToId?: StringNullableFilter<"DocumentRequest"> | string | null
+    documentId?: StringNullableFilter<"DocumentRequest"> | string | null
+    reviewNote?: StringNullableFilter<"DocumentRequest"> | string | null
+    dueDate?: DateTimeNullableFilter<"DocumentRequest"> | Date | string | null
+    uploadedAt?: DateTimeNullableFilter<"DocumentRequest"> | Date | string | null
+    reviewedAt?: DateTimeNullableFilter<"DocumentRequest"> | Date | string | null
+    reviewedById?: StringNullableFilter<"DocumentRequest"> | string | null
+    createdAt?: DateTimeFilter<"DocumentRequest"> | Date | string
+    updatedAt?: DateTimeFilter<"DocumentRequest"> | Date | string
+    client?: XOR<ClientScalarRelationFilter, ClientWhereInput>
+    task?: XOR<TaskNullableScalarRelationFilter, TaskWhereInput> | null
+    occurrence?: XOR<TaskOccurrenceNullableScalarRelationFilter, TaskOccurrenceWhereInput> | null
+    document?: XOR<ClientDocumentNullableScalarRelationFilter, ClientDocumentWhereInput> | null
+  }
+
+  export type DocumentRequestOrderByWithRelationInput = {
+    id?: SortOrder
+    clientId?: SortOrder
+    taskId?: SortOrderInput | SortOrder
+    occurrenceId?: SortOrderInput | SortOrder
+    title?: SortOrder
+    description?: SortOrderInput | SortOrder
+    status?: SortOrder
+    requestedById?: SortOrderInput | SortOrder
+    assignedToId?: SortOrderInput | SortOrder
+    documentId?: SortOrderInput | SortOrder
+    reviewNote?: SortOrderInput | SortOrder
+    dueDate?: SortOrderInput | SortOrder
+    uploadedAt?: SortOrderInput | SortOrder
+    reviewedAt?: SortOrderInput | SortOrder
+    reviewedById?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    client?: ClientOrderByWithRelationInput
+    task?: TaskOrderByWithRelationInput
+    occurrence?: TaskOccurrenceOrderByWithRelationInput
+    document?: ClientDocumentOrderByWithRelationInput
+  }
+
+  export type DocumentRequestWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: DocumentRequestWhereInput | DocumentRequestWhereInput[]
+    OR?: DocumentRequestWhereInput[]
+    NOT?: DocumentRequestWhereInput | DocumentRequestWhereInput[]
+    clientId?: StringFilter<"DocumentRequest"> | string
+    taskId?: StringNullableFilter<"DocumentRequest"> | string | null
+    occurrenceId?: StringNullableFilter<"DocumentRequest"> | string | null
+    title?: StringFilter<"DocumentRequest"> | string
+    description?: StringNullableFilter<"DocumentRequest"> | string | null
+    status?: EnumDocumentRequestStatusFilter<"DocumentRequest"> | $Enums.DocumentRequestStatus
+    requestedById?: StringNullableFilter<"DocumentRequest"> | string | null
+    assignedToId?: StringNullableFilter<"DocumentRequest"> | string | null
+    documentId?: StringNullableFilter<"DocumentRequest"> | string | null
+    reviewNote?: StringNullableFilter<"DocumentRequest"> | string | null
+    dueDate?: DateTimeNullableFilter<"DocumentRequest"> | Date | string | null
+    uploadedAt?: DateTimeNullableFilter<"DocumentRequest"> | Date | string | null
+    reviewedAt?: DateTimeNullableFilter<"DocumentRequest"> | Date | string | null
+    reviewedById?: StringNullableFilter<"DocumentRequest"> | string | null
+    createdAt?: DateTimeFilter<"DocumentRequest"> | Date | string
+    updatedAt?: DateTimeFilter<"DocumentRequest"> | Date | string
+    client?: XOR<ClientScalarRelationFilter, ClientWhereInput>
+    task?: XOR<TaskNullableScalarRelationFilter, TaskWhereInput> | null
+    occurrence?: XOR<TaskOccurrenceNullableScalarRelationFilter, TaskOccurrenceWhereInput> | null
+    document?: XOR<ClientDocumentNullableScalarRelationFilter, ClientDocumentWhereInput> | null
+  }, "id">
+
+  export type DocumentRequestOrderByWithAggregationInput = {
+    id?: SortOrder
+    clientId?: SortOrder
+    taskId?: SortOrderInput | SortOrder
+    occurrenceId?: SortOrderInput | SortOrder
+    title?: SortOrder
+    description?: SortOrderInput | SortOrder
+    status?: SortOrder
+    requestedById?: SortOrderInput | SortOrder
+    assignedToId?: SortOrderInput | SortOrder
+    documentId?: SortOrderInput | SortOrder
+    reviewNote?: SortOrderInput | SortOrder
+    dueDate?: SortOrderInput | SortOrder
+    uploadedAt?: SortOrderInput | SortOrder
+    reviewedAt?: SortOrderInput | SortOrder
+    reviewedById?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: DocumentRequestCountOrderByAggregateInput
+    _max?: DocumentRequestMaxOrderByAggregateInput
+    _min?: DocumentRequestMinOrderByAggregateInput
+  }
+
+  export type DocumentRequestScalarWhereWithAggregatesInput = {
+    AND?: DocumentRequestScalarWhereWithAggregatesInput | DocumentRequestScalarWhereWithAggregatesInput[]
+    OR?: DocumentRequestScalarWhereWithAggregatesInput[]
+    NOT?: DocumentRequestScalarWhereWithAggregatesInput | DocumentRequestScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"DocumentRequest"> | string
+    clientId?: StringWithAggregatesFilter<"DocumentRequest"> | string
+    taskId?: StringNullableWithAggregatesFilter<"DocumentRequest"> | string | null
+    occurrenceId?: StringNullableWithAggregatesFilter<"DocumentRequest"> | string | null
+    title?: StringWithAggregatesFilter<"DocumentRequest"> | string
+    description?: StringNullableWithAggregatesFilter<"DocumentRequest"> | string | null
+    status?: EnumDocumentRequestStatusWithAggregatesFilter<"DocumentRequest"> | $Enums.DocumentRequestStatus
+    requestedById?: StringNullableWithAggregatesFilter<"DocumentRequest"> | string | null
+    assignedToId?: StringNullableWithAggregatesFilter<"DocumentRequest"> | string | null
+    documentId?: StringNullableWithAggregatesFilter<"DocumentRequest"> | string | null
+    reviewNote?: StringNullableWithAggregatesFilter<"DocumentRequest"> | string | null
+    dueDate?: DateTimeNullableWithAggregatesFilter<"DocumentRequest"> | Date | string | null
+    uploadedAt?: DateTimeNullableWithAggregatesFilter<"DocumentRequest"> | Date | string | null
+    reviewedAt?: DateTimeNullableWithAggregatesFilter<"DocumentRequest"> | Date | string | null
+    reviewedById?: StringNullableWithAggregatesFilter<"DocumentRequest"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"DocumentRequest"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"DocumentRequest"> | Date | string
+  }
+
+  export type OrgEmailConfigWhereInput = {
+    AND?: OrgEmailConfigWhereInput | OrgEmailConfigWhereInput[]
+    OR?: OrgEmailConfigWhereInput[]
+    NOT?: OrgEmailConfigWhereInput | OrgEmailConfigWhereInput[]
+    id?: StringFilter<"OrgEmailConfig"> | string
+    addonEnabled?: BoolFilter<"OrgEmailConfig"> | boolean
+    isEnabled?: BoolFilter<"OrgEmailConfig"> | boolean
+    provider?: StringFilter<"OrgEmailConfig"> | string
+    fromName?: StringFilter<"OrgEmailConfig"> | string
+    fromEmail?: StringFilter<"OrgEmailConfig"> | string
+    replyTo?: StringNullableFilter<"OrgEmailConfig"> | string | null
+    smtpHost?: StringFilter<"OrgEmailConfig"> | string
+    smtpPort?: IntFilter<"OrgEmailConfig"> | number
+    smtpSecure?: BoolFilter<"OrgEmailConfig"> | boolean
+    smtpUser?: StringFilter<"OrgEmailConfig"> | string
+    smtpPassEncrypted?: StringFilter<"OrgEmailConfig"> | string
+    lastVerifiedAt?: DateTimeNullableFilter<"OrgEmailConfig"> | Date | string | null
+    lastError?: StringNullableFilter<"OrgEmailConfig"> | string | null
+    imapEnabled?: BoolFilter<"OrgEmailConfig"> | boolean
+    imapHost?: StringNullableFilter<"OrgEmailConfig"> | string | null
+    imapPort?: IntFilter<"OrgEmailConfig"> | number
+    imapSecure?: BoolFilter<"OrgEmailConfig"> | boolean
+    lastSyncedUid?: IntFilter<"OrgEmailConfig"> | number
+    lastSyncedAt?: DateTimeNullableFilter<"OrgEmailConfig"> | Date | string | null
+    createdAt?: DateTimeFilter<"OrgEmailConfig"> | Date | string
+    updatedAt?: DateTimeFilter<"OrgEmailConfig"> | Date | string
+  }
+
+  export type OrgEmailConfigOrderByWithRelationInput = {
+    id?: SortOrder
+    addonEnabled?: SortOrder
+    isEnabled?: SortOrder
+    provider?: SortOrder
+    fromName?: SortOrder
+    fromEmail?: SortOrder
+    replyTo?: SortOrderInput | SortOrder
+    smtpHost?: SortOrder
+    smtpPort?: SortOrder
+    smtpSecure?: SortOrder
+    smtpUser?: SortOrder
+    smtpPassEncrypted?: SortOrder
+    lastVerifiedAt?: SortOrderInput | SortOrder
+    lastError?: SortOrderInput | SortOrder
+    imapEnabled?: SortOrder
+    imapHost?: SortOrderInput | SortOrder
+    imapPort?: SortOrder
+    imapSecure?: SortOrder
+    lastSyncedUid?: SortOrder
+    lastSyncedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type OrgEmailConfigWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: OrgEmailConfigWhereInput | OrgEmailConfigWhereInput[]
+    OR?: OrgEmailConfigWhereInput[]
+    NOT?: OrgEmailConfigWhereInput | OrgEmailConfigWhereInput[]
+    addonEnabled?: BoolFilter<"OrgEmailConfig"> | boolean
+    isEnabled?: BoolFilter<"OrgEmailConfig"> | boolean
+    provider?: StringFilter<"OrgEmailConfig"> | string
+    fromName?: StringFilter<"OrgEmailConfig"> | string
+    fromEmail?: StringFilter<"OrgEmailConfig"> | string
+    replyTo?: StringNullableFilter<"OrgEmailConfig"> | string | null
+    smtpHost?: StringFilter<"OrgEmailConfig"> | string
+    smtpPort?: IntFilter<"OrgEmailConfig"> | number
+    smtpSecure?: BoolFilter<"OrgEmailConfig"> | boolean
+    smtpUser?: StringFilter<"OrgEmailConfig"> | string
+    smtpPassEncrypted?: StringFilter<"OrgEmailConfig"> | string
+    lastVerifiedAt?: DateTimeNullableFilter<"OrgEmailConfig"> | Date | string | null
+    lastError?: StringNullableFilter<"OrgEmailConfig"> | string | null
+    imapEnabled?: BoolFilter<"OrgEmailConfig"> | boolean
+    imapHost?: StringNullableFilter<"OrgEmailConfig"> | string | null
+    imapPort?: IntFilter<"OrgEmailConfig"> | number
+    imapSecure?: BoolFilter<"OrgEmailConfig"> | boolean
+    lastSyncedUid?: IntFilter<"OrgEmailConfig"> | number
+    lastSyncedAt?: DateTimeNullableFilter<"OrgEmailConfig"> | Date | string | null
+    createdAt?: DateTimeFilter<"OrgEmailConfig"> | Date | string
+    updatedAt?: DateTimeFilter<"OrgEmailConfig"> | Date | string
+  }, "id">
+
+  export type OrgEmailConfigOrderByWithAggregationInput = {
+    id?: SortOrder
+    addonEnabled?: SortOrder
+    isEnabled?: SortOrder
+    provider?: SortOrder
+    fromName?: SortOrder
+    fromEmail?: SortOrder
+    replyTo?: SortOrderInput | SortOrder
+    smtpHost?: SortOrder
+    smtpPort?: SortOrder
+    smtpSecure?: SortOrder
+    smtpUser?: SortOrder
+    smtpPassEncrypted?: SortOrder
+    lastVerifiedAt?: SortOrderInput | SortOrder
+    lastError?: SortOrderInput | SortOrder
+    imapEnabled?: SortOrder
+    imapHost?: SortOrderInput | SortOrder
+    imapPort?: SortOrder
+    imapSecure?: SortOrder
+    lastSyncedUid?: SortOrder
+    lastSyncedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: OrgEmailConfigCountOrderByAggregateInput
+    _avg?: OrgEmailConfigAvgOrderByAggregateInput
+    _max?: OrgEmailConfigMaxOrderByAggregateInput
+    _min?: OrgEmailConfigMinOrderByAggregateInput
+    _sum?: OrgEmailConfigSumOrderByAggregateInput
+  }
+
+  export type OrgEmailConfigScalarWhereWithAggregatesInput = {
+    AND?: OrgEmailConfigScalarWhereWithAggregatesInput | OrgEmailConfigScalarWhereWithAggregatesInput[]
+    OR?: OrgEmailConfigScalarWhereWithAggregatesInput[]
+    NOT?: OrgEmailConfigScalarWhereWithAggregatesInput | OrgEmailConfigScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"OrgEmailConfig"> | string
+    addonEnabled?: BoolWithAggregatesFilter<"OrgEmailConfig"> | boolean
+    isEnabled?: BoolWithAggregatesFilter<"OrgEmailConfig"> | boolean
+    provider?: StringWithAggregatesFilter<"OrgEmailConfig"> | string
+    fromName?: StringWithAggregatesFilter<"OrgEmailConfig"> | string
+    fromEmail?: StringWithAggregatesFilter<"OrgEmailConfig"> | string
+    replyTo?: StringNullableWithAggregatesFilter<"OrgEmailConfig"> | string | null
+    smtpHost?: StringWithAggregatesFilter<"OrgEmailConfig"> | string
+    smtpPort?: IntWithAggregatesFilter<"OrgEmailConfig"> | number
+    smtpSecure?: BoolWithAggregatesFilter<"OrgEmailConfig"> | boolean
+    smtpUser?: StringWithAggregatesFilter<"OrgEmailConfig"> | string
+    smtpPassEncrypted?: StringWithAggregatesFilter<"OrgEmailConfig"> | string
+    lastVerifiedAt?: DateTimeNullableWithAggregatesFilter<"OrgEmailConfig"> | Date | string | null
+    lastError?: StringNullableWithAggregatesFilter<"OrgEmailConfig"> | string | null
+    imapEnabled?: BoolWithAggregatesFilter<"OrgEmailConfig"> | boolean
+    imapHost?: StringNullableWithAggregatesFilter<"OrgEmailConfig"> | string | null
+    imapPort?: IntWithAggregatesFilter<"OrgEmailConfig"> | number
+    imapSecure?: BoolWithAggregatesFilter<"OrgEmailConfig"> | boolean
+    lastSyncedUid?: IntWithAggregatesFilter<"OrgEmailConfig"> | number
+    lastSyncedAt?: DateTimeNullableWithAggregatesFilter<"OrgEmailConfig"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"OrgEmailConfig"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"OrgEmailConfig"> | Date | string
+  }
+
+  export type InboxThreadWhereInput = {
+    AND?: InboxThreadWhereInput | InboxThreadWhereInput[]
+    OR?: InboxThreadWhereInput[]
+    NOT?: InboxThreadWhereInput | InboxThreadWhereInput[]
+    id?: StringFilter<"InboxThread"> | string
+    subject?: StringFilter<"InboxThread"> | string
+    normalizedSubject?: StringFilter<"InboxThread"> | string
+    clientId?: StringNullableFilter<"InboxThread"> | string | null
+    participantEmail?: StringFilter<"InboxThread"> | string
+    participantName?: StringNullableFilter<"InboxThread"> | string | null
+    assignedToId?: StringNullableFilter<"InboxThread"> | string | null
+    status?: EnumInboxThreadStatusFilter<"InboxThread"> | $Enums.InboxThreadStatus
+    isRead?: BoolFilter<"InboxThread"> | boolean
+    lastMessageAt?: DateTimeFilter<"InboxThread"> | Date | string
+    snippet?: StringNullableFilter<"InboxThread"> | string | null
+    taskId?: StringNullableFilter<"InboxThread"> | string | null
+    createdAt?: DateTimeFilter<"InboxThread"> | Date | string
+    updatedAt?: DateTimeFilter<"InboxThread"> | Date | string
+    client?: XOR<ClientNullableScalarRelationFilter, ClientWhereInput> | null
+    messages?: InboxMessageListRelationFilter
+  }
+
+  export type InboxThreadOrderByWithRelationInput = {
+    id?: SortOrder
+    subject?: SortOrder
+    normalizedSubject?: SortOrder
+    clientId?: SortOrderInput | SortOrder
+    participantEmail?: SortOrder
+    participantName?: SortOrderInput | SortOrder
+    assignedToId?: SortOrderInput | SortOrder
+    status?: SortOrder
+    isRead?: SortOrder
+    lastMessageAt?: SortOrder
+    snippet?: SortOrderInput | SortOrder
+    taskId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    client?: ClientOrderByWithRelationInput
+    messages?: InboxMessageOrderByRelationAggregateInput
+  }
+
+  export type InboxThreadWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: InboxThreadWhereInput | InboxThreadWhereInput[]
+    OR?: InboxThreadWhereInput[]
+    NOT?: InboxThreadWhereInput | InboxThreadWhereInput[]
+    subject?: StringFilter<"InboxThread"> | string
+    normalizedSubject?: StringFilter<"InboxThread"> | string
+    clientId?: StringNullableFilter<"InboxThread"> | string | null
+    participantEmail?: StringFilter<"InboxThread"> | string
+    participantName?: StringNullableFilter<"InboxThread"> | string | null
+    assignedToId?: StringNullableFilter<"InboxThread"> | string | null
+    status?: EnumInboxThreadStatusFilter<"InboxThread"> | $Enums.InboxThreadStatus
+    isRead?: BoolFilter<"InboxThread"> | boolean
+    lastMessageAt?: DateTimeFilter<"InboxThread"> | Date | string
+    snippet?: StringNullableFilter<"InboxThread"> | string | null
+    taskId?: StringNullableFilter<"InboxThread"> | string | null
+    createdAt?: DateTimeFilter<"InboxThread"> | Date | string
+    updatedAt?: DateTimeFilter<"InboxThread"> | Date | string
+    client?: XOR<ClientNullableScalarRelationFilter, ClientWhereInput> | null
+    messages?: InboxMessageListRelationFilter
+  }, "id">
+
+  export type InboxThreadOrderByWithAggregationInput = {
+    id?: SortOrder
+    subject?: SortOrder
+    normalizedSubject?: SortOrder
+    clientId?: SortOrderInput | SortOrder
+    participantEmail?: SortOrder
+    participantName?: SortOrderInput | SortOrder
+    assignedToId?: SortOrderInput | SortOrder
+    status?: SortOrder
+    isRead?: SortOrder
+    lastMessageAt?: SortOrder
+    snippet?: SortOrderInput | SortOrder
+    taskId?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: InboxThreadCountOrderByAggregateInput
+    _max?: InboxThreadMaxOrderByAggregateInput
+    _min?: InboxThreadMinOrderByAggregateInput
+  }
+
+  export type InboxThreadScalarWhereWithAggregatesInput = {
+    AND?: InboxThreadScalarWhereWithAggregatesInput | InboxThreadScalarWhereWithAggregatesInput[]
+    OR?: InboxThreadScalarWhereWithAggregatesInput[]
+    NOT?: InboxThreadScalarWhereWithAggregatesInput | InboxThreadScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"InboxThread"> | string
+    subject?: StringWithAggregatesFilter<"InboxThread"> | string
+    normalizedSubject?: StringWithAggregatesFilter<"InboxThread"> | string
+    clientId?: StringNullableWithAggregatesFilter<"InboxThread"> | string | null
+    participantEmail?: StringWithAggregatesFilter<"InboxThread"> | string
+    participantName?: StringNullableWithAggregatesFilter<"InboxThread"> | string | null
+    assignedToId?: StringNullableWithAggregatesFilter<"InboxThread"> | string | null
+    status?: EnumInboxThreadStatusWithAggregatesFilter<"InboxThread"> | $Enums.InboxThreadStatus
+    isRead?: BoolWithAggregatesFilter<"InboxThread"> | boolean
+    lastMessageAt?: DateTimeWithAggregatesFilter<"InboxThread"> | Date | string
+    snippet?: StringNullableWithAggregatesFilter<"InboxThread"> | string | null
+    taskId?: StringNullableWithAggregatesFilter<"InboxThread"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"InboxThread"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"InboxThread"> | Date | string
+  }
+
+  export type InboxMessageWhereInput = {
+    AND?: InboxMessageWhereInput | InboxMessageWhereInput[]
+    OR?: InboxMessageWhereInput[]
+    NOT?: InboxMessageWhereInput | InboxMessageWhereInput[]
+    id?: StringFilter<"InboxMessage"> | string
+    threadId?: StringFilter<"InboxMessage"> | string
+    direction?: EnumInboxDirectionFilter<"InboxMessage"> | $Enums.InboxDirection
+    messageId?: StringNullableFilter<"InboxMessage"> | string | null
+    inReplyTo?: StringNullableFilter<"InboxMessage"> | string | null
+    imapUid?: IntNullableFilter<"InboxMessage"> | number | null
+    fromEmail?: StringFilter<"InboxMessage"> | string
+    fromName?: StringNullableFilter<"InboxMessage"> | string | null
+    toEmail?: StringFilter<"InboxMessage"> | string
+    ccEmails?: StringNullableFilter<"InboxMessage"> | string | null
+    subject?: StringFilter<"InboxMessage"> | string
+    textBody?: StringNullableFilter<"InboxMessage"> | string | null
+    htmlBody?: StringNullableFilter<"InboxMessage"> | string | null
+    attachments?: JsonNullableFilter<"InboxMessage">
+    sentByUserId?: StringNullableFilter<"InboxMessage"> | string | null
+    sentAt?: DateTimeFilter<"InboxMessage"> | Date | string
+    createdAt?: DateTimeFilter<"InboxMessage"> | Date | string
+    thread?: XOR<InboxThreadScalarRelationFilter, InboxThreadWhereInput>
+  }
+
+  export type InboxMessageOrderByWithRelationInput = {
+    id?: SortOrder
+    threadId?: SortOrder
+    direction?: SortOrder
+    messageId?: SortOrderInput | SortOrder
+    inReplyTo?: SortOrderInput | SortOrder
+    imapUid?: SortOrderInput | SortOrder
+    fromEmail?: SortOrder
+    fromName?: SortOrderInput | SortOrder
+    toEmail?: SortOrder
+    ccEmails?: SortOrderInput | SortOrder
+    subject?: SortOrder
+    textBody?: SortOrderInput | SortOrder
+    htmlBody?: SortOrderInput | SortOrder
+    attachments?: SortOrderInput | SortOrder
+    sentByUserId?: SortOrderInput | SortOrder
+    sentAt?: SortOrder
+    createdAt?: SortOrder
+    thread?: InboxThreadOrderByWithRelationInput
+  }
+
+  export type InboxMessageWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    messageId?: string
+    AND?: InboxMessageWhereInput | InboxMessageWhereInput[]
+    OR?: InboxMessageWhereInput[]
+    NOT?: InboxMessageWhereInput | InboxMessageWhereInput[]
+    threadId?: StringFilter<"InboxMessage"> | string
+    direction?: EnumInboxDirectionFilter<"InboxMessage"> | $Enums.InboxDirection
+    inReplyTo?: StringNullableFilter<"InboxMessage"> | string | null
+    imapUid?: IntNullableFilter<"InboxMessage"> | number | null
+    fromEmail?: StringFilter<"InboxMessage"> | string
+    fromName?: StringNullableFilter<"InboxMessage"> | string | null
+    toEmail?: StringFilter<"InboxMessage"> | string
+    ccEmails?: StringNullableFilter<"InboxMessage"> | string | null
+    subject?: StringFilter<"InboxMessage"> | string
+    textBody?: StringNullableFilter<"InboxMessage"> | string | null
+    htmlBody?: StringNullableFilter<"InboxMessage"> | string | null
+    attachments?: JsonNullableFilter<"InboxMessage">
+    sentByUserId?: StringNullableFilter<"InboxMessage"> | string | null
+    sentAt?: DateTimeFilter<"InboxMessage"> | Date | string
+    createdAt?: DateTimeFilter<"InboxMessage"> | Date | string
+    thread?: XOR<InboxThreadScalarRelationFilter, InboxThreadWhereInput>
+  }, "id" | "messageId">
+
+  export type InboxMessageOrderByWithAggregationInput = {
+    id?: SortOrder
+    threadId?: SortOrder
+    direction?: SortOrder
+    messageId?: SortOrderInput | SortOrder
+    inReplyTo?: SortOrderInput | SortOrder
+    imapUid?: SortOrderInput | SortOrder
+    fromEmail?: SortOrder
+    fromName?: SortOrderInput | SortOrder
+    toEmail?: SortOrder
+    ccEmails?: SortOrderInput | SortOrder
+    subject?: SortOrder
+    textBody?: SortOrderInput | SortOrder
+    htmlBody?: SortOrderInput | SortOrder
+    attachments?: SortOrderInput | SortOrder
+    sentByUserId?: SortOrderInput | SortOrder
+    sentAt?: SortOrder
+    createdAt?: SortOrder
+    _count?: InboxMessageCountOrderByAggregateInput
+    _avg?: InboxMessageAvgOrderByAggregateInput
+    _max?: InboxMessageMaxOrderByAggregateInput
+    _min?: InboxMessageMinOrderByAggregateInput
+    _sum?: InboxMessageSumOrderByAggregateInput
+  }
+
+  export type InboxMessageScalarWhereWithAggregatesInput = {
+    AND?: InboxMessageScalarWhereWithAggregatesInput | InboxMessageScalarWhereWithAggregatesInput[]
+    OR?: InboxMessageScalarWhereWithAggregatesInput[]
+    NOT?: InboxMessageScalarWhereWithAggregatesInput | InboxMessageScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"InboxMessage"> | string
+    threadId?: StringWithAggregatesFilter<"InboxMessage"> | string
+    direction?: EnumInboxDirectionWithAggregatesFilter<"InboxMessage"> | $Enums.InboxDirection
+    messageId?: StringNullableWithAggregatesFilter<"InboxMessage"> | string | null
+    inReplyTo?: StringNullableWithAggregatesFilter<"InboxMessage"> | string | null
+    imapUid?: IntNullableWithAggregatesFilter<"InboxMessage"> | number | null
+    fromEmail?: StringWithAggregatesFilter<"InboxMessage"> | string
+    fromName?: StringNullableWithAggregatesFilter<"InboxMessage"> | string | null
+    toEmail?: StringWithAggregatesFilter<"InboxMessage"> | string
+    ccEmails?: StringNullableWithAggregatesFilter<"InboxMessage"> | string | null
+    subject?: StringWithAggregatesFilter<"InboxMessage"> | string
+    textBody?: StringNullableWithAggregatesFilter<"InboxMessage"> | string | null
+    htmlBody?: StringNullableWithAggregatesFilter<"InboxMessage"> | string | null
+    attachments?: JsonNullableWithAggregatesFilter<"InboxMessage">
+    sentByUserId?: StringNullableWithAggregatesFilter<"InboxMessage"> | string | null
+    sentAt?: DateTimeWithAggregatesFilter<"InboxMessage"> | Date | string
+    createdAt?: DateTimeWithAggregatesFilter<"InboxMessage"> | Date | string
+  }
+
+  export type AuditLogWhereInput = {
+    AND?: AuditLogWhereInput | AuditLogWhereInput[]
+    OR?: AuditLogWhereInput[]
+    NOT?: AuditLogWhereInput | AuditLogWhereInput[]
+    id?: StringFilter<"AuditLog"> | string
+    actorId?: StringNullableFilter<"AuditLog"> | string | null
+    actorName?: StringNullableFilter<"AuditLog"> | string | null
+    actorEmail?: StringNullableFilter<"AuditLog"> | string | null
+    actorRole?: StringNullableFilter<"AuditLog"> | string | null
+    action?: StringFilter<"AuditLog"> | string
+    method?: StringFilter<"AuditLog"> | string
+    path?: StringFilter<"AuditLog"> | string
+    resourceType?: StringFilter<"AuditLog"> | string
+    resourceId?: StringNullableFilter<"AuditLog"> | string | null
+    statusCode?: IntFilter<"AuditLog"> | number
+    details?: JsonNullableFilter<"AuditLog">
+    ipAddress?: StringNullableFilter<"AuditLog"> | string | null
+    userAgent?: StringNullableFilter<"AuditLog"> | string | null
+    createdAt?: DateTimeFilter<"AuditLog"> | Date | string
+  }
+
+  export type AuditLogOrderByWithRelationInput = {
+    id?: SortOrder
+    actorId?: SortOrderInput | SortOrder
+    actorName?: SortOrderInput | SortOrder
+    actorEmail?: SortOrderInput | SortOrder
+    actorRole?: SortOrderInput | SortOrder
+    action?: SortOrder
+    method?: SortOrder
+    path?: SortOrder
+    resourceType?: SortOrder
+    resourceId?: SortOrderInput | SortOrder
+    statusCode?: SortOrder
+    details?: SortOrderInput | SortOrder
+    ipAddress?: SortOrderInput | SortOrder
+    userAgent?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AuditLogWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: AuditLogWhereInput | AuditLogWhereInput[]
+    OR?: AuditLogWhereInput[]
+    NOT?: AuditLogWhereInput | AuditLogWhereInput[]
+    actorId?: StringNullableFilter<"AuditLog"> | string | null
+    actorName?: StringNullableFilter<"AuditLog"> | string | null
+    actorEmail?: StringNullableFilter<"AuditLog"> | string | null
+    actorRole?: StringNullableFilter<"AuditLog"> | string | null
+    action?: StringFilter<"AuditLog"> | string
+    method?: StringFilter<"AuditLog"> | string
+    path?: StringFilter<"AuditLog"> | string
+    resourceType?: StringFilter<"AuditLog"> | string
+    resourceId?: StringNullableFilter<"AuditLog"> | string | null
+    statusCode?: IntFilter<"AuditLog"> | number
+    details?: JsonNullableFilter<"AuditLog">
+    ipAddress?: StringNullableFilter<"AuditLog"> | string | null
+    userAgent?: StringNullableFilter<"AuditLog"> | string | null
+    createdAt?: DateTimeFilter<"AuditLog"> | Date | string
+  }, "id">
+
+  export type AuditLogOrderByWithAggregationInput = {
+    id?: SortOrder
+    actorId?: SortOrderInput | SortOrder
+    actorName?: SortOrderInput | SortOrder
+    actorEmail?: SortOrderInput | SortOrder
+    actorRole?: SortOrderInput | SortOrder
+    action?: SortOrder
+    method?: SortOrder
+    path?: SortOrder
+    resourceType?: SortOrder
+    resourceId?: SortOrderInput | SortOrder
+    statusCode?: SortOrder
+    details?: SortOrderInput | SortOrder
+    ipAddress?: SortOrderInput | SortOrder
+    userAgent?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: AuditLogCountOrderByAggregateInput
+    _avg?: AuditLogAvgOrderByAggregateInput
+    _max?: AuditLogMaxOrderByAggregateInput
+    _min?: AuditLogMinOrderByAggregateInput
+    _sum?: AuditLogSumOrderByAggregateInput
+  }
+
+  export type AuditLogScalarWhereWithAggregatesInput = {
+    AND?: AuditLogScalarWhereWithAggregatesInput | AuditLogScalarWhereWithAggregatesInput[]
+    OR?: AuditLogScalarWhereWithAggregatesInput[]
+    NOT?: AuditLogScalarWhereWithAggregatesInput | AuditLogScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"AuditLog"> | string
+    actorId?: StringNullableWithAggregatesFilter<"AuditLog"> | string | null
+    actorName?: StringNullableWithAggregatesFilter<"AuditLog"> | string | null
+    actorEmail?: StringNullableWithAggregatesFilter<"AuditLog"> | string | null
+    actorRole?: StringNullableWithAggregatesFilter<"AuditLog"> | string | null
+    action?: StringWithAggregatesFilter<"AuditLog"> | string
+    method?: StringWithAggregatesFilter<"AuditLog"> | string
+    path?: StringWithAggregatesFilter<"AuditLog"> | string
+    resourceType?: StringWithAggregatesFilter<"AuditLog"> | string
+    resourceId?: StringNullableWithAggregatesFilter<"AuditLog"> | string | null
+    statusCode?: IntWithAggregatesFilter<"AuditLog"> | number
+    details?: JsonNullableWithAggregatesFilter<"AuditLog">
+    ipAddress?: StringNullableWithAggregatesFilter<"AuditLog"> | string | null
+    userAgent?: StringNullableWithAggregatesFilter<"AuditLog"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"AuditLog"> | Date | string
+  }
+
   export type ClientCreateInput = {
     id?: string
     name: string
@@ -53357,6 +61027,8 @@ export namespace Prisma {
     invoiceItems?: InvoiceItemCreateNestedManyWithoutClientInput
     portalDocuments?: ClientDocumentCreateNestedManyWithoutClientInput
     portalAuditLogs?: ClientPortalAuditLogCreateNestedManyWithoutClientInput
+    documentRequests?: DocumentRequestCreateNestedManyWithoutClientInput
+    inboxThreads?: InboxThreadCreateNestedManyWithoutClientInput
   }
 
   export type ClientUncheckedCreateInput = {
@@ -53385,6 +61057,8 @@ export namespace Prisma {
     invoiceItems?: InvoiceItemUncheckedCreateNestedManyWithoutClientInput
     portalDocuments?: ClientDocumentUncheckedCreateNestedManyWithoutClientInput
     portalAuditLogs?: ClientPortalAuditLogUncheckedCreateNestedManyWithoutClientInput
+    documentRequests?: DocumentRequestUncheckedCreateNestedManyWithoutClientInput
+    inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutClientInput
   }
 
   export type ClientUpdateInput = {
@@ -53413,6 +61087,8 @@ export namespace Prisma {
     invoiceItems?: InvoiceItemUpdateManyWithoutClientNestedInput
     portalDocuments?: ClientDocumentUpdateManyWithoutClientNestedInput
     portalAuditLogs?: ClientPortalAuditLogUpdateManyWithoutClientNestedInput
+    documentRequests?: DocumentRequestUpdateManyWithoutClientNestedInput
+    inboxThreads?: InboxThreadUpdateManyWithoutClientNestedInput
   }
 
   export type ClientUncheckedUpdateInput = {
@@ -53441,6 +61117,8 @@ export namespace Prisma {
     invoiceItems?: InvoiceItemUncheckedUpdateManyWithoutClientNestedInput
     portalDocuments?: ClientDocumentUncheckedUpdateManyWithoutClientNestedInput
     portalAuditLogs?: ClientPortalAuditLogUncheckedUpdateManyWithoutClientNestedInput
+    documentRequests?: DocumentRequestUncheckedUpdateManyWithoutClientNestedInput
+    inboxThreads?: InboxThreadUncheckedUpdateManyWithoutClientNestedInput
   }
 
   export type ClientCreateManyInput = {
@@ -53653,6 +61331,7 @@ export namespace Prisma {
     customValues?: TaskCustomValueCreateNestedManyWithoutTaskInput
     emailLogs?: EmailLogCreateNestedManyWithoutTaskInput
     invoiceItems?: InvoiceItemCreateNestedManyWithoutTaskInput
+    documentRequests?: DocumentRequestCreateNestedManyWithoutTaskInput
   }
 
   export type TaskUncheckedCreateInput = {
@@ -53685,6 +61364,7 @@ export namespace Prisma {
     customValues?: TaskCustomValueUncheckedCreateNestedManyWithoutTaskInput
     emailLogs?: EmailLogUncheckedCreateNestedManyWithoutTaskInput
     invoiceItems?: InvoiceItemUncheckedCreateNestedManyWithoutTaskInput
+    documentRequests?: DocumentRequestUncheckedCreateNestedManyWithoutTaskInput
   }
 
   export type TaskUpdateInput = {
@@ -53717,6 +61397,7 @@ export namespace Prisma {
     customValues?: TaskCustomValueUpdateManyWithoutTaskNestedInput
     emailLogs?: EmailLogUpdateManyWithoutTaskNestedInput
     invoiceItems?: InvoiceItemUpdateManyWithoutTaskNestedInput
+    documentRequests?: DocumentRequestUpdateManyWithoutTaskNestedInput
   }
 
   export type TaskUncheckedUpdateInput = {
@@ -53749,6 +61430,7 @@ export namespace Prisma {
     customValues?: TaskCustomValueUncheckedUpdateManyWithoutTaskNestedInput
     emailLogs?: EmailLogUncheckedUpdateManyWithoutTaskNestedInput
     invoiceItems?: InvoiceItemUncheckedUpdateManyWithoutTaskNestedInput
+    documentRequests?: DocumentRequestUncheckedUpdateManyWithoutTaskNestedInput
   }
 
   export type TaskCreateManyInput = {
@@ -53964,6 +61646,7 @@ export namespace Prisma {
     startEmailSentAt?: Date | string | null
     assignees?: TaskOccurrenceAssigneeCreateNestedManyWithoutOccurrenceInput
     task: TaskCreateNestedOneWithoutOccurrencesInput
+    documentRequests?: DocumentRequestCreateNestedManyWithoutOccurrenceInput
     attachments?: TaskOccurrenceAttachmentCreateNestedManyWithoutOccurrenceInput
     emailLogs?: EmailLogCreateNestedManyWithoutOccurrenceInput
   }
@@ -53993,6 +61676,7 @@ export namespace Prisma {
     startEmailSent?: boolean
     startEmailSentAt?: Date | string | null
     assignees?: TaskOccurrenceAssigneeUncheckedCreateNestedManyWithoutOccurrenceInput
+    documentRequests?: DocumentRequestUncheckedCreateNestedManyWithoutOccurrenceInput
     attachments?: TaskOccurrenceAttachmentUncheckedCreateNestedManyWithoutOccurrenceInput
     emailLogs?: EmailLogUncheckedCreateNestedManyWithoutOccurrenceInput
   }
@@ -54022,6 +61706,7 @@ export namespace Prisma {
     startEmailSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     assignees?: TaskOccurrenceAssigneeUpdateManyWithoutOccurrenceNestedInput
     task?: TaskUpdateOneRequiredWithoutOccurrencesNestedInput
+    documentRequests?: DocumentRequestUpdateManyWithoutOccurrenceNestedInput
     attachments?: TaskOccurrenceAttachmentUpdateManyWithoutOccurrenceNestedInput
     emailLogs?: EmailLogUpdateManyWithoutOccurrenceNestedInput
   }
@@ -54051,6 +61736,7 @@ export namespace Prisma {
     startEmailSent?: BoolFieldUpdateOperationsInput | boolean
     startEmailSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     assignees?: TaskOccurrenceAssigneeUncheckedUpdateManyWithoutOccurrenceNestedInput
+    documentRequests?: DocumentRequestUncheckedUpdateManyWithoutOccurrenceNestedInput
     attachments?: TaskOccurrenceAttachmentUncheckedUpdateManyWithoutOccurrenceNestedInput
     emailLogs?: EmailLogUncheckedUpdateManyWithoutOccurrenceNestedInput
   }
@@ -56804,6 +64490,7 @@ export namespace Prisma {
     notes?: string | null
     createdAt?: Date | string
     client: ClientCreateNestedOneWithoutPortalDocumentsInput
+    documentRequests?: DocumentRequestCreateNestedManyWithoutDocumentInput
   }
 
   export type ClientDocumentUncheckedCreateInput = {
@@ -56818,6 +64505,7 @@ export namespace Prisma {
     category?: string | null
     notes?: string | null
     createdAt?: Date | string
+    documentRequests?: DocumentRequestUncheckedCreateNestedManyWithoutDocumentInput
   }
 
   export type ClientDocumentUpdateInput = {
@@ -56832,6 +64520,7 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     client?: ClientUpdateOneRequiredWithoutPortalDocumentsNestedInput
+    documentRequests?: DocumentRequestUpdateManyWithoutDocumentNestedInput
   }
 
   export type ClientDocumentUncheckedUpdateInput = {
@@ -56846,6 +64535,7 @@ export namespace Prisma {
     category?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    documentRequests?: DocumentRequestUncheckedUpdateManyWithoutDocumentNestedInput
   }
 
   export type ClientDocumentCreateManyInput = {
@@ -56972,6 +64662,704 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type DocumentRequestCreateInput = {
+    id?: string
+    title: string
+    description?: string | null
+    status?: $Enums.DocumentRequestStatus
+    requestedById?: string | null
+    assignedToId?: string | null
+    reviewNote?: string | null
+    dueDate?: Date | string | null
+    uploadedAt?: Date | string | null
+    reviewedAt?: Date | string | null
+    reviewedById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    client: ClientCreateNestedOneWithoutDocumentRequestsInput
+    task?: TaskCreateNestedOneWithoutDocumentRequestsInput
+    occurrence?: TaskOccurrenceCreateNestedOneWithoutDocumentRequestsInput
+    document?: ClientDocumentCreateNestedOneWithoutDocumentRequestsInput
+  }
+
+  export type DocumentRequestUncheckedCreateInput = {
+    id?: string
+    clientId: string
+    taskId?: string | null
+    occurrenceId?: string | null
+    title: string
+    description?: string | null
+    status?: $Enums.DocumentRequestStatus
+    requestedById?: string | null
+    assignedToId?: string | null
+    documentId?: string | null
+    reviewNote?: string | null
+    dueDate?: Date | string | null
+    uploadedAt?: Date | string | null
+    reviewedAt?: Date | string | null
+    reviewedById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DocumentRequestUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumDocumentRequestStatusFieldUpdateOperationsInput | $Enums.DocumentRequestStatus
+    requestedById?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNote?: NullableStringFieldUpdateOperationsInput | string | null
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    uploadedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    client?: ClientUpdateOneRequiredWithoutDocumentRequestsNestedInput
+    task?: TaskUpdateOneWithoutDocumentRequestsNestedInput
+    occurrence?: TaskOccurrenceUpdateOneWithoutDocumentRequestsNestedInput
+    document?: ClientDocumentUpdateOneWithoutDocumentRequestsNestedInput
+  }
+
+  export type DocumentRequestUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientId?: StringFieldUpdateOperationsInput | string
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    occurrenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumDocumentRequestStatusFieldUpdateOperationsInput | $Enums.DocumentRequestStatus
+    requestedById?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    documentId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNote?: NullableStringFieldUpdateOperationsInput | string | null
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    uploadedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DocumentRequestCreateManyInput = {
+    id?: string
+    clientId: string
+    taskId?: string | null
+    occurrenceId?: string | null
+    title: string
+    description?: string | null
+    status?: $Enums.DocumentRequestStatus
+    requestedById?: string | null
+    assignedToId?: string | null
+    documentId?: string | null
+    reviewNote?: string | null
+    dueDate?: Date | string | null
+    uploadedAt?: Date | string | null
+    reviewedAt?: Date | string | null
+    reviewedById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DocumentRequestUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumDocumentRequestStatusFieldUpdateOperationsInput | $Enums.DocumentRequestStatus
+    requestedById?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNote?: NullableStringFieldUpdateOperationsInput | string | null
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    uploadedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DocumentRequestUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientId?: StringFieldUpdateOperationsInput | string
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    occurrenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumDocumentRequestStatusFieldUpdateOperationsInput | $Enums.DocumentRequestStatus
+    requestedById?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    documentId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNote?: NullableStringFieldUpdateOperationsInput | string | null
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    uploadedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrgEmailConfigCreateInput = {
+    id?: string
+    addonEnabled?: boolean
+    isEnabled?: boolean
+    provider?: string
+    fromName: string
+    fromEmail: string
+    replyTo?: string | null
+    smtpHost: string
+    smtpPort?: number
+    smtpSecure?: boolean
+    smtpUser: string
+    smtpPassEncrypted: string
+    lastVerifiedAt?: Date | string | null
+    lastError?: string | null
+    imapEnabled?: boolean
+    imapHost?: string | null
+    imapPort?: number
+    imapSecure?: boolean
+    lastSyncedUid?: number
+    lastSyncedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type OrgEmailConfigUncheckedCreateInput = {
+    id?: string
+    addonEnabled?: boolean
+    isEnabled?: boolean
+    provider?: string
+    fromName: string
+    fromEmail: string
+    replyTo?: string | null
+    smtpHost: string
+    smtpPort?: number
+    smtpSecure?: boolean
+    smtpUser: string
+    smtpPassEncrypted: string
+    lastVerifiedAt?: Date | string | null
+    lastError?: string | null
+    imapEnabled?: boolean
+    imapHost?: string | null
+    imapPort?: number
+    imapSecure?: boolean
+    lastSyncedUid?: number
+    lastSyncedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type OrgEmailConfigUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    addonEnabled?: BoolFieldUpdateOperationsInput | boolean
+    isEnabled?: BoolFieldUpdateOperationsInput | boolean
+    provider?: StringFieldUpdateOperationsInput | string
+    fromName?: StringFieldUpdateOperationsInput | string
+    fromEmail?: StringFieldUpdateOperationsInput | string
+    replyTo?: NullableStringFieldUpdateOperationsInput | string | null
+    smtpHost?: StringFieldUpdateOperationsInput | string
+    smtpPort?: IntFieldUpdateOperationsInput | number
+    smtpSecure?: BoolFieldUpdateOperationsInput | boolean
+    smtpUser?: StringFieldUpdateOperationsInput | string
+    smtpPassEncrypted?: StringFieldUpdateOperationsInput | string
+    lastVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastError?: NullableStringFieldUpdateOperationsInput | string | null
+    imapEnabled?: BoolFieldUpdateOperationsInput | boolean
+    imapHost?: NullableStringFieldUpdateOperationsInput | string | null
+    imapPort?: IntFieldUpdateOperationsInput | number
+    imapSecure?: BoolFieldUpdateOperationsInput | boolean
+    lastSyncedUid?: IntFieldUpdateOperationsInput | number
+    lastSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrgEmailConfigUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    addonEnabled?: BoolFieldUpdateOperationsInput | boolean
+    isEnabled?: BoolFieldUpdateOperationsInput | boolean
+    provider?: StringFieldUpdateOperationsInput | string
+    fromName?: StringFieldUpdateOperationsInput | string
+    fromEmail?: StringFieldUpdateOperationsInput | string
+    replyTo?: NullableStringFieldUpdateOperationsInput | string | null
+    smtpHost?: StringFieldUpdateOperationsInput | string
+    smtpPort?: IntFieldUpdateOperationsInput | number
+    smtpSecure?: BoolFieldUpdateOperationsInput | boolean
+    smtpUser?: StringFieldUpdateOperationsInput | string
+    smtpPassEncrypted?: StringFieldUpdateOperationsInput | string
+    lastVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastError?: NullableStringFieldUpdateOperationsInput | string | null
+    imapEnabled?: BoolFieldUpdateOperationsInput | boolean
+    imapHost?: NullableStringFieldUpdateOperationsInput | string | null
+    imapPort?: IntFieldUpdateOperationsInput | number
+    imapSecure?: BoolFieldUpdateOperationsInput | boolean
+    lastSyncedUid?: IntFieldUpdateOperationsInput | number
+    lastSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrgEmailConfigCreateManyInput = {
+    id?: string
+    addonEnabled?: boolean
+    isEnabled?: boolean
+    provider?: string
+    fromName: string
+    fromEmail: string
+    replyTo?: string | null
+    smtpHost: string
+    smtpPort?: number
+    smtpSecure?: boolean
+    smtpUser: string
+    smtpPassEncrypted: string
+    lastVerifiedAt?: Date | string | null
+    lastError?: string | null
+    imapEnabled?: boolean
+    imapHost?: string | null
+    imapPort?: number
+    imapSecure?: boolean
+    lastSyncedUid?: number
+    lastSyncedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type OrgEmailConfigUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    addonEnabled?: BoolFieldUpdateOperationsInput | boolean
+    isEnabled?: BoolFieldUpdateOperationsInput | boolean
+    provider?: StringFieldUpdateOperationsInput | string
+    fromName?: StringFieldUpdateOperationsInput | string
+    fromEmail?: StringFieldUpdateOperationsInput | string
+    replyTo?: NullableStringFieldUpdateOperationsInput | string | null
+    smtpHost?: StringFieldUpdateOperationsInput | string
+    smtpPort?: IntFieldUpdateOperationsInput | number
+    smtpSecure?: BoolFieldUpdateOperationsInput | boolean
+    smtpUser?: StringFieldUpdateOperationsInput | string
+    smtpPassEncrypted?: StringFieldUpdateOperationsInput | string
+    lastVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastError?: NullableStringFieldUpdateOperationsInput | string | null
+    imapEnabled?: BoolFieldUpdateOperationsInput | boolean
+    imapHost?: NullableStringFieldUpdateOperationsInput | string | null
+    imapPort?: IntFieldUpdateOperationsInput | number
+    imapSecure?: BoolFieldUpdateOperationsInput | boolean
+    lastSyncedUid?: IntFieldUpdateOperationsInput | number
+    lastSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type OrgEmailConfigUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    addonEnabled?: BoolFieldUpdateOperationsInput | boolean
+    isEnabled?: BoolFieldUpdateOperationsInput | boolean
+    provider?: StringFieldUpdateOperationsInput | string
+    fromName?: StringFieldUpdateOperationsInput | string
+    fromEmail?: StringFieldUpdateOperationsInput | string
+    replyTo?: NullableStringFieldUpdateOperationsInput | string | null
+    smtpHost?: StringFieldUpdateOperationsInput | string
+    smtpPort?: IntFieldUpdateOperationsInput | number
+    smtpSecure?: BoolFieldUpdateOperationsInput | boolean
+    smtpUser?: StringFieldUpdateOperationsInput | string
+    smtpPassEncrypted?: StringFieldUpdateOperationsInput | string
+    lastVerifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastError?: NullableStringFieldUpdateOperationsInput | string | null
+    imapEnabled?: BoolFieldUpdateOperationsInput | boolean
+    imapHost?: NullableStringFieldUpdateOperationsInput | string | null
+    imapPort?: IntFieldUpdateOperationsInput | number
+    imapSecure?: BoolFieldUpdateOperationsInput | boolean
+    lastSyncedUid?: IntFieldUpdateOperationsInput | number
+    lastSyncedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InboxThreadCreateInput = {
+    id?: string
+    subject: string
+    normalizedSubject: string
+    participantEmail: string
+    participantName?: string | null
+    assignedToId?: string | null
+    status?: $Enums.InboxThreadStatus
+    isRead?: boolean
+    lastMessageAt?: Date | string
+    snippet?: string | null
+    taskId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    client?: ClientCreateNestedOneWithoutInboxThreadsInput
+    messages?: InboxMessageCreateNestedManyWithoutThreadInput
+  }
+
+  export type InboxThreadUncheckedCreateInput = {
+    id?: string
+    subject: string
+    normalizedSubject: string
+    clientId?: string | null
+    participantEmail: string
+    participantName?: string | null
+    assignedToId?: string | null
+    status?: $Enums.InboxThreadStatus
+    isRead?: boolean
+    lastMessageAt?: Date | string
+    snippet?: string | null
+    taskId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    messages?: InboxMessageUncheckedCreateNestedManyWithoutThreadInput
+  }
+
+  export type InboxThreadUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    normalizedSubject?: StringFieldUpdateOperationsInput | string
+    participantEmail?: StringFieldUpdateOperationsInput | string
+    participantName?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumInboxThreadStatusFieldUpdateOperationsInput | $Enums.InboxThreadStatus
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    lastMessageAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    snippet?: NullableStringFieldUpdateOperationsInput | string | null
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    client?: ClientUpdateOneWithoutInboxThreadsNestedInput
+    messages?: InboxMessageUpdateManyWithoutThreadNestedInput
+  }
+
+  export type InboxThreadUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    normalizedSubject?: StringFieldUpdateOperationsInput | string
+    clientId?: NullableStringFieldUpdateOperationsInput | string | null
+    participantEmail?: StringFieldUpdateOperationsInput | string
+    participantName?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumInboxThreadStatusFieldUpdateOperationsInput | $Enums.InboxThreadStatus
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    lastMessageAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    snippet?: NullableStringFieldUpdateOperationsInput | string | null
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    messages?: InboxMessageUncheckedUpdateManyWithoutThreadNestedInput
+  }
+
+  export type InboxThreadCreateManyInput = {
+    id?: string
+    subject: string
+    normalizedSubject: string
+    clientId?: string | null
+    participantEmail: string
+    participantName?: string | null
+    assignedToId?: string | null
+    status?: $Enums.InboxThreadStatus
+    isRead?: boolean
+    lastMessageAt?: Date | string
+    snippet?: string | null
+    taskId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type InboxThreadUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    normalizedSubject?: StringFieldUpdateOperationsInput | string
+    participantEmail?: StringFieldUpdateOperationsInput | string
+    participantName?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumInboxThreadStatusFieldUpdateOperationsInput | $Enums.InboxThreadStatus
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    lastMessageAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    snippet?: NullableStringFieldUpdateOperationsInput | string | null
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InboxThreadUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    normalizedSubject?: StringFieldUpdateOperationsInput | string
+    clientId?: NullableStringFieldUpdateOperationsInput | string | null
+    participantEmail?: StringFieldUpdateOperationsInput | string
+    participantName?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumInboxThreadStatusFieldUpdateOperationsInput | $Enums.InboxThreadStatus
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    lastMessageAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    snippet?: NullableStringFieldUpdateOperationsInput | string | null
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InboxMessageCreateInput = {
+    id?: string
+    direction: $Enums.InboxDirection
+    messageId?: string | null
+    inReplyTo?: string | null
+    imapUid?: number | null
+    fromEmail: string
+    fromName?: string | null
+    toEmail: string
+    ccEmails?: string | null
+    subject: string
+    textBody?: string | null
+    htmlBody?: string | null
+    attachments?: NullableJsonNullValueInput | InputJsonValue
+    sentByUserId?: string | null
+    sentAt?: Date | string
+    createdAt?: Date | string
+    thread: InboxThreadCreateNestedOneWithoutMessagesInput
+  }
+
+  export type InboxMessageUncheckedCreateInput = {
+    id?: string
+    threadId: string
+    direction: $Enums.InboxDirection
+    messageId?: string | null
+    inReplyTo?: string | null
+    imapUid?: number | null
+    fromEmail: string
+    fromName?: string | null
+    toEmail: string
+    ccEmails?: string | null
+    subject: string
+    textBody?: string | null
+    htmlBody?: string | null
+    attachments?: NullableJsonNullValueInput | InputJsonValue
+    sentByUserId?: string | null
+    sentAt?: Date | string
+    createdAt?: Date | string
+  }
+
+  export type InboxMessageUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    direction?: EnumInboxDirectionFieldUpdateOperationsInput | $Enums.InboxDirection
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+    inReplyTo?: NullableStringFieldUpdateOperationsInput | string | null
+    imapUid?: NullableIntFieldUpdateOperationsInput | number | null
+    fromEmail?: StringFieldUpdateOperationsInput | string
+    fromName?: NullableStringFieldUpdateOperationsInput | string | null
+    toEmail?: StringFieldUpdateOperationsInput | string
+    ccEmails?: NullableStringFieldUpdateOperationsInput | string | null
+    subject?: StringFieldUpdateOperationsInput | string
+    textBody?: NullableStringFieldUpdateOperationsInput | string | null
+    htmlBody?: NullableStringFieldUpdateOperationsInput | string | null
+    attachments?: NullableJsonNullValueInput | InputJsonValue
+    sentByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    thread?: InboxThreadUpdateOneRequiredWithoutMessagesNestedInput
+  }
+
+  export type InboxMessageUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    threadId?: StringFieldUpdateOperationsInput | string
+    direction?: EnumInboxDirectionFieldUpdateOperationsInput | $Enums.InboxDirection
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+    inReplyTo?: NullableStringFieldUpdateOperationsInput | string | null
+    imapUid?: NullableIntFieldUpdateOperationsInput | number | null
+    fromEmail?: StringFieldUpdateOperationsInput | string
+    fromName?: NullableStringFieldUpdateOperationsInput | string | null
+    toEmail?: StringFieldUpdateOperationsInput | string
+    ccEmails?: NullableStringFieldUpdateOperationsInput | string | null
+    subject?: StringFieldUpdateOperationsInput | string
+    textBody?: NullableStringFieldUpdateOperationsInput | string | null
+    htmlBody?: NullableStringFieldUpdateOperationsInput | string | null
+    attachments?: NullableJsonNullValueInput | InputJsonValue
+    sentByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InboxMessageCreateManyInput = {
+    id?: string
+    threadId: string
+    direction: $Enums.InboxDirection
+    messageId?: string | null
+    inReplyTo?: string | null
+    imapUid?: number | null
+    fromEmail: string
+    fromName?: string | null
+    toEmail: string
+    ccEmails?: string | null
+    subject: string
+    textBody?: string | null
+    htmlBody?: string | null
+    attachments?: NullableJsonNullValueInput | InputJsonValue
+    sentByUserId?: string | null
+    sentAt?: Date | string
+    createdAt?: Date | string
+  }
+
+  export type InboxMessageUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    direction?: EnumInboxDirectionFieldUpdateOperationsInput | $Enums.InboxDirection
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+    inReplyTo?: NullableStringFieldUpdateOperationsInput | string | null
+    imapUid?: NullableIntFieldUpdateOperationsInput | number | null
+    fromEmail?: StringFieldUpdateOperationsInput | string
+    fromName?: NullableStringFieldUpdateOperationsInput | string | null
+    toEmail?: StringFieldUpdateOperationsInput | string
+    ccEmails?: NullableStringFieldUpdateOperationsInput | string | null
+    subject?: StringFieldUpdateOperationsInput | string
+    textBody?: NullableStringFieldUpdateOperationsInput | string | null
+    htmlBody?: NullableStringFieldUpdateOperationsInput | string | null
+    attachments?: NullableJsonNullValueInput | InputJsonValue
+    sentByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InboxMessageUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    threadId?: StringFieldUpdateOperationsInput | string
+    direction?: EnumInboxDirectionFieldUpdateOperationsInput | $Enums.InboxDirection
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+    inReplyTo?: NullableStringFieldUpdateOperationsInput | string | null
+    imapUid?: NullableIntFieldUpdateOperationsInput | number | null
+    fromEmail?: StringFieldUpdateOperationsInput | string
+    fromName?: NullableStringFieldUpdateOperationsInput | string | null
+    toEmail?: StringFieldUpdateOperationsInput | string
+    ccEmails?: NullableStringFieldUpdateOperationsInput | string | null
+    subject?: StringFieldUpdateOperationsInput | string
+    textBody?: NullableStringFieldUpdateOperationsInput | string | null
+    htmlBody?: NullableStringFieldUpdateOperationsInput | string | null
+    attachments?: NullableJsonNullValueInput | InputJsonValue
+    sentByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AuditLogCreateInput = {
+    id?: string
+    actorId?: string | null
+    actorName?: string | null
+    actorEmail?: string | null
+    actorRole?: string | null
+    action: string
+    method: string
+    path: string
+    resourceType: string
+    resourceId?: string | null
+    statusCode: number
+    details?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: string | null
+    userAgent?: string | null
+    createdAt?: Date | string
+  }
+
+  export type AuditLogUncheckedCreateInput = {
+    id?: string
+    actorId?: string | null
+    actorName?: string | null
+    actorEmail?: string | null
+    actorRole?: string | null
+    action: string
+    method: string
+    path: string
+    resourceType: string
+    resourceId?: string | null
+    statusCode: number
+    details?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: string | null
+    userAgent?: string | null
+    createdAt?: Date | string
+  }
+
+  export type AuditLogUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    actorId?: NullableStringFieldUpdateOperationsInput | string | null
+    actorName?: NullableStringFieldUpdateOperationsInput | string | null
+    actorEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    actorRole?: NullableStringFieldUpdateOperationsInput | string | null
+    action?: StringFieldUpdateOperationsInput | string
+    method?: StringFieldUpdateOperationsInput | string
+    path?: StringFieldUpdateOperationsInput | string
+    resourceType?: StringFieldUpdateOperationsInput | string
+    resourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    statusCode?: IntFieldUpdateOperationsInput | number
+    details?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AuditLogUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    actorId?: NullableStringFieldUpdateOperationsInput | string | null
+    actorName?: NullableStringFieldUpdateOperationsInput | string | null
+    actorEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    actorRole?: NullableStringFieldUpdateOperationsInput | string | null
+    action?: StringFieldUpdateOperationsInput | string
+    method?: StringFieldUpdateOperationsInput | string
+    path?: StringFieldUpdateOperationsInput | string
+    resourceType?: StringFieldUpdateOperationsInput | string
+    resourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    statusCode?: IntFieldUpdateOperationsInput | number
+    details?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AuditLogCreateManyInput = {
+    id?: string
+    actorId?: string | null
+    actorName?: string | null
+    actorEmail?: string | null
+    actorRole?: string | null
+    action: string
+    method: string
+    path: string
+    resourceType: string
+    resourceId?: string | null
+    statusCode: number
+    details?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: string | null
+    userAgent?: string | null
+    createdAt?: Date | string
+  }
+
+  export type AuditLogUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    actorId?: NullableStringFieldUpdateOperationsInput | string | null
+    actorName?: NullableStringFieldUpdateOperationsInput | string | null
+    actorEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    actorRole?: NullableStringFieldUpdateOperationsInput | string | null
+    action?: StringFieldUpdateOperationsInput | string
+    method?: StringFieldUpdateOperationsInput | string
+    path?: StringFieldUpdateOperationsInput | string
+    resourceType?: StringFieldUpdateOperationsInput | string
+    resourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    statusCode?: IntFieldUpdateOperationsInput | number
+    details?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AuditLogUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    actorId?: NullableStringFieldUpdateOperationsInput | string | null
+    actorName?: NullableStringFieldUpdateOperationsInput | string | null
+    actorEmail?: NullableStringFieldUpdateOperationsInput | string | null
+    actorRole?: NullableStringFieldUpdateOperationsInput | string | null
+    action?: StringFieldUpdateOperationsInput | string
+    method?: StringFieldUpdateOperationsInput | string
+    path?: StringFieldUpdateOperationsInput | string
+    resourceType?: StringFieldUpdateOperationsInput | string
+    resourceId?: NullableStringFieldUpdateOperationsInput | string | null
+    statusCode?: IntFieldUpdateOperationsInput | number
+    details?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -57076,6 +65464,18 @@ export namespace Prisma {
     none?: ClientPortalAuditLogWhereInput
   }
 
+  export type DocumentRequestListRelationFilter = {
+    every?: DocumentRequestWhereInput
+    some?: DocumentRequestWhereInput
+    none?: DocumentRequestWhereInput
+  }
+
+  export type InboxThreadListRelationFilter = {
+    every?: InboxThreadWhereInput
+    some?: InboxThreadWhereInput
+    none?: InboxThreadWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -57098,6 +65498,14 @@ export namespace Prisma {
   }
 
   export type ClientPortalAuditLogOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type DocumentRequestOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type InboxThreadOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -59615,6 +68023,401 @@ export namespace Prisma {
     createdAt?: SortOrder
   }
 
+  export type EnumDocumentRequestStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.DocumentRequestStatus | EnumDocumentRequestStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.DocumentRequestStatus[] | ListEnumDocumentRequestStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.DocumentRequestStatus[] | ListEnumDocumentRequestStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumDocumentRequestStatusFilter<$PrismaModel> | $Enums.DocumentRequestStatus
+  }
+
+  export type ClientDocumentNullableScalarRelationFilter = {
+    is?: ClientDocumentWhereInput | null
+    isNot?: ClientDocumentWhereInput | null
+  }
+
+  export type DocumentRequestCountOrderByAggregateInput = {
+    id?: SortOrder
+    clientId?: SortOrder
+    taskId?: SortOrder
+    occurrenceId?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    status?: SortOrder
+    requestedById?: SortOrder
+    assignedToId?: SortOrder
+    documentId?: SortOrder
+    reviewNote?: SortOrder
+    dueDate?: SortOrder
+    uploadedAt?: SortOrder
+    reviewedAt?: SortOrder
+    reviewedById?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type DocumentRequestMaxOrderByAggregateInput = {
+    id?: SortOrder
+    clientId?: SortOrder
+    taskId?: SortOrder
+    occurrenceId?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    status?: SortOrder
+    requestedById?: SortOrder
+    assignedToId?: SortOrder
+    documentId?: SortOrder
+    reviewNote?: SortOrder
+    dueDate?: SortOrder
+    uploadedAt?: SortOrder
+    reviewedAt?: SortOrder
+    reviewedById?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type DocumentRequestMinOrderByAggregateInput = {
+    id?: SortOrder
+    clientId?: SortOrder
+    taskId?: SortOrder
+    occurrenceId?: SortOrder
+    title?: SortOrder
+    description?: SortOrder
+    status?: SortOrder
+    requestedById?: SortOrder
+    assignedToId?: SortOrder
+    documentId?: SortOrder
+    reviewNote?: SortOrder
+    dueDate?: SortOrder
+    uploadedAt?: SortOrder
+    reviewedAt?: SortOrder
+    reviewedById?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type EnumDocumentRequestStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.DocumentRequestStatus | EnumDocumentRequestStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.DocumentRequestStatus[] | ListEnumDocumentRequestStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.DocumentRequestStatus[] | ListEnumDocumentRequestStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumDocumentRequestStatusWithAggregatesFilter<$PrismaModel> | $Enums.DocumentRequestStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumDocumentRequestStatusFilter<$PrismaModel>
+    _max?: NestedEnumDocumentRequestStatusFilter<$PrismaModel>
+  }
+
+  export type OrgEmailConfigCountOrderByAggregateInput = {
+    id?: SortOrder
+    addonEnabled?: SortOrder
+    isEnabled?: SortOrder
+    provider?: SortOrder
+    fromName?: SortOrder
+    fromEmail?: SortOrder
+    replyTo?: SortOrder
+    smtpHost?: SortOrder
+    smtpPort?: SortOrder
+    smtpSecure?: SortOrder
+    smtpUser?: SortOrder
+    smtpPassEncrypted?: SortOrder
+    lastVerifiedAt?: SortOrder
+    lastError?: SortOrder
+    imapEnabled?: SortOrder
+    imapHost?: SortOrder
+    imapPort?: SortOrder
+    imapSecure?: SortOrder
+    lastSyncedUid?: SortOrder
+    lastSyncedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type OrgEmailConfigAvgOrderByAggregateInput = {
+    smtpPort?: SortOrder
+    imapPort?: SortOrder
+    lastSyncedUid?: SortOrder
+  }
+
+  export type OrgEmailConfigMaxOrderByAggregateInput = {
+    id?: SortOrder
+    addonEnabled?: SortOrder
+    isEnabled?: SortOrder
+    provider?: SortOrder
+    fromName?: SortOrder
+    fromEmail?: SortOrder
+    replyTo?: SortOrder
+    smtpHost?: SortOrder
+    smtpPort?: SortOrder
+    smtpSecure?: SortOrder
+    smtpUser?: SortOrder
+    smtpPassEncrypted?: SortOrder
+    lastVerifiedAt?: SortOrder
+    lastError?: SortOrder
+    imapEnabled?: SortOrder
+    imapHost?: SortOrder
+    imapPort?: SortOrder
+    imapSecure?: SortOrder
+    lastSyncedUid?: SortOrder
+    lastSyncedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type OrgEmailConfigMinOrderByAggregateInput = {
+    id?: SortOrder
+    addonEnabled?: SortOrder
+    isEnabled?: SortOrder
+    provider?: SortOrder
+    fromName?: SortOrder
+    fromEmail?: SortOrder
+    replyTo?: SortOrder
+    smtpHost?: SortOrder
+    smtpPort?: SortOrder
+    smtpSecure?: SortOrder
+    smtpUser?: SortOrder
+    smtpPassEncrypted?: SortOrder
+    lastVerifiedAt?: SortOrder
+    lastError?: SortOrder
+    imapEnabled?: SortOrder
+    imapHost?: SortOrder
+    imapPort?: SortOrder
+    imapSecure?: SortOrder
+    lastSyncedUid?: SortOrder
+    lastSyncedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type OrgEmailConfigSumOrderByAggregateInput = {
+    smtpPort?: SortOrder
+    imapPort?: SortOrder
+    lastSyncedUid?: SortOrder
+  }
+
+  export type EnumInboxThreadStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.InboxThreadStatus | EnumInboxThreadStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.InboxThreadStatus[] | ListEnumInboxThreadStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.InboxThreadStatus[] | ListEnumInboxThreadStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumInboxThreadStatusFilter<$PrismaModel> | $Enums.InboxThreadStatus
+  }
+
+  export type InboxMessageListRelationFilter = {
+    every?: InboxMessageWhereInput
+    some?: InboxMessageWhereInput
+    none?: InboxMessageWhereInput
+  }
+
+  export type InboxMessageOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type InboxThreadCountOrderByAggregateInput = {
+    id?: SortOrder
+    subject?: SortOrder
+    normalizedSubject?: SortOrder
+    clientId?: SortOrder
+    participantEmail?: SortOrder
+    participantName?: SortOrder
+    assignedToId?: SortOrder
+    status?: SortOrder
+    isRead?: SortOrder
+    lastMessageAt?: SortOrder
+    snippet?: SortOrder
+    taskId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type InboxThreadMaxOrderByAggregateInput = {
+    id?: SortOrder
+    subject?: SortOrder
+    normalizedSubject?: SortOrder
+    clientId?: SortOrder
+    participantEmail?: SortOrder
+    participantName?: SortOrder
+    assignedToId?: SortOrder
+    status?: SortOrder
+    isRead?: SortOrder
+    lastMessageAt?: SortOrder
+    snippet?: SortOrder
+    taskId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type InboxThreadMinOrderByAggregateInput = {
+    id?: SortOrder
+    subject?: SortOrder
+    normalizedSubject?: SortOrder
+    clientId?: SortOrder
+    participantEmail?: SortOrder
+    participantName?: SortOrder
+    assignedToId?: SortOrder
+    status?: SortOrder
+    isRead?: SortOrder
+    lastMessageAt?: SortOrder
+    snippet?: SortOrder
+    taskId?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type EnumInboxThreadStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.InboxThreadStatus | EnumInboxThreadStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.InboxThreadStatus[] | ListEnumInboxThreadStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.InboxThreadStatus[] | ListEnumInboxThreadStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumInboxThreadStatusWithAggregatesFilter<$PrismaModel> | $Enums.InboxThreadStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumInboxThreadStatusFilter<$PrismaModel>
+    _max?: NestedEnumInboxThreadStatusFilter<$PrismaModel>
+  }
+
+  export type EnumInboxDirectionFilter<$PrismaModel = never> = {
+    equals?: $Enums.InboxDirection | EnumInboxDirectionFieldRefInput<$PrismaModel>
+    in?: $Enums.InboxDirection[] | ListEnumInboxDirectionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.InboxDirection[] | ListEnumInboxDirectionFieldRefInput<$PrismaModel>
+    not?: NestedEnumInboxDirectionFilter<$PrismaModel> | $Enums.InboxDirection
+  }
+
+  export type InboxThreadScalarRelationFilter = {
+    is?: InboxThreadWhereInput
+    isNot?: InboxThreadWhereInput
+  }
+
+  export type InboxMessageCountOrderByAggregateInput = {
+    id?: SortOrder
+    threadId?: SortOrder
+    direction?: SortOrder
+    messageId?: SortOrder
+    inReplyTo?: SortOrder
+    imapUid?: SortOrder
+    fromEmail?: SortOrder
+    fromName?: SortOrder
+    toEmail?: SortOrder
+    ccEmails?: SortOrder
+    subject?: SortOrder
+    textBody?: SortOrder
+    htmlBody?: SortOrder
+    attachments?: SortOrder
+    sentByUserId?: SortOrder
+    sentAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type InboxMessageAvgOrderByAggregateInput = {
+    imapUid?: SortOrder
+  }
+
+  export type InboxMessageMaxOrderByAggregateInput = {
+    id?: SortOrder
+    threadId?: SortOrder
+    direction?: SortOrder
+    messageId?: SortOrder
+    inReplyTo?: SortOrder
+    imapUid?: SortOrder
+    fromEmail?: SortOrder
+    fromName?: SortOrder
+    toEmail?: SortOrder
+    ccEmails?: SortOrder
+    subject?: SortOrder
+    textBody?: SortOrder
+    htmlBody?: SortOrder
+    sentByUserId?: SortOrder
+    sentAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type InboxMessageMinOrderByAggregateInput = {
+    id?: SortOrder
+    threadId?: SortOrder
+    direction?: SortOrder
+    messageId?: SortOrder
+    inReplyTo?: SortOrder
+    imapUid?: SortOrder
+    fromEmail?: SortOrder
+    fromName?: SortOrder
+    toEmail?: SortOrder
+    ccEmails?: SortOrder
+    subject?: SortOrder
+    textBody?: SortOrder
+    htmlBody?: SortOrder
+    sentByUserId?: SortOrder
+    sentAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type InboxMessageSumOrderByAggregateInput = {
+    imapUid?: SortOrder
+  }
+
+  export type EnumInboxDirectionWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.InboxDirection | EnumInboxDirectionFieldRefInput<$PrismaModel>
+    in?: $Enums.InboxDirection[] | ListEnumInboxDirectionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.InboxDirection[] | ListEnumInboxDirectionFieldRefInput<$PrismaModel>
+    not?: NestedEnumInboxDirectionWithAggregatesFilter<$PrismaModel> | $Enums.InboxDirection
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumInboxDirectionFilter<$PrismaModel>
+    _max?: NestedEnumInboxDirectionFilter<$PrismaModel>
+  }
+
+  export type AuditLogCountOrderByAggregateInput = {
+    id?: SortOrder
+    actorId?: SortOrder
+    actorName?: SortOrder
+    actorEmail?: SortOrder
+    actorRole?: SortOrder
+    action?: SortOrder
+    method?: SortOrder
+    path?: SortOrder
+    resourceType?: SortOrder
+    resourceId?: SortOrder
+    statusCode?: SortOrder
+    details?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AuditLogAvgOrderByAggregateInput = {
+    statusCode?: SortOrder
+  }
+
+  export type AuditLogMaxOrderByAggregateInput = {
+    id?: SortOrder
+    actorId?: SortOrder
+    actorName?: SortOrder
+    actorEmail?: SortOrder
+    actorRole?: SortOrder
+    action?: SortOrder
+    method?: SortOrder
+    path?: SortOrder
+    resourceType?: SortOrder
+    resourceId?: SortOrder
+    statusCode?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AuditLogMinOrderByAggregateInput = {
+    id?: SortOrder
+    actorId?: SortOrder
+    actorName?: SortOrder
+    actorEmail?: SortOrder
+    actorRole?: SortOrder
+    action?: SortOrder
+    method?: SortOrder
+    path?: SortOrder
+    resourceType?: SortOrder
+    resourceId?: SortOrder
+    statusCode?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AuditLogSumOrderByAggregateInput = {
+    statusCode?: SortOrder
+  }
+
   export type ClientGroupCreateNestedOneWithoutMembersInput = {
     create?: XOR<ClientGroupCreateWithoutMembersInput, ClientGroupUncheckedCreateWithoutMembersInput>
     connectOrCreate?: ClientGroupCreateOrConnectWithoutMembersInput
@@ -59656,6 +68459,20 @@ export namespace Prisma {
     connect?: ClientPortalAuditLogWhereUniqueInput | ClientPortalAuditLogWhereUniqueInput[]
   }
 
+  export type DocumentRequestCreateNestedManyWithoutClientInput = {
+    create?: XOR<DocumentRequestCreateWithoutClientInput, DocumentRequestUncheckedCreateWithoutClientInput> | DocumentRequestCreateWithoutClientInput[] | DocumentRequestUncheckedCreateWithoutClientInput[]
+    connectOrCreate?: DocumentRequestCreateOrConnectWithoutClientInput | DocumentRequestCreateOrConnectWithoutClientInput[]
+    createMany?: DocumentRequestCreateManyClientInputEnvelope
+    connect?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+  }
+
+  export type InboxThreadCreateNestedManyWithoutClientInput = {
+    create?: XOR<InboxThreadCreateWithoutClientInput, InboxThreadUncheckedCreateWithoutClientInput> | InboxThreadCreateWithoutClientInput[] | InboxThreadUncheckedCreateWithoutClientInput[]
+    connectOrCreate?: InboxThreadCreateOrConnectWithoutClientInput | InboxThreadCreateOrConnectWithoutClientInput[]
+    createMany?: InboxThreadCreateManyClientInputEnvelope
+    connect?: InboxThreadWhereUniqueInput | InboxThreadWhereUniqueInput[]
+  }
+
   export type ClientGroupUncheckedCreateNestedManyWithoutPrimaryClientInput = {
     create?: XOR<ClientGroupCreateWithoutPrimaryClientInput, ClientGroupUncheckedCreateWithoutPrimaryClientInput> | ClientGroupCreateWithoutPrimaryClientInput[] | ClientGroupUncheckedCreateWithoutPrimaryClientInput[]
     connectOrCreate?: ClientGroupCreateOrConnectWithoutPrimaryClientInput | ClientGroupCreateOrConnectWithoutPrimaryClientInput[]
@@ -59689,6 +68506,20 @@ export namespace Prisma {
     connectOrCreate?: ClientPortalAuditLogCreateOrConnectWithoutClientInput | ClientPortalAuditLogCreateOrConnectWithoutClientInput[]
     createMany?: ClientPortalAuditLogCreateManyClientInputEnvelope
     connect?: ClientPortalAuditLogWhereUniqueInput | ClientPortalAuditLogWhereUniqueInput[]
+  }
+
+  export type DocumentRequestUncheckedCreateNestedManyWithoutClientInput = {
+    create?: XOR<DocumentRequestCreateWithoutClientInput, DocumentRequestUncheckedCreateWithoutClientInput> | DocumentRequestCreateWithoutClientInput[] | DocumentRequestUncheckedCreateWithoutClientInput[]
+    connectOrCreate?: DocumentRequestCreateOrConnectWithoutClientInput | DocumentRequestCreateOrConnectWithoutClientInput[]
+    createMany?: DocumentRequestCreateManyClientInputEnvelope
+    connect?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+  }
+
+  export type InboxThreadUncheckedCreateNestedManyWithoutClientInput = {
+    create?: XOR<InboxThreadCreateWithoutClientInput, InboxThreadUncheckedCreateWithoutClientInput> | InboxThreadCreateWithoutClientInput[] | InboxThreadUncheckedCreateWithoutClientInput[]
+    connectOrCreate?: InboxThreadCreateOrConnectWithoutClientInput | InboxThreadCreateOrConnectWithoutClientInput[]
+    createMany?: InboxThreadCreateManyClientInputEnvelope
+    connect?: InboxThreadWhereUniqueInput | InboxThreadWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -59799,6 +68630,34 @@ export namespace Prisma {
     deleteMany?: ClientPortalAuditLogScalarWhereInput | ClientPortalAuditLogScalarWhereInput[]
   }
 
+  export type DocumentRequestUpdateManyWithoutClientNestedInput = {
+    create?: XOR<DocumentRequestCreateWithoutClientInput, DocumentRequestUncheckedCreateWithoutClientInput> | DocumentRequestCreateWithoutClientInput[] | DocumentRequestUncheckedCreateWithoutClientInput[]
+    connectOrCreate?: DocumentRequestCreateOrConnectWithoutClientInput | DocumentRequestCreateOrConnectWithoutClientInput[]
+    upsert?: DocumentRequestUpsertWithWhereUniqueWithoutClientInput | DocumentRequestUpsertWithWhereUniqueWithoutClientInput[]
+    createMany?: DocumentRequestCreateManyClientInputEnvelope
+    set?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+    disconnect?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+    delete?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+    connect?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+    update?: DocumentRequestUpdateWithWhereUniqueWithoutClientInput | DocumentRequestUpdateWithWhereUniqueWithoutClientInput[]
+    updateMany?: DocumentRequestUpdateManyWithWhereWithoutClientInput | DocumentRequestUpdateManyWithWhereWithoutClientInput[]
+    deleteMany?: DocumentRequestScalarWhereInput | DocumentRequestScalarWhereInput[]
+  }
+
+  export type InboxThreadUpdateManyWithoutClientNestedInput = {
+    create?: XOR<InboxThreadCreateWithoutClientInput, InboxThreadUncheckedCreateWithoutClientInput> | InboxThreadCreateWithoutClientInput[] | InboxThreadUncheckedCreateWithoutClientInput[]
+    connectOrCreate?: InboxThreadCreateOrConnectWithoutClientInput | InboxThreadCreateOrConnectWithoutClientInput[]
+    upsert?: InboxThreadUpsertWithWhereUniqueWithoutClientInput | InboxThreadUpsertWithWhereUniqueWithoutClientInput[]
+    createMany?: InboxThreadCreateManyClientInputEnvelope
+    set?: InboxThreadWhereUniqueInput | InboxThreadWhereUniqueInput[]
+    disconnect?: InboxThreadWhereUniqueInput | InboxThreadWhereUniqueInput[]
+    delete?: InboxThreadWhereUniqueInput | InboxThreadWhereUniqueInput[]
+    connect?: InboxThreadWhereUniqueInput | InboxThreadWhereUniqueInput[]
+    update?: InboxThreadUpdateWithWhereUniqueWithoutClientInput | InboxThreadUpdateWithWhereUniqueWithoutClientInput[]
+    updateMany?: InboxThreadUpdateManyWithWhereWithoutClientInput | InboxThreadUpdateManyWithWhereWithoutClientInput[]
+    deleteMany?: InboxThreadScalarWhereInput | InboxThreadScalarWhereInput[]
+  }
+
   export type ClientGroupUncheckedUpdateManyWithoutPrimaryClientNestedInput = {
     create?: XOR<ClientGroupCreateWithoutPrimaryClientInput, ClientGroupUncheckedCreateWithoutPrimaryClientInput> | ClientGroupCreateWithoutPrimaryClientInput[] | ClientGroupUncheckedCreateWithoutPrimaryClientInput[]
     connectOrCreate?: ClientGroupCreateOrConnectWithoutPrimaryClientInput | ClientGroupCreateOrConnectWithoutPrimaryClientInput[]
@@ -59867,6 +68726,34 @@ export namespace Prisma {
     update?: ClientPortalAuditLogUpdateWithWhereUniqueWithoutClientInput | ClientPortalAuditLogUpdateWithWhereUniqueWithoutClientInput[]
     updateMany?: ClientPortalAuditLogUpdateManyWithWhereWithoutClientInput | ClientPortalAuditLogUpdateManyWithWhereWithoutClientInput[]
     deleteMany?: ClientPortalAuditLogScalarWhereInput | ClientPortalAuditLogScalarWhereInput[]
+  }
+
+  export type DocumentRequestUncheckedUpdateManyWithoutClientNestedInput = {
+    create?: XOR<DocumentRequestCreateWithoutClientInput, DocumentRequestUncheckedCreateWithoutClientInput> | DocumentRequestCreateWithoutClientInput[] | DocumentRequestUncheckedCreateWithoutClientInput[]
+    connectOrCreate?: DocumentRequestCreateOrConnectWithoutClientInput | DocumentRequestCreateOrConnectWithoutClientInput[]
+    upsert?: DocumentRequestUpsertWithWhereUniqueWithoutClientInput | DocumentRequestUpsertWithWhereUniqueWithoutClientInput[]
+    createMany?: DocumentRequestCreateManyClientInputEnvelope
+    set?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+    disconnect?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+    delete?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+    connect?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+    update?: DocumentRequestUpdateWithWhereUniqueWithoutClientInput | DocumentRequestUpdateWithWhereUniqueWithoutClientInput[]
+    updateMany?: DocumentRequestUpdateManyWithWhereWithoutClientInput | DocumentRequestUpdateManyWithWhereWithoutClientInput[]
+    deleteMany?: DocumentRequestScalarWhereInput | DocumentRequestScalarWhereInput[]
+  }
+
+  export type InboxThreadUncheckedUpdateManyWithoutClientNestedInput = {
+    create?: XOR<InboxThreadCreateWithoutClientInput, InboxThreadUncheckedCreateWithoutClientInput> | InboxThreadCreateWithoutClientInput[] | InboxThreadUncheckedCreateWithoutClientInput[]
+    connectOrCreate?: InboxThreadCreateOrConnectWithoutClientInput | InboxThreadCreateOrConnectWithoutClientInput[]
+    upsert?: InboxThreadUpsertWithWhereUniqueWithoutClientInput | InboxThreadUpsertWithWhereUniqueWithoutClientInput[]
+    createMany?: InboxThreadCreateManyClientInputEnvelope
+    set?: InboxThreadWhereUniqueInput | InboxThreadWhereUniqueInput[]
+    disconnect?: InboxThreadWhereUniqueInput | InboxThreadWhereUniqueInput[]
+    delete?: InboxThreadWhereUniqueInput | InboxThreadWhereUniqueInput[]
+    connect?: InboxThreadWhereUniqueInput | InboxThreadWhereUniqueInput[]
+    update?: InboxThreadUpdateWithWhereUniqueWithoutClientInput | InboxThreadUpdateWithWhereUniqueWithoutClientInput[]
+    updateMany?: InboxThreadUpdateManyWithWhereWithoutClientInput | InboxThreadUpdateManyWithWhereWithoutClientInput[]
+    deleteMany?: InboxThreadScalarWhereInput | InboxThreadScalarWhereInput[]
   }
 
   export type ProjectHeadCreateNestedManyWithoutProjectInput = {
@@ -60022,6 +68909,13 @@ export namespace Prisma {
     connect?: InvoiceItemWhereUniqueInput | InvoiceItemWhereUniqueInput[]
   }
 
+  export type DocumentRequestCreateNestedManyWithoutTaskInput = {
+    create?: XOR<DocumentRequestCreateWithoutTaskInput, DocumentRequestUncheckedCreateWithoutTaskInput> | DocumentRequestCreateWithoutTaskInput[] | DocumentRequestUncheckedCreateWithoutTaskInput[]
+    connectOrCreate?: DocumentRequestCreateOrConnectWithoutTaskInput | DocumentRequestCreateOrConnectWithoutTaskInput[]
+    createMany?: DocumentRequestCreateManyTaskInputEnvelope
+    connect?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+  }
+
   export type TaskAssigneeUncheckedCreateNestedManyWithoutTaskInput = {
     create?: XOR<TaskAssigneeCreateWithoutTaskInput, TaskAssigneeUncheckedCreateWithoutTaskInput> | TaskAssigneeCreateWithoutTaskInput[] | TaskAssigneeUncheckedCreateWithoutTaskInput[]
     connectOrCreate?: TaskAssigneeCreateOrConnectWithoutTaskInput | TaskAssigneeCreateOrConnectWithoutTaskInput[]
@@ -60069,6 +68963,13 @@ export namespace Prisma {
     connectOrCreate?: InvoiceItemCreateOrConnectWithoutTaskInput | InvoiceItemCreateOrConnectWithoutTaskInput[]
     createMany?: InvoiceItemCreateManyTaskInputEnvelope
     connect?: InvoiceItemWhereUniqueInput | InvoiceItemWhereUniqueInput[]
+  }
+
+  export type DocumentRequestUncheckedCreateNestedManyWithoutTaskInput = {
+    create?: XOR<DocumentRequestCreateWithoutTaskInput, DocumentRequestUncheckedCreateWithoutTaskInput> | DocumentRequestCreateWithoutTaskInput[] | DocumentRequestUncheckedCreateWithoutTaskInput[]
+    connectOrCreate?: DocumentRequestCreateOrConnectWithoutTaskInput | DocumentRequestCreateOrConnectWithoutTaskInput[]
+    createMany?: DocumentRequestCreateManyTaskInputEnvelope
+    connect?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
   }
 
   export type IntFieldUpdateOperationsInput = {
@@ -60195,6 +69096,20 @@ export namespace Prisma {
     deleteMany?: InvoiceItemScalarWhereInput | InvoiceItemScalarWhereInput[]
   }
 
+  export type DocumentRequestUpdateManyWithoutTaskNestedInput = {
+    create?: XOR<DocumentRequestCreateWithoutTaskInput, DocumentRequestUncheckedCreateWithoutTaskInput> | DocumentRequestCreateWithoutTaskInput[] | DocumentRequestUncheckedCreateWithoutTaskInput[]
+    connectOrCreate?: DocumentRequestCreateOrConnectWithoutTaskInput | DocumentRequestCreateOrConnectWithoutTaskInput[]
+    upsert?: DocumentRequestUpsertWithWhereUniqueWithoutTaskInput | DocumentRequestUpsertWithWhereUniqueWithoutTaskInput[]
+    createMany?: DocumentRequestCreateManyTaskInputEnvelope
+    set?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+    disconnect?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+    delete?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+    connect?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+    update?: DocumentRequestUpdateWithWhereUniqueWithoutTaskInput | DocumentRequestUpdateWithWhereUniqueWithoutTaskInput[]
+    updateMany?: DocumentRequestUpdateManyWithWhereWithoutTaskInput | DocumentRequestUpdateManyWithWhereWithoutTaskInput[]
+    deleteMany?: DocumentRequestScalarWhereInput | DocumentRequestScalarWhereInput[]
+  }
+
   export type TaskAssigneeUncheckedUpdateManyWithoutTaskNestedInput = {
     create?: XOR<TaskAssigneeCreateWithoutTaskInput, TaskAssigneeUncheckedCreateWithoutTaskInput> | TaskAssigneeCreateWithoutTaskInput[] | TaskAssigneeUncheckedCreateWithoutTaskInput[]
     connectOrCreate?: TaskAssigneeCreateOrConnectWithoutTaskInput | TaskAssigneeCreateOrConnectWithoutTaskInput[]
@@ -60293,6 +69208,20 @@ export namespace Prisma {
     deleteMany?: InvoiceItemScalarWhereInput | InvoiceItemScalarWhereInput[]
   }
 
+  export type DocumentRequestUncheckedUpdateManyWithoutTaskNestedInput = {
+    create?: XOR<DocumentRequestCreateWithoutTaskInput, DocumentRequestUncheckedCreateWithoutTaskInput> | DocumentRequestCreateWithoutTaskInput[] | DocumentRequestUncheckedCreateWithoutTaskInput[]
+    connectOrCreate?: DocumentRequestCreateOrConnectWithoutTaskInput | DocumentRequestCreateOrConnectWithoutTaskInput[]
+    upsert?: DocumentRequestUpsertWithWhereUniqueWithoutTaskInput | DocumentRequestUpsertWithWhereUniqueWithoutTaskInput[]
+    createMany?: DocumentRequestCreateManyTaskInputEnvelope
+    set?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+    disconnect?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+    delete?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+    connect?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+    update?: DocumentRequestUpdateWithWhereUniqueWithoutTaskInput | DocumentRequestUpdateWithWhereUniqueWithoutTaskInput[]
+    updateMany?: DocumentRequestUpdateManyWithWhereWithoutTaskInput | DocumentRequestUpdateManyWithWhereWithoutTaskInput[]
+    deleteMany?: DocumentRequestScalarWhereInput | DocumentRequestScalarWhereInput[]
+  }
+
   export type TaskCustomFieldCreateoptionsInput = {
     set: string[]
   }
@@ -60385,6 +69314,13 @@ export namespace Prisma {
     connect?: TaskWhereUniqueInput
   }
 
+  export type DocumentRequestCreateNestedManyWithoutOccurrenceInput = {
+    create?: XOR<DocumentRequestCreateWithoutOccurrenceInput, DocumentRequestUncheckedCreateWithoutOccurrenceInput> | DocumentRequestCreateWithoutOccurrenceInput[] | DocumentRequestUncheckedCreateWithoutOccurrenceInput[]
+    connectOrCreate?: DocumentRequestCreateOrConnectWithoutOccurrenceInput | DocumentRequestCreateOrConnectWithoutOccurrenceInput[]
+    createMany?: DocumentRequestCreateManyOccurrenceInputEnvelope
+    connect?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+  }
+
   export type TaskOccurrenceAttachmentCreateNestedManyWithoutOccurrenceInput = {
     create?: XOR<TaskOccurrenceAttachmentCreateWithoutOccurrenceInput, TaskOccurrenceAttachmentUncheckedCreateWithoutOccurrenceInput> | TaskOccurrenceAttachmentCreateWithoutOccurrenceInput[] | TaskOccurrenceAttachmentUncheckedCreateWithoutOccurrenceInput[]
     connectOrCreate?: TaskOccurrenceAttachmentCreateOrConnectWithoutOccurrenceInput | TaskOccurrenceAttachmentCreateOrConnectWithoutOccurrenceInput[]
@@ -60404,6 +69340,13 @@ export namespace Prisma {
     connectOrCreate?: TaskOccurrenceAssigneeCreateOrConnectWithoutOccurrenceInput | TaskOccurrenceAssigneeCreateOrConnectWithoutOccurrenceInput[]
     createMany?: TaskOccurrenceAssigneeCreateManyOccurrenceInputEnvelope
     connect?: TaskOccurrenceAssigneeWhereUniqueInput | TaskOccurrenceAssigneeWhereUniqueInput[]
+  }
+
+  export type DocumentRequestUncheckedCreateNestedManyWithoutOccurrenceInput = {
+    create?: XOR<DocumentRequestCreateWithoutOccurrenceInput, DocumentRequestUncheckedCreateWithoutOccurrenceInput> | DocumentRequestCreateWithoutOccurrenceInput[] | DocumentRequestUncheckedCreateWithoutOccurrenceInput[]
+    connectOrCreate?: DocumentRequestCreateOrConnectWithoutOccurrenceInput | DocumentRequestCreateOrConnectWithoutOccurrenceInput[]
+    createMany?: DocumentRequestCreateManyOccurrenceInputEnvelope
+    connect?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
   }
 
   export type TaskOccurrenceAttachmentUncheckedCreateNestedManyWithoutOccurrenceInput = {
@@ -60440,6 +69383,20 @@ export namespace Prisma {
     upsert?: TaskUpsertWithoutOccurrencesInput
     connect?: TaskWhereUniqueInput
     update?: XOR<XOR<TaskUpdateToOneWithWhereWithoutOccurrencesInput, TaskUpdateWithoutOccurrencesInput>, TaskUncheckedUpdateWithoutOccurrencesInput>
+  }
+
+  export type DocumentRequestUpdateManyWithoutOccurrenceNestedInput = {
+    create?: XOR<DocumentRequestCreateWithoutOccurrenceInput, DocumentRequestUncheckedCreateWithoutOccurrenceInput> | DocumentRequestCreateWithoutOccurrenceInput[] | DocumentRequestUncheckedCreateWithoutOccurrenceInput[]
+    connectOrCreate?: DocumentRequestCreateOrConnectWithoutOccurrenceInput | DocumentRequestCreateOrConnectWithoutOccurrenceInput[]
+    upsert?: DocumentRequestUpsertWithWhereUniqueWithoutOccurrenceInput | DocumentRequestUpsertWithWhereUniqueWithoutOccurrenceInput[]
+    createMany?: DocumentRequestCreateManyOccurrenceInputEnvelope
+    set?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+    disconnect?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+    delete?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+    connect?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+    update?: DocumentRequestUpdateWithWhereUniqueWithoutOccurrenceInput | DocumentRequestUpdateWithWhereUniqueWithoutOccurrenceInput[]
+    updateMany?: DocumentRequestUpdateManyWithWhereWithoutOccurrenceInput | DocumentRequestUpdateManyWithWhereWithoutOccurrenceInput[]
+    deleteMany?: DocumentRequestScalarWhereInput | DocumentRequestScalarWhereInput[]
   }
 
   export type TaskOccurrenceAttachmentUpdateManyWithoutOccurrenceNestedInput = {
@@ -60482,6 +69439,20 @@ export namespace Prisma {
     update?: TaskOccurrenceAssigneeUpdateWithWhereUniqueWithoutOccurrenceInput | TaskOccurrenceAssigneeUpdateWithWhereUniqueWithoutOccurrenceInput[]
     updateMany?: TaskOccurrenceAssigneeUpdateManyWithWhereWithoutOccurrenceInput | TaskOccurrenceAssigneeUpdateManyWithWhereWithoutOccurrenceInput[]
     deleteMany?: TaskOccurrenceAssigneeScalarWhereInput | TaskOccurrenceAssigneeScalarWhereInput[]
+  }
+
+  export type DocumentRequestUncheckedUpdateManyWithoutOccurrenceNestedInput = {
+    create?: XOR<DocumentRequestCreateWithoutOccurrenceInput, DocumentRequestUncheckedCreateWithoutOccurrenceInput> | DocumentRequestCreateWithoutOccurrenceInput[] | DocumentRequestUncheckedCreateWithoutOccurrenceInput[]
+    connectOrCreate?: DocumentRequestCreateOrConnectWithoutOccurrenceInput | DocumentRequestCreateOrConnectWithoutOccurrenceInput[]
+    upsert?: DocumentRequestUpsertWithWhereUniqueWithoutOccurrenceInput | DocumentRequestUpsertWithWhereUniqueWithoutOccurrenceInput[]
+    createMany?: DocumentRequestCreateManyOccurrenceInputEnvelope
+    set?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+    disconnect?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+    delete?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+    connect?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+    update?: DocumentRequestUpdateWithWhereUniqueWithoutOccurrenceInput | DocumentRequestUpdateWithWhereUniqueWithoutOccurrenceInput[]
+    updateMany?: DocumentRequestUpdateManyWithWhereWithoutOccurrenceInput | DocumentRequestUpdateManyWithWhereWithoutOccurrenceInput[]
+    deleteMany?: DocumentRequestScalarWhereInput | DocumentRequestScalarWhereInput[]
   }
 
   export type TaskOccurrenceAttachmentUncheckedUpdateManyWithoutOccurrenceNestedInput = {
@@ -61593,12 +70564,54 @@ export namespace Prisma {
     connect?: ClientWhereUniqueInput
   }
 
+  export type DocumentRequestCreateNestedManyWithoutDocumentInput = {
+    create?: XOR<DocumentRequestCreateWithoutDocumentInput, DocumentRequestUncheckedCreateWithoutDocumentInput> | DocumentRequestCreateWithoutDocumentInput[] | DocumentRequestUncheckedCreateWithoutDocumentInput[]
+    connectOrCreate?: DocumentRequestCreateOrConnectWithoutDocumentInput | DocumentRequestCreateOrConnectWithoutDocumentInput[]
+    createMany?: DocumentRequestCreateManyDocumentInputEnvelope
+    connect?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+  }
+
+  export type DocumentRequestUncheckedCreateNestedManyWithoutDocumentInput = {
+    create?: XOR<DocumentRequestCreateWithoutDocumentInput, DocumentRequestUncheckedCreateWithoutDocumentInput> | DocumentRequestCreateWithoutDocumentInput[] | DocumentRequestUncheckedCreateWithoutDocumentInput[]
+    connectOrCreate?: DocumentRequestCreateOrConnectWithoutDocumentInput | DocumentRequestCreateOrConnectWithoutDocumentInput[]
+    createMany?: DocumentRequestCreateManyDocumentInputEnvelope
+    connect?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+  }
+
   export type ClientUpdateOneRequiredWithoutPortalDocumentsNestedInput = {
     create?: XOR<ClientCreateWithoutPortalDocumentsInput, ClientUncheckedCreateWithoutPortalDocumentsInput>
     connectOrCreate?: ClientCreateOrConnectWithoutPortalDocumentsInput
     upsert?: ClientUpsertWithoutPortalDocumentsInput
     connect?: ClientWhereUniqueInput
     update?: XOR<XOR<ClientUpdateToOneWithWhereWithoutPortalDocumentsInput, ClientUpdateWithoutPortalDocumentsInput>, ClientUncheckedUpdateWithoutPortalDocumentsInput>
+  }
+
+  export type DocumentRequestUpdateManyWithoutDocumentNestedInput = {
+    create?: XOR<DocumentRequestCreateWithoutDocumentInput, DocumentRequestUncheckedCreateWithoutDocumentInput> | DocumentRequestCreateWithoutDocumentInput[] | DocumentRequestUncheckedCreateWithoutDocumentInput[]
+    connectOrCreate?: DocumentRequestCreateOrConnectWithoutDocumentInput | DocumentRequestCreateOrConnectWithoutDocumentInput[]
+    upsert?: DocumentRequestUpsertWithWhereUniqueWithoutDocumentInput | DocumentRequestUpsertWithWhereUniqueWithoutDocumentInput[]
+    createMany?: DocumentRequestCreateManyDocumentInputEnvelope
+    set?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+    disconnect?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+    delete?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+    connect?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+    update?: DocumentRequestUpdateWithWhereUniqueWithoutDocumentInput | DocumentRequestUpdateWithWhereUniqueWithoutDocumentInput[]
+    updateMany?: DocumentRequestUpdateManyWithWhereWithoutDocumentInput | DocumentRequestUpdateManyWithWhereWithoutDocumentInput[]
+    deleteMany?: DocumentRequestScalarWhereInput | DocumentRequestScalarWhereInput[]
+  }
+
+  export type DocumentRequestUncheckedUpdateManyWithoutDocumentNestedInput = {
+    create?: XOR<DocumentRequestCreateWithoutDocumentInput, DocumentRequestUncheckedCreateWithoutDocumentInput> | DocumentRequestCreateWithoutDocumentInput[] | DocumentRequestUncheckedCreateWithoutDocumentInput[]
+    connectOrCreate?: DocumentRequestCreateOrConnectWithoutDocumentInput | DocumentRequestCreateOrConnectWithoutDocumentInput[]
+    upsert?: DocumentRequestUpsertWithWhereUniqueWithoutDocumentInput | DocumentRequestUpsertWithWhereUniqueWithoutDocumentInput[]
+    createMany?: DocumentRequestCreateManyDocumentInputEnvelope
+    set?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+    disconnect?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+    delete?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+    connect?: DocumentRequestWhereUniqueInput | DocumentRequestWhereUniqueInput[]
+    update?: DocumentRequestUpdateWithWhereUniqueWithoutDocumentInput | DocumentRequestUpdateWithWhereUniqueWithoutDocumentInput[]
+    updateMany?: DocumentRequestUpdateManyWithWhereWithoutDocumentInput | DocumentRequestUpdateManyWithWhereWithoutDocumentInput[]
+    deleteMany?: DocumentRequestScalarWhereInput | DocumentRequestScalarWhereInput[]
   }
 
   export type ClientCreateNestedOneWithoutPortalAuditLogsInput = {
@@ -61613,6 +70626,152 @@ export namespace Prisma {
     upsert?: ClientUpsertWithoutPortalAuditLogsInput
     connect?: ClientWhereUniqueInput
     update?: XOR<XOR<ClientUpdateToOneWithWhereWithoutPortalAuditLogsInput, ClientUpdateWithoutPortalAuditLogsInput>, ClientUncheckedUpdateWithoutPortalAuditLogsInput>
+  }
+
+  export type ClientCreateNestedOneWithoutDocumentRequestsInput = {
+    create?: XOR<ClientCreateWithoutDocumentRequestsInput, ClientUncheckedCreateWithoutDocumentRequestsInput>
+    connectOrCreate?: ClientCreateOrConnectWithoutDocumentRequestsInput
+    connect?: ClientWhereUniqueInput
+  }
+
+  export type TaskCreateNestedOneWithoutDocumentRequestsInput = {
+    create?: XOR<TaskCreateWithoutDocumentRequestsInput, TaskUncheckedCreateWithoutDocumentRequestsInput>
+    connectOrCreate?: TaskCreateOrConnectWithoutDocumentRequestsInput
+    connect?: TaskWhereUniqueInput
+  }
+
+  export type TaskOccurrenceCreateNestedOneWithoutDocumentRequestsInput = {
+    create?: XOR<TaskOccurrenceCreateWithoutDocumentRequestsInput, TaskOccurrenceUncheckedCreateWithoutDocumentRequestsInput>
+    connectOrCreate?: TaskOccurrenceCreateOrConnectWithoutDocumentRequestsInput
+    connect?: TaskOccurrenceWhereUniqueInput
+  }
+
+  export type ClientDocumentCreateNestedOneWithoutDocumentRequestsInput = {
+    create?: XOR<ClientDocumentCreateWithoutDocumentRequestsInput, ClientDocumentUncheckedCreateWithoutDocumentRequestsInput>
+    connectOrCreate?: ClientDocumentCreateOrConnectWithoutDocumentRequestsInput
+    connect?: ClientDocumentWhereUniqueInput
+  }
+
+  export type EnumDocumentRequestStatusFieldUpdateOperationsInput = {
+    set?: $Enums.DocumentRequestStatus
+  }
+
+  export type ClientUpdateOneRequiredWithoutDocumentRequestsNestedInput = {
+    create?: XOR<ClientCreateWithoutDocumentRequestsInput, ClientUncheckedCreateWithoutDocumentRequestsInput>
+    connectOrCreate?: ClientCreateOrConnectWithoutDocumentRequestsInput
+    upsert?: ClientUpsertWithoutDocumentRequestsInput
+    connect?: ClientWhereUniqueInput
+    update?: XOR<XOR<ClientUpdateToOneWithWhereWithoutDocumentRequestsInput, ClientUpdateWithoutDocumentRequestsInput>, ClientUncheckedUpdateWithoutDocumentRequestsInput>
+  }
+
+  export type TaskUpdateOneWithoutDocumentRequestsNestedInput = {
+    create?: XOR<TaskCreateWithoutDocumentRequestsInput, TaskUncheckedCreateWithoutDocumentRequestsInput>
+    connectOrCreate?: TaskCreateOrConnectWithoutDocumentRequestsInput
+    upsert?: TaskUpsertWithoutDocumentRequestsInput
+    disconnect?: TaskWhereInput | boolean
+    delete?: TaskWhereInput | boolean
+    connect?: TaskWhereUniqueInput
+    update?: XOR<XOR<TaskUpdateToOneWithWhereWithoutDocumentRequestsInput, TaskUpdateWithoutDocumentRequestsInput>, TaskUncheckedUpdateWithoutDocumentRequestsInput>
+  }
+
+  export type TaskOccurrenceUpdateOneWithoutDocumentRequestsNestedInput = {
+    create?: XOR<TaskOccurrenceCreateWithoutDocumentRequestsInput, TaskOccurrenceUncheckedCreateWithoutDocumentRequestsInput>
+    connectOrCreate?: TaskOccurrenceCreateOrConnectWithoutDocumentRequestsInput
+    upsert?: TaskOccurrenceUpsertWithoutDocumentRequestsInput
+    disconnect?: TaskOccurrenceWhereInput | boolean
+    delete?: TaskOccurrenceWhereInput | boolean
+    connect?: TaskOccurrenceWhereUniqueInput
+    update?: XOR<XOR<TaskOccurrenceUpdateToOneWithWhereWithoutDocumentRequestsInput, TaskOccurrenceUpdateWithoutDocumentRequestsInput>, TaskOccurrenceUncheckedUpdateWithoutDocumentRequestsInput>
+  }
+
+  export type ClientDocumentUpdateOneWithoutDocumentRequestsNestedInput = {
+    create?: XOR<ClientDocumentCreateWithoutDocumentRequestsInput, ClientDocumentUncheckedCreateWithoutDocumentRequestsInput>
+    connectOrCreate?: ClientDocumentCreateOrConnectWithoutDocumentRequestsInput
+    upsert?: ClientDocumentUpsertWithoutDocumentRequestsInput
+    disconnect?: ClientDocumentWhereInput | boolean
+    delete?: ClientDocumentWhereInput | boolean
+    connect?: ClientDocumentWhereUniqueInput
+    update?: XOR<XOR<ClientDocumentUpdateToOneWithWhereWithoutDocumentRequestsInput, ClientDocumentUpdateWithoutDocumentRequestsInput>, ClientDocumentUncheckedUpdateWithoutDocumentRequestsInput>
+  }
+
+  export type ClientCreateNestedOneWithoutInboxThreadsInput = {
+    create?: XOR<ClientCreateWithoutInboxThreadsInput, ClientUncheckedCreateWithoutInboxThreadsInput>
+    connectOrCreate?: ClientCreateOrConnectWithoutInboxThreadsInput
+    connect?: ClientWhereUniqueInput
+  }
+
+  export type InboxMessageCreateNestedManyWithoutThreadInput = {
+    create?: XOR<InboxMessageCreateWithoutThreadInput, InboxMessageUncheckedCreateWithoutThreadInput> | InboxMessageCreateWithoutThreadInput[] | InboxMessageUncheckedCreateWithoutThreadInput[]
+    connectOrCreate?: InboxMessageCreateOrConnectWithoutThreadInput | InboxMessageCreateOrConnectWithoutThreadInput[]
+    createMany?: InboxMessageCreateManyThreadInputEnvelope
+    connect?: InboxMessageWhereUniqueInput | InboxMessageWhereUniqueInput[]
+  }
+
+  export type InboxMessageUncheckedCreateNestedManyWithoutThreadInput = {
+    create?: XOR<InboxMessageCreateWithoutThreadInput, InboxMessageUncheckedCreateWithoutThreadInput> | InboxMessageCreateWithoutThreadInput[] | InboxMessageUncheckedCreateWithoutThreadInput[]
+    connectOrCreate?: InboxMessageCreateOrConnectWithoutThreadInput | InboxMessageCreateOrConnectWithoutThreadInput[]
+    createMany?: InboxMessageCreateManyThreadInputEnvelope
+    connect?: InboxMessageWhereUniqueInput | InboxMessageWhereUniqueInput[]
+  }
+
+  export type EnumInboxThreadStatusFieldUpdateOperationsInput = {
+    set?: $Enums.InboxThreadStatus
+  }
+
+  export type ClientUpdateOneWithoutInboxThreadsNestedInput = {
+    create?: XOR<ClientCreateWithoutInboxThreadsInput, ClientUncheckedCreateWithoutInboxThreadsInput>
+    connectOrCreate?: ClientCreateOrConnectWithoutInboxThreadsInput
+    upsert?: ClientUpsertWithoutInboxThreadsInput
+    disconnect?: ClientWhereInput | boolean
+    delete?: ClientWhereInput | boolean
+    connect?: ClientWhereUniqueInput
+    update?: XOR<XOR<ClientUpdateToOneWithWhereWithoutInboxThreadsInput, ClientUpdateWithoutInboxThreadsInput>, ClientUncheckedUpdateWithoutInboxThreadsInput>
+  }
+
+  export type InboxMessageUpdateManyWithoutThreadNestedInput = {
+    create?: XOR<InboxMessageCreateWithoutThreadInput, InboxMessageUncheckedCreateWithoutThreadInput> | InboxMessageCreateWithoutThreadInput[] | InboxMessageUncheckedCreateWithoutThreadInput[]
+    connectOrCreate?: InboxMessageCreateOrConnectWithoutThreadInput | InboxMessageCreateOrConnectWithoutThreadInput[]
+    upsert?: InboxMessageUpsertWithWhereUniqueWithoutThreadInput | InboxMessageUpsertWithWhereUniqueWithoutThreadInput[]
+    createMany?: InboxMessageCreateManyThreadInputEnvelope
+    set?: InboxMessageWhereUniqueInput | InboxMessageWhereUniqueInput[]
+    disconnect?: InboxMessageWhereUniqueInput | InboxMessageWhereUniqueInput[]
+    delete?: InboxMessageWhereUniqueInput | InboxMessageWhereUniqueInput[]
+    connect?: InboxMessageWhereUniqueInput | InboxMessageWhereUniqueInput[]
+    update?: InboxMessageUpdateWithWhereUniqueWithoutThreadInput | InboxMessageUpdateWithWhereUniqueWithoutThreadInput[]
+    updateMany?: InboxMessageUpdateManyWithWhereWithoutThreadInput | InboxMessageUpdateManyWithWhereWithoutThreadInput[]
+    deleteMany?: InboxMessageScalarWhereInput | InboxMessageScalarWhereInput[]
+  }
+
+  export type InboxMessageUncheckedUpdateManyWithoutThreadNestedInput = {
+    create?: XOR<InboxMessageCreateWithoutThreadInput, InboxMessageUncheckedCreateWithoutThreadInput> | InboxMessageCreateWithoutThreadInput[] | InboxMessageUncheckedCreateWithoutThreadInput[]
+    connectOrCreate?: InboxMessageCreateOrConnectWithoutThreadInput | InboxMessageCreateOrConnectWithoutThreadInput[]
+    upsert?: InboxMessageUpsertWithWhereUniqueWithoutThreadInput | InboxMessageUpsertWithWhereUniqueWithoutThreadInput[]
+    createMany?: InboxMessageCreateManyThreadInputEnvelope
+    set?: InboxMessageWhereUniqueInput | InboxMessageWhereUniqueInput[]
+    disconnect?: InboxMessageWhereUniqueInput | InboxMessageWhereUniqueInput[]
+    delete?: InboxMessageWhereUniqueInput | InboxMessageWhereUniqueInput[]
+    connect?: InboxMessageWhereUniqueInput | InboxMessageWhereUniqueInput[]
+    update?: InboxMessageUpdateWithWhereUniqueWithoutThreadInput | InboxMessageUpdateWithWhereUniqueWithoutThreadInput[]
+    updateMany?: InboxMessageUpdateManyWithWhereWithoutThreadInput | InboxMessageUpdateManyWithWhereWithoutThreadInput[]
+    deleteMany?: InboxMessageScalarWhereInput | InboxMessageScalarWhereInput[]
+  }
+
+  export type InboxThreadCreateNestedOneWithoutMessagesInput = {
+    create?: XOR<InboxThreadCreateWithoutMessagesInput, InboxThreadUncheckedCreateWithoutMessagesInput>
+    connectOrCreate?: InboxThreadCreateOrConnectWithoutMessagesInput
+    connect?: InboxThreadWhereUniqueInput
+  }
+
+  export type EnumInboxDirectionFieldUpdateOperationsInput = {
+    set?: $Enums.InboxDirection
+  }
+
+  export type InboxThreadUpdateOneRequiredWithoutMessagesNestedInput = {
+    create?: XOR<InboxThreadCreateWithoutMessagesInput, InboxThreadUncheckedCreateWithoutMessagesInput>
+    connectOrCreate?: InboxThreadCreateOrConnectWithoutMessagesInput
+    upsert?: InboxThreadUpsertWithoutMessagesInput
+    connect?: InboxThreadWhereUniqueInput
+    update?: XOR<XOR<InboxThreadUpdateToOneWithWhereWithoutMessagesInput, InboxThreadUpdateWithoutMessagesInput>, InboxThreadUncheckedUpdateWithoutMessagesInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -62157,6 +71316,57 @@ export namespace Prisma {
     _max?: NestedEnumInvoicePaymentMethodFilter<$PrismaModel>
   }
 
+  export type NestedEnumDocumentRequestStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.DocumentRequestStatus | EnumDocumentRequestStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.DocumentRequestStatus[] | ListEnumDocumentRequestStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.DocumentRequestStatus[] | ListEnumDocumentRequestStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumDocumentRequestStatusFilter<$PrismaModel> | $Enums.DocumentRequestStatus
+  }
+
+  export type NestedEnumDocumentRequestStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.DocumentRequestStatus | EnumDocumentRequestStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.DocumentRequestStatus[] | ListEnumDocumentRequestStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.DocumentRequestStatus[] | ListEnumDocumentRequestStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumDocumentRequestStatusWithAggregatesFilter<$PrismaModel> | $Enums.DocumentRequestStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumDocumentRequestStatusFilter<$PrismaModel>
+    _max?: NestedEnumDocumentRequestStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumInboxThreadStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.InboxThreadStatus | EnumInboxThreadStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.InboxThreadStatus[] | ListEnumInboxThreadStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.InboxThreadStatus[] | ListEnumInboxThreadStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumInboxThreadStatusFilter<$PrismaModel> | $Enums.InboxThreadStatus
+  }
+
+  export type NestedEnumInboxThreadStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.InboxThreadStatus | EnumInboxThreadStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.InboxThreadStatus[] | ListEnumInboxThreadStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.InboxThreadStatus[] | ListEnumInboxThreadStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumInboxThreadStatusWithAggregatesFilter<$PrismaModel> | $Enums.InboxThreadStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumInboxThreadStatusFilter<$PrismaModel>
+    _max?: NestedEnumInboxThreadStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumInboxDirectionFilter<$PrismaModel = never> = {
+    equals?: $Enums.InboxDirection | EnumInboxDirectionFieldRefInput<$PrismaModel>
+    in?: $Enums.InboxDirection[] | ListEnumInboxDirectionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.InboxDirection[] | ListEnumInboxDirectionFieldRefInput<$PrismaModel>
+    not?: NestedEnumInboxDirectionFilter<$PrismaModel> | $Enums.InboxDirection
+  }
+
+  export type NestedEnumInboxDirectionWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.InboxDirection | EnumInboxDirectionFieldRefInput<$PrismaModel>
+    in?: $Enums.InboxDirection[] | ListEnumInboxDirectionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.InboxDirection[] | ListEnumInboxDirectionFieldRefInput<$PrismaModel>
+    not?: NestedEnumInboxDirectionWithAggregatesFilter<$PrismaModel> | $Enums.InboxDirection
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumInboxDirectionFilter<$PrismaModel>
+    _max?: NestedEnumInboxDirectionFilter<$PrismaModel>
+  }
+
   export type ClientGroupCreateWithoutMembersInput = {
     id?: string
     name: string
@@ -62379,6 +71589,7 @@ export namespace Prisma {
     category?: string | null
     notes?: string | null
     createdAt?: Date | string
+    documentRequests?: DocumentRequestCreateNestedManyWithoutDocumentInput
   }
 
   export type ClientDocumentUncheckedCreateWithoutClientInput = {
@@ -62392,6 +71603,7 @@ export namespace Prisma {
     category?: string | null
     notes?: string | null
     createdAt?: Date | string
+    documentRequests?: DocumentRequestUncheckedCreateNestedManyWithoutDocumentInput
   }
 
   export type ClientDocumentCreateOrConnectWithoutClientInput = {
@@ -62433,6 +71645,98 @@ export namespace Prisma {
 
   export type ClientPortalAuditLogCreateManyClientInputEnvelope = {
     data: ClientPortalAuditLogCreateManyClientInput | ClientPortalAuditLogCreateManyClientInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type DocumentRequestCreateWithoutClientInput = {
+    id?: string
+    title: string
+    description?: string | null
+    status?: $Enums.DocumentRequestStatus
+    requestedById?: string | null
+    assignedToId?: string | null
+    reviewNote?: string | null
+    dueDate?: Date | string | null
+    uploadedAt?: Date | string | null
+    reviewedAt?: Date | string | null
+    reviewedById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    task?: TaskCreateNestedOneWithoutDocumentRequestsInput
+    occurrence?: TaskOccurrenceCreateNestedOneWithoutDocumentRequestsInput
+    document?: ClientDocumentCreateNestedOneWithoutDocumentRequestsInput
+  }
+
+  export type DocumentRequestUncheckedCreateWithoutClientInput = {
+    id?: string
+    taskId?: string | null
+    occurrenceId?: string | null
+    title: string
+    description?: string | null
+    status?: $Enums.DocumentRequestStatus
+    requestedById?: string | null
+    assignedToId?: string | null
+    documentId?: string | null
+    reviewNote?: string | null
+    dueDate?: Date | string | null
+    uploadedAt?: Date | string | null
+    reviewedAt?: Date | string | null
+    reviewedById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DocumentRequestCreateOrConnectWithoutClientInput = {
+    where: DocumentRequestWhereUniqueInput
+    create: XOR<DocumentRequestCreateWithoutClientInput, DocumentRequestUncheckedCreateWithoutClientInput>
+  }
+
+  export type DocumentRequestCreateManyClientInputEnvelope = {
+    data: DocumentRequestCreateManyClientInput | DocumentRequestCreateManyClientInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type InboxThreadCreateWithoutClientInput = {
+    id?: string
+    subject: string
+    normalizedSubject: string
+    participantEmail: string
+    participantName?: string | null
+    assignedToId?: string | null
+    status?: $Enums.InboxThreadStatus
+    isRead?: boolean
+    lastMessageAt?: Date | string
+    snippet?: string | null
+    taskId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    messages?: InboxMessageCreateNestedManyWithoutThreadInput
+  }
+
+  export type InboxThreadUncheckedCreateWithoutClientInput = {
+    id?: string
+    subject: string
+    normalizedSubject: string
+    participantEmail: string
+    participantName?: string | null
+    assignedToId?: string | null
+    status?: $Enums.InboxThreadStatus
+    isRead?: boolean
+    lastMessageAt?: Date | string
+    snippet?: string | null
+    taskId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    messages?: InboxMessageUncheckedCreateNestedManyWithoutThreadInput
+  }
+
+  export type InboxThreadCreateOrConnectWithoutClientInput = {
+    where: InboxThreadWhereUniqueInput
+    create: XOR<InboxThreadCreateWithoutClientInput, InboxThreadUncheckedCreateWithoutClientInput>
+  }
+
+  export type InboxThreadCreateManyClientInputEnvelope = {
+    data: InboxThreadCreateManyClientInput | InboxThreadCreateManyClientInput[]
     skipDuplicates?: boolean
   }
 
@@ -62671,6 +71975,81 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"ClientPortalAuditLog"> | Date | string
   }
 
+  export type DocumentRequestUpsertWithWhereUniqueWithoutClientInput = {
+    where: DocumentRequestWhereUniqueInput
+    update: XOR<DocumentRequestUpdateWithoutClientInput, DocumentRequestUncheckedUpdateWithoutClientInput>
+    create: XOR<DocumentRequestCreateWithoutClientInput, DocumentRequestUncheckedCreateWithoutClientInput>
+  }
+
+  export type DocumentRequestUpdateWithWhereUniqueWithoutClientInput = {
+    where: DocumentRequestWhereUniqueInput
+    data: XOR<DocumentRequestUpdateWithoutClientInput, DocumentRequestUncheckedUpdateWithoutClientInput>
+  }
+
+  export type DocumentRequestUpdateManyWithWhereWithoutClientInput = {
+    where: DocumentRequestScalarWhereInput
+    data: XOR<DocumentRequestUpdateManyMutationInput, DocumentRequestUncheckedUpdateManyWithoutClientInput>
+  }
+
+  export type DocumentRequestScalarWhereInput = {
+    AND?: DocumentRequestScalarWhereInput | DocumentRequestScalarWhereInput[]
+    OR?: DocumentRequestScalarWhereInput[]
+    NOT?: DocumentRequestScalarWhereInput | DocumentRequestScalarWhereInput[]
+    id?: StringFilter<"DocumentRequest"> | string
+    clientId?: StringFilter<"DocumentRequest"> | string
+    taskId?: StringNullableFilter<"DocumentRequest"> | string | null
+    occurrenceId?: StringNullableFilter<"DocumentRequest"> | string | null
+    title?: StringFilter<"DocumentRequest"> | string
+    description?: StringNullableFilter<"DocumentRequest"> | string | null
+    status?: EnumDocumentRequestStatusFilter<"DocumentRequest"> | $Enums.DocumentRequestStatus
+    requestedById?: StringNullableFilter<"DocumentRequest"> | string | null
+    assignedToId?: StringNullableFilter<"DocumentRequest"> | string | null
+    documentId?: StringNullableFilter<"DocumentRequest"> | string | null
+    reviewNote?: StringNullableFilter<"DocumentRequest"> | string | null
+    dueDate?: DateTimeNullableFilter<"DocumentRequest"> | Date | string | null
+    uploadedAt?: DateTimeNullableFilter<"DocumentRequest"> | Date | string | null
+    reviewedAt?: DateTimeNullableFilter<"DocumentRequest"> | Date | string | null
+    reviewedById?: StringNullableFilter<"DocumentRequest"> | string | null
+    createdAt?: DateTimeFilter<"DocumentRequest"> | Date | string
+    updatedAt?: DateTimeFilter<"DocumentRequest"> | Date | string
+  }
+
+  export type InboxThreadUpsertWithWhereUniqueWithoutClientInput = {
+    where: InboxThreadWhereUniqueInput
+    update: XOR<InboxThreadUpdateWithoutClientInput, InboxThreadUncheckedUpdateWithoutClientInput>
+    create: XOR<InboxThreadCreateWithoutClientInput, InboxThreadUncheckedCreateWithoutClientInput>
+  }
+
+  export type InboxThreadUpdateWithWhereUniqueWithoutClientInput = {
+    where: InboxThreadWhereUniqueInput
+    data: XOR<InboxThreadUpdateWithoutClientInput, InboxThreadUncheckedUpdateWithoutClientInput>
+  }
+
+  export type InboxThreadUpdateManyWithWhereWithoutClientInput = {
+    where: InboxThreadScalarWhereInput
+    data: XOR<InboxThreadUpdateManyMutationInput, InboxThreadUncheckedUpdateManyWithoutClientInput>
+  }
+
+  export type InboxThreadScalarWhereInput = {
+    AND?: InboxThreadScalarWhereInput | InboxThreadScalarWhereInput[]
+    OR?: InboxThreadScalarWhereInput[]
+    NOT?: InboxThreadScalarWhereInput | InboxThreadScalarWhereInput[]
+    id?: StringFilter<"InboxThread"> | string
+    subject?: StringFilter<"InboxThread"> | string
+    normalizedSubject?: StringFilter<"InboxThread"> | string
+    clientId?: StringNullableFilter<"InboxThread"> | string | null
+    participantEmail?: StringFilter<"InboxThread"> | string
+    participantName?: StringNullableFilter<"InboxThread"> | string | null
+    assignedToId?: StringNullableFilter<"InboxThread"> | string | null
+    status?: EnumInboxThreadStatusFilter<"InboxThread"> | $Enums.InboxThreadStatus
+    isRead?: BoolFilter<"InboxThread"> | boolean
+    lastMessageAt?: DateTimeFilter<"InboxThread"> | Date | string
+    snippet?: StringNullableFilter<"InboxThread"> | string | null
+    taskId?: StringNullableFilter<"InboxThread"> | string | null
+    createdAt?: DateTimeFilter<"InboxThread"> | Date | string
+    updatedAt?: DateTimeFilter<"InboxThread"> | Date | string
+  }
+
   export type ProjectHeadCreateWithoutProjectInput = {
     id?: string
     userId: string
@@ -62720,6 +72099,7 @@ export namespace Prisma {
     customValues?: TaskCustomValueCreateNestedManyWithoutTaskInput
     emailLogs?: EmailLogCreateNestedManyWithoutTaskInput
     invoiceItems?: InvoiceItemCreateNestedManyWithoutTaskInput
+    documentRequests?: DocumentRequestCreateNestedManyWithoutTaskInput
   }
 
   export type TaskUncheckedCreateWithoutProjectInput = {
@@ -62751,6 +72131,7 @@ export namespace Prisma {
     customValues?: TaskCustomValueUncheckedCreateNestedManyWithoutTaskInput
     emailLogs?: EmailLogUncheckedCreateNestedManyWithoutTaskInput
     invoiceItems?: InvoiceItemUncheckedCreateNestedManyWithoutTaskInput
+    documentRequests?: DocumentRequestUncheckedCreateNestedManyWithoutTaskInput
   }
 
   export type TaskCreateOrConnectWithoutProjectInput = {
@@ -62932,6 +72313,7 @@ export namespace Prisma {
     startEmailSent?: boolean
     startEmailSentAt?: Date | string | null
     assignees?: TaskOccurrenceAssigneeCreateNestedManyWithoutOccurrenceInput
+    documentRequests?: DocumentRequestCreateNestedManyWithoutOccurrenceInput
     attachments?: TaskOccurrenceAttachmentCreateNestedManyWithoutOccurrenceInput
     emailLogs?: EmailLogCreateNestedManyWithoutOccurrenceInput
   }
@@ -62960,6 +72342,7 @@ export namespace Prisma {
     startEmailSent?: boolean
     startEmailSentAt?: Date | string | null
     assignees?: TaskOccurrenceAssigneeUncheckedCreateNestedManyWithoutOccurrenceInput
+    documentRequests?: DocumentRequestUncheckedCreateNestedManyWithoutOccurrenceInput
     attachments?: TaskOccurrenceAttachmentUncheckedCreateNestedManyWithoutOccurrenceInput
     emailLogs?: EmailLogUncheckedCreateNestedManyWithoutOccurrenceInput
   }
@@ -63154,6 +72537,54 @@ export namespace Prisma {
 
   export type InvoiceItemCreateManyTaskInputEnvelope = {
     data: InvoiceItemCreateManyTaskInput | InvoiceItemCreateManyTaskInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type DocumentRequestCreateWithoutTaskInput = {
+    id?: string
+    title: string
+    description?: string | null
+    status?: $Enums.DocumentRequestStatus
+    requestedById?: string | null
+    assignedToId?: string | null
+    reviewNote?: string | null
+    dueDate?: Date | string | null
+    uploadedAt?: Date | string | null
+    reviewedAt?: Date | string | null
+    reviewedById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    client: ClientCreateNestedOneWithoutDocumentRequestsInput
+    occurrence?: TaskOccurrenceCreateNestedOneWithoutDocumentRequestsInput
+    document?: ClientDocumentCreateNestedOneWithoutDocumentRequestsInput
+  }
+
+  export type DocumentRequestUncheckedCreateWithoutTaskInput = {
+    id?: string
+    clientId: string
+    occurrenceId?: string | null
+    title: string
+    description?: string | null
+    status?: $Enums.DocumentRequestStatus
+    requestedById?: string | null
+    assignedToId?: string | null
+    documentId?: string | null
+    reviewNote?: string | null
+    dueDate?: Date | string | null
+    uploadedAt?: Date | string | null
+    reviewedAt?: Date | string | null
+    reviewedById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DocumentRequestCreateOrConnectWithoutTaskInput = {
+    where: DocumentRequestWhereUniqueInput
+    create: XOR<DocumentRequestCreateWithoutTaskInput, DocumentRequestUncheckedCreateWithoutTaskInput>
+  }
+
+  export type DocumentRequestCreateManyTaskInputEnvelope = {
+    data: DocumentRequestCreateManyTaskInput | DocumentRequestCreateManyTaskInput[]
     skipDuplicates?: boolean
   }
 
@@ -63390,6 +72821,22 @@ export namespace Prisma {
     data: XOR<InvoiceItemUpdateManyMutationInput, InvoiceItemUncheckedUpdateManyWithoutTaskInput>
   }
 
+  export type DocumentRequestUpsertWithWhereUniqueWithoutTaskInput = {
+    where: DocumentRequestWhereUniqueInput
+    update: XOR<DocumentRequestUpdateWithoutTaskInput, DocumentRequestUncheckedUpdateWithoutTaskInput>
+    create: XOR<DocumentRequestCreateWithoutTaskInput, DocumentRequestUncheckedCreateWithoutTaskInput>
+  }
+
+  export type DocumentRequestUpdateWithWhereUniqueWithoutTaskInput = {
+    where: DocumentRequestWhereUniqueInput
+    data: XOR<DocumentRequestUpdateWithoutTaskInput, DocumentRequestUncheckedUpdateWithoutTaskInput>
+  }
+
+  export type DocumentRequestUpdateManyWithWhereWithoutTaskInput = {
+    where: DocumentRequestScalarWhereInput
+    data: XOR<DocumentRequestUpdateManyMutationInput, DocumentRequestUncheckedUpdateManyWithoutTaskInput>
+  }
+
   export type TaskCustomValueCreateWithoutFieldInput = {
     id?: string
     value: string
@@ -63457,6 +72904,7 @@ export namespace Prisma {
     attachments?: TaskAttachmentCreateNestedManyWithoutTaskInput
     emailLogs?: EmailLogCreateNestedManyWithoutTaskInput
     invoiceItems?: InvoiceItemCreateNestedManyWithoutTaskInput
+    documentRequests?: DocumentRequestCreateNestedManyWithoutTaskInput
   }
 
   export type TaskUncheckedCreateWithoutCustomValuesInput = {
@@ -63488,6 +72936,7 @@ export namespace Prisma {
     attachments?: TaskAttachmentUncheckedCreateNestedManyWithoutTaskInput
     emailLogs?: EmailLogUncheckedCreateNestedManyWithoutTaskInput
     invoiceItems?: InvoiceItemUncheckedCreateNestedManyWithoutTaskInput
+    documentRequests?: DocumentRequestUncheckedCreateNestedManyWithoutTaskInput
   }
 
   export type TaskCreateOrConnectWithoutCustomValuesInput = {
@@ -63558,6 +73007,7 @@ export namespace Prisma {
     attachments?: TaskAttachmentUpdateManyWithoutTaskNestedInput
     emailLogs?: EmailLogUpdateManyWithoutTaskNestedInput
     invoiceItems?: InvoiceItemUpdateManyWithoutTaskNestedInput
+    documentRequests?: DocumentRequestUpdateManyWithoutTaskNestedInput
   }
 
   export type TaskUncheckedUpdateWithoutCustomValuesInput = {
@@ -63589,6 +73039,7 @@ export namespace Prisma {
     attachments?: TaskAttachmentUncheckedUpdateManyWithoutTaskNestedInput
     emailLogs?: EmailLogUncheckedUpdateManyWithoutTaskNestedInput
     invoiceItems?: InvoiceItemUncheckedUpdateManyWithoutTaskNestedInput
+    documentRequests?: DocumentRequestUncheckedUpdateManyWithoutTaskNestedInput
   }
 
   export type TaskCustomFieldUpsertWithoutValuesInput = {
@@ -63669,6 +73120,7 @@ export namespace Prisma {
     customValues?: TaskCustomValueCreateNestedManyWithoutTaskInput
     emailLogs?: EmailLogCreateNestedManyWithoutTaskInput
     invoiceItems?: InvoiceItemCreateNestedManyWithoutTaskInput
+    documentRequests?: DocumentRequestCreateNestedManyWithoutTaskInput
   }
 
   export type TaskUncheckedCreateWithoutOccurrencesInput = {
@@ -63700,11 +73152,60 @@ export namespace Prisma {
     customValues?: TaskCustomValueUncheckedCreateNestedManyWithoutTaskInput
     emailLogs?: EmailLogUncheckedCreateNestedManyWithoutTaskInput
     invoiceItems?: InvoiceItemUncheckedCreateNestedManyWithoutTaskInput
+    documentRequests?: DocumentRequestUncheckedCreateNestedManyWithoutTaskInput
   }
 
   export type TaskCreateOrConnectWithoutOccurrencesInput = {
     where: TaskWhereUniqueInput
     create: XOR<TaskCreateWithoutOccurrencesInput, TaskUncheckedCreateWithoutOccurrencesInput>
+  }
+
+  export type DocumentRequestCreateWithoutOccurrenceInput = {
+    id?: string
+    title: string
+    description?: string | null
+    status?: $Enums.DocumentRequestStatus
+    requestedById?: string | null
+    assignedToId?: string | null
+    reviewNote?: string | null
+    dueDate?: Date | string | null
+    uploadedAt?: Date | string | null
+    reviewedAt?: Date | string | null
+    reviewedById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    client: ClientCreateNestedOneWithoutDocumentRequestsInput
+    task?: TaskCreateNestedOneWithoutDocumentRequestsInput
+    document?: ClientDocumentCreateNestedOneWithoutDocumentRequestsInput
+  }
+
+  export type DocumentRequestUncheckedCreateWithoutOccurrenceInput = {
+    id?: string
+    clientId: string
+    taskId?: string | null
+    title: string
+    description?: string | null
+    status?: $Enums.DocumentRequestStatus
+    requestedById?: string | null
+    assignedToId?: string | null
+    documentId?: string | null
+    reviewNote?: string | null
+    dueDate?: Date | string | null
+    uploadedAt?: Date | string | null
+    reviewedAt?: Date | string | null
+    reviewedById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DocumentRequestCreateOrConnectWithoutOccurrenceInput = {
+    where: DocumentRequestWhereUniqueInput
+    create: XOR<DocumentRequestCreateWithoutOccurrenceInput, DocumentRequestUncheckedCreateWithoutOccurrenceInput>
+  }
+
+  export type DocumentRequestCreateManyOccurrenceInputEnvelope = {
+    data: DocumentRequestCreateManyOccurrenceInput | DocumentRequestCreateManyOccurrenceInput[]
+    skipDuplicates?: boolean
   }
 
   export type TaskOccurrenceAttachmentCreateWithoutOccurrenceInput = {
@@ -63830,6 +73331,7 @@ export namespace Prisma {
     customValues?: TaskCustomValueUpdateManyWithoutTaskNestedInput
     emailLogs?: EmailLogUpdateManyWithoutTaskNestedInput
     invoiceItems?: InvoiceItemUpdateManyWithoutTaskNestedInput
+    documentRequests?: DocumentRequestUpdateManyWithoutTaskNestedInput
   }
 
   export type TaskUncheckedUpdateWithoutOccurrencesInput = {
@@ -63861,6 +73363,23 @@ export namespace Prisma {
     customValues?: TaskCustomValueUncheckedUpdateManyWithoutTaskNestedInput
     emailLogs?: EmailLogUncheckedUpdateManyWithoutTaskNestedInput
     invoiceItems?: InvoiceItemUncheckedUpdateManyWithoutTaskNestedInput
+    documentRequests?: DocumentRequestUncheckedUpdateManyWithoutTaskNestedInput
+  }
+
+  export type DocumentRequestUpsertWithWhereUniqueWithoutOccurrenceInput = {
+    where: DocumentRequestWhereUniqueInput
+    update: XOR<DocumentRequestUpdateWithoutOccurrenceInput, DocumentRequestUncheckedUpdateWithoutOccurrenceInput>
+    create: XOR<DocumentRequestCreateWithoutOccurrenceInput, DocumentRequestUncheckedCreateWithoutOccurrenceInput>
+  }
+
+  export type DocumentRequestUpdateWithWhereUniqueWithoutOccurrenceInput = {
+    where: DocumentRequestWhereUniqueInput
+    data: XOR<DocumentRequestUpdateWithoutOccurrenceInput, DocumentRequestUncheckedUpdateWithoutOccurrenceInput>
+  }
+
+  export type DocumentRequestUpdateManyWithWhereWithoutOccurrenceInput = {
+    where: DocumentRequestScalarWhereInput
+    data: XOR<DocumentRequestUpdateManyMutationInput, DocumentRequestUncheckedUpdateManyWithoutOccurrenceInput>
   }
 
   export type TaskOccurrenceAttachmentUpsertWithWhereUniqueWithoutOccurrenceInput = {
@@ -63934,6 +73453,7 @@ export namespace Prisma {
     customValues?: TaskCustomValueCreateNestedManyWithoutTaskInput
     emailLogs?: EmailLogCreateNestedManyWithoutTaskInput
     invoiceItems?: InvoiceItemCreateNestedManyWithoutTaskInput
+    documentRequests?: DocumentRequestCreateNestedManyWithoutTaskInput
   }
 
   export type TaskUncheckedCreateWithoutAssigneesInput = {
@@ -63965,6 +73485,7 @@ export namespace Prisma {
     customValues?: TaskCustomValueUncheckedCreateNestedManyWithoutTaskInput
     emailLogs?: EmailLogUncheckedCreateNestedManyWithoutTaskInput
     invoiceItems?: InvoiceItemUncheckedCreateNestedManyWithoutTaskInput
+    documentRequests?: DocumentRequestUncheckedCreateNestedManyWithoutTaskInput
   }
 
   export type TaskCreateOrConnectWithoutAssigneesInput = {
@@ -64012,6 +73533,7 @@ export namespace Prisma {
     customValues?: TaskCustomValueUpdateManyWithoutTaskNestedInput
     emailLogs?: EmailLogUpdateManyWithoutTaskNestedInput
     invoiceItems?: InvoiceItemUpdateManyWithoutTaskNestedInput
+    documentRequests?: DocumentRequestUpdateManyWithoutTaskNestedInput
   }
 
   export type TaskUncheckedUpdateWithoutAssigneesInput = {
@@ -64043,6 +73565,7 @@ export namespace Prisma {
     customValues?: TaskCustomValueUncheckedUpdateManyWithoutTaskNestedInput
     emailLogs?: EmailLogUncheckedUpdateManyWithoutTaskNestedInput
     invoiceItems?: InvoiceItemUncheckedUpdateManyWithoutTaskNestedInput
+    documentRequests?: DocumentRequestUncheckedUpdateManyWithoutTaskNestedInput
   }
 
   export type TaskOccurrenceCreateWithoutAssigneesInput = {
@@ -64069,6 +73592,7 @@ export namespace Prisma {
     startEmailSent?: boolean
     startEmailSentAt?: Date | string | null
     task: TaskCreateNestedOneWithoutOccurrencesInput
+    documentRequests?: DocumentRequestCreateNestedManyWithoutOccurrenceInput
     attachments?: TaskOccurrenceAttachmentCreateNestedManyWithoutOccurrenceInput
     emailLogs?: EmailLogCreateNestedManyWithoutOccurrenceInput
   }
@@ -64097,6 +73621,7 @@ export namespace Prisma {
     clientMailSendCount?: number
     startEmailSent?: boolean
     startEmailSentAt?: Date | string | null
+    documentRequests?: DocumentRequestUncheckedCreateNestedManyWithoutOccurrenceInput
     attachments?: TaskOccurrenceAttachmentUncheckedCreateNestedManyWithoutOccurrenceInput
     emailLogs?: EmailLogUncheckedCreateNestedManyWithoutOccurrenceInput
   }
@@ -64141,6 +73666,7 @@ export namespace Prisma {
     startEmailSent?: BoolFieldUpdateOperationsInput | boolean
     startEmailSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     task?: TaskUpdateOneRequiredWithoutOccurrencesNestedInput
+    documentRequests?: DocumentRequestUpdateManyWithoutOccurrenceNestedInput
     attachments?: TaskOccurrenceAttachmentUpdateManyWithoutOccurrenceNestedInput
     emailLogs?: EmailLogUpdateManyWithoutOccurrenceNestedInput
   }
@@ -64169,6 +73695,7 @@ export namespace Prisma {
     clientMailSendCount?: IntFieldUpdateOperationsInput | number
     startEmailSent?: BoolFieldUpdateOperationsInput | boolean
     startEmailSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    documentRequests?: DocumentRequestUncheckedUpdateManyWithoutOccurrenceNestedInput
     attachments?: TaskOccurrenceAttachmentUncheckedUpdateManyWithoutOccurrenceNestedInput
     emailLogs?: EmailLogUncheckedUpdateManyWithoutOccurrenceNestedInput
   }
@@ -64202,6 +73729,7 @@ export namespace Prisma {
     customValues?: TaskCustomValueCreateNestedManyWithoutTaskInput
     emailLogs?: EmailLogCreateNestedManyWithoutTaskInput
     invoiceItems?: InvoiceItemCreateNestedManyWithoutTaskInput
+    documentRequests?: DocumentRequestCreateNestedManyWithoutTaskInput
   }
 
   export type TaskUncheckedCreateWithoutAttachmentsInput = {
@@ -64233,6 +73761,7 @@ export namespace Prisma {
     customValues?: TaskCustomValueUncheckedCreateNestedManyWithoutTaskInput
     emailLogs?: EmailLogUncheckedCreateNestedManyWithoutTaskInput
     invoiceItems?: InvoiceItemUncheckedCreateNestedManyWithoutTaskInput
+    documentRequests?: DocumentRequestUncheckedCreateNestedManyWithoutTaskInput
   }
 
   export type TaskCreateOrConnectWithoutAttachmentsInput = {
@@ -64280,6 +73809,7 @@ export namespace Prisma {
     customValues?: TaskCustomValueUpdateManyWithoutTaskNestedInput
     emailLogs?: EmailLogUpdateManyWithoutTaskNestedInput
     invoiceItems?: InvoiceItemUpdateManyWithoutTaskNestedInput
+    documentRequests?: DocumentRequestUpdateManyWithoutTaskNestedInput
   }
 
   export type TaskUncheckedUpdateWithoutAttachmentsInput = {
@@ -64311,6 +73841,7 @@ export namespace Prisma {
     customValues?: TaskCustomValueUncheckedUpdateManyWithoutTaskNestedInput
     emailLogs?: EmailLogUncheckedUpdateManyWithoutTaskNestedInput
     invoiceItems?: InvoiceItemUncheckedUpdateManyWithoutTaskNestedInput
+    documentRequests?: DocumentRequestUncheckedUpdateManyWithoutTaskNestedInput
   }
 
   export type TaskOccurrenceCreateWithoutAttachmentsInput = {
@@ -64338,6 +73869,7 @@ export namespace Prisma {
     startEmailSentAt?: Date | string | null
     assignees?: TaskOccurrenceAssigneeCreateNestedManyWithoutOccurrenceInput
     task: TaskCreateNestedOneWithoutOccurrencesInput
+    documentRequests?: DocumentRequestCreateNestedManyWithoutOccurrenceInput
     emailLogs?: EmailLogCreateNestedManyWithoutOccurrenceInput
   }
 
@@ -64366,6 +73898,7 @@ export namespace Prisma {
     startEmailSent?: boolean
     startEmailSentAt?: Date | string | null
     assignees?: TaskOccurrenceAssigneeUncheckedCreateNestedManyWithoutOccurrenceInput
+    documentRequests?: DocumentRequestUncheckedCreateNestedManyWithoutOccurrenceInput
     emailLogs?: EmailLogUncheckedCreateNestedManyWithoutOccurrenceInput
   }
 
@@ -64410,6 +73943,7 @@ export namespace Prisma {
     startEmailSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     assignees?: TaskOccurrenceAssigneeUpdateManyWithoutOccurrenceNestedInput
     task?: TaskUpdateOneRequiredWithoutOccurrencesNestedInput
+    documentRequests?: DocumentRequestUpdateManyWithoutOccurrenceNestedInput
     emailLogs?: EmailLogUpdateManyWithoutOccurrenceNestedInput
   }
 
@@ -64438,6 +73972,7 @@ export namespace Prisma {
     startEmailSent?: BoolFieldUpdateOperationsInput | boolean
     startEmailSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     assignees?: TaskOccurrenceAssigneeUncheckedUpdateManyWithoutOccurrenceNestedInput
+    documentRequests?: DocumentRequestUncheckedUpdateManyWithoutOccurrenceNestedInput
     emailLogs?: EmailLogUncheckedUpdateManyWithoutOccurrenceNestedInput
   }
 
@@ -64470,6 +74005,7 @@ export namespace Prisma {
     customValues?: TaskCustomValueCreateNestedManyWithoutTaskInput
     emailLogs?: EmailLogCreateNestedManyWithoutTaskInput
     invoiceItems?: InvoiceItemCreateNestedManyWithoutTaskInput
+    documentRequests?: DocumentRequestCreateNestedManyWithoutTaskInput
   }
 
   export type TaskUncheckedCreateWithoutRemindersInput = {
@@ -64501,6 +74037,7 @@ export namespace Prisma {
     customValues?: TaskCustomValueUncheckedCreateNestedManyWithoutTaskInput
     emailLogs?: EmailLogUncheckedCreateNestedManyWithoutTaskInput
     invoiceItems?: InvoiceItemUncheckedCreateNestedManyWithoutTaskInput
+    documentRequests?: DocumentRequestUncheckedCreateNestedManyWithoutTaskInput
   }
 
   export type TaskCreateOrConnectWithoutRemindersInput = {
@@ -64548,6 +74085,7 @@ export namespace Prisma {
     customValues?: TaskCustomValueUpdateManyWithoutTaskNestedInput
     emailLogs?: EmailLogUpdateManyWithoutTaskNestedInput
     invoiceItems?: InvoiceItemUpdateManyWithoutTaskNestedInput
+    documentRequests?: DocumentRequestUpdateManyWithoutTaskNestedInput
   }
 
   export type TaskUncheckedUpdateWithoutRemindersInput = {
@@ -64579,6 +74117,7 @@ export namespace Prisma {
     customValues?: TaskCustomValueUncheckedUpdateManyWithoutTaskNestedInput
     emailLogs?: EmailLogUncheckedUpdateManyWithoutTaskNestedInput
     invoiceItems?: InvoiceItemUncheckedUpdateManyWithoutTaskNestedInput
+    documentRequests?: DocumentRequestUncheckedUpdateManyWithoutTaskNestedInput
   }
 
   export type ConversationMemberCreateWithoutConversationInput = {
@@ -65241,6 +74780,7 @@ export namespace Prisma {
     startEmailSentAt?: Date | string | null
     assignees?: TaskOccurrenceAssigneeCreateNestedManyWithoutOccurrenceInput
     task: TaskCreateNestedOneWithoutOccurrencesInput
+    documentRequests?: DocumentRequestCreateNestedManyWithoutOccurrenceInput
     attachments?: TaskOccurrenceAttachmentCreateNestedManyWithoutOccurrenceInput
   }
 
@@ -65269,6 +74809,7 @@ export namespace Prisma {
     startEmailSent?: boolean
     startEmailSentAt?: Date | string | null
     assignees?: TaskOccurrenceAssigneeUncheckedCreateNestedManyWithoutOccurrenceInput
+    documentRequests?: DocumentRequestUncheckedCreateNestedManyWithoutOccurrenceInput
     attachments?: TaskOccurrenceAttachmentUncheckedCreateNestedManyWithoutOccurrenceInput
   }
 
@@ -65306,6 +74847,7 @@ export namespace Prisma {
     attachments?: TaskAttachmentCreateNestedManyWithoutTaskInput
     customValues?: TaskCustomValueCreateNestedManyWithoutTaskInput
     invoiceItems?: InvoiceItemCreateNestedManyWithoutTaskInput
+    documentRequests?: DocumentRequestCreateNestedManyWithoutTaskInput
   }
 
   export type TaskUncheckedCreateWithoutEmailLogsInput = {
@@ -65337,6 +74879,7 @@ export namespace Prisma {
     attachments?: TaskAttachmentUncheckedCreateNestedManyWithoutTaskInput
     customValues?: TaskCustomValueUncheckedCreateNestedManyWithoutTaskInput
     invoiceItems?: InvoiceItemUncheckedCreateNestedManyWithoutTaskInput
+    documentRequests?: DocumentRequestUncheckedCreateNestedManyWithoutTaskInput
   }
 
   export type TaskCreateOrConnectWithoutEmailLogsInput = {
@@ -65380,6 +74923,7 @@ export namespace Prisma {
     startEmailSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     assignees?: TaskOccurrenceAssigneeUpdateManyWithoutOccurrenceNestedInput
     task?: TaskUpdateOneRequiredWithoutOccurrencesNestedInput
+    documentRequests?: DocumentRequestUpdateManyWithoutOccurrenceNestedInput
     attachments?: TaskOccurrenceAttachmentUpdateManyWithoutOccurrenceNestedInput
   }
 
@@ -65408,6 +74952,7 @@ export namespace Prisma {
     startEmailSent?: BoolFieldUpdateOperationsInput | boolean
     startEmailSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     assignees?: TaskOccurrenceAssigneeUncheckedUpdateManyWithoutOccurrenceNestedInput
+    documentRequests?: DocumentRequestUncheckedUpdateManyWithoutOccurrenceNestedInput
     attachments?: TaskOccurrenceAttachmentUncheckedUpdateManyWithoutOccurrenceNestedInput
   }
 
@@ -65451,6 +74996,7 @@ export namespace Prisma {
     attachments?: TaskAttachmentUpdateManyWithoutTaskNestedInput
     customValues?: TaskCustomValueUpdateManyWithoutTaskNestedInput
     invoiceItems?: InvoiceItemUpdateManyWithoutTaskNestedInput
+    documentRequests?: DocumentRequestUpdateManyWithoutTaskNestedInput
   }
 
   export type TaskUncheckedUpdateWithoutEmailLogsInput = {
@@ -65482,6 +75028,7 @@ export namespace Prisma {
     attachments?: TaskAttachmentUncheckedUpdateManyWithoutTaskNestedInput
     customValues?: TaskCustomValueUncheckedUpdateManyWithoutTaskNestedInput
     invoiceItems?: InvoiceItemUncheckedUpdateManyWithoutTaskNestedInput
+    documentRequests?: DocumentRequestUncheckedUpdateManyWithoutTaskNestedInput
   }
 
   export type LicenseAssigneeCreateWithoutLicenseInput = {
@@ -66389,6 +75936,8 @@ export namespace Prisma {
     invoiceItems?: InvoiceItemCreateNestedManyWithoutClientInput
     portalDocuments?: ClientDocumentCreateNestedManyWithoutClientInput
     portalAuditLogs?: ClientPortalAuditLogCreateNestedManyWithoutClientInput
+    documentRequests?: DocumentRequestCreateNestedManyWithoutClientInput
+    inboxThreads?: InboxThreadCreateNestedManyWithoutClientInput
   }
 
   export type ClientUncheckedCreateWithoutPrimaryForGroupsInput = {
@@ -66416,6 +75965,8 @@ export namespace Prisma {
     invoiceItems?: InvoiceItemUncheckedCreateNestedManyWithoutClientInput
     portalDocuments?: ClientDocumentUncheckedCreateNestedManyWithoutClientInput
     portalAuditLogs?: ClientPortalAuditLogUncheckedCreateNestedManyWithoutClientInput
+    documentRequests?: DocumentRequestUncheckedCreateNestedManyWithoutClientInput
+    inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutClientInput
   }
 
   export type ClientCreateOrConnectWithoutPrimaryForGroupsInput = {
@@ -66448,6 +75999,8 @@ export namespace Prisma {
     invoiceItems?: InvoiceItemCreateNestedManyWithoutClientInput
     portalDocuments?: ClientDocumentCreateNestedManyWithoutClientInput
     portalAuditLogs?: ClientPortalAuditLogCreateNestedManyWithoutClientInput
+    documentRequests?: DocumentRequestCreateNestedManyWithoutClientInput
+    inboxThreads?: InboxThreadCreateNestedManyWithoutClientInput
   }
 
   export type ClientUncheckedCreateWithoutGroupInput = {
@@ -66475,6 +76028,8 @@ export namespace Prisma {
     invoiceItems?: InvoiceItemUncheckedCreateNestedManyWithoutClientInput
     portalDocuments?: ClientDocumentUncheckedCreateNestedManyWithoutClientInput
     portalAuditLogs?: ClientPortalAuditLogUncheckedCreateNestedManyWithoutClientInput
+    documentRequests?: DocumentRequestUncheckedCreateNestedManyWithoutClientInput
+    inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutClientInput
   }
 
   export type ClientCreateOrConnectWithoutGroupInput = {
@@ -66609,6 +76164,8 @@ export namespace Prisma {
     invoiceItems?: InvoiceItemUpdateManyWithoutClientNestedInput
     portalDocuments?: ClientDocumentUpdateManyWithoutClientNestedInput
     portalAuditLogs?: ClientPortalAuditLogUpdateManyWithoutClientNestedInput
+    documentRequests?: DocumentRequestUpdateManyWithoutClientNestedInput
+    inboxThreads?: InboxThreadUpdateManyWithoutClientNestedInput
   }
 
   export type ClientUncheckedUpdateWithoutPrimaryForGroupsInput = {
@@ -66636,6 +76193,8 @@ export namespace Prisma {
     invoiceItems?: InvoiceItemUncheckedUpdateManyWithoutClientNestedInput
     portalDocuments?: ClientDocumentUncheckedUpdateManyWithoutClientNestedInput
     portalAuditLogs?: ClientPortalAuditLogUncheckedUpdateManyWithoutClientNestedInput
+    documentRequests?: DocumentRequestUncheckedUpdateManyWithoutClientNestedInput
+    inboxThreads?: InboxThreadUncheckedUpdateManyWithoutClientNestedInput
   }
 
   export type ClientUpsertWithWhereUniqueWithoutGroupInput = {
@@ -66721,6 +76280,8 @@ export namespace Prisma {
     invoiceItems?: InvoiceItemCreateNestedManyWithoutClientInput
     portalDocuments?: ClientDocumentCreateNestedManyWithoutClientInput
     portalAuditLogs?: ClientPortalAuditLogCreateNestedManyWithoutClientInput
+    documentRequests?: DocumentRequestCreateNestedManyWithoutClientInput
+    inboxThreads?: InboxThreadCreateNestedManyWithoutClientInput
   }
 
   export type ClientUncheckedCreateWithoutInvoicesInput = {
@@ -66748,6 +76309,8 @@ export namespace Prisma {
     invoiceItems?: InvoiceItemUncheckedCreateNestedManyWithoutClientInput
     portalDocuments?: ClientDocumentUncheckedCreateNestedManyWithoutClientInput
     portalAuditLogs?: ClientPortalAuditLogUncheckedCreateNestedManyWithoutClientInput
+    documentRequests?: DocumentRequestUncheckedCreateNestedManyWithoutClientInput
+    inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutClientInput
   }
 
   export type ClientCreateOrConnectWithoutInvoicesInput = {
@@ -66906,6 +76469,8 @@ export namespace Prisma {
     invoiceItems?: InvoiceItemUpdateManyWithoutClientNestedInput
     portalDocuments?: ClientDocumentUpdateManyWithoutClientNestedInput
     portalAuditLogs?: ClientPortalAuditLogUpdateManyWithoutClientNestedInput
+    documentRequests?: DocumentRequestUpdateManyWithoutClientNestedInput
+    inboxThreads?: InboxThreadUpdateManyWithoutClientNestedInput
   }
 
   export type ClientUncheckedUpdateWithoutInvoicesInput = {
@@ -66933,6 +76498,8 @@ export namespace Prisma {
     invoiceItems?: InvoiceItemUncheckedUpdateManyWithoutClientNestedInput
     portalDocuments?: ClientDocumentUncheckedUpdateManyWithoutClientNestedInput
     portalAuditLogs?: ClientPortalAuditLogUncheckedUpdateManyWithoutClientNestedInput
+    documentRequests?: DocumentRequestUncheckedUpdateManyWithoutClientNestedInput
+    inboxThreads?: InboxThreadUncheckedUpdateManyWithoutClientNestedInput
   }
 
   export type ClientGroupUpsertWithoutInvoicesInput = {
@@ -67131,6 +76698,8 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutClientInput
     portalDocuments?: ClientDocumentCreateNestedManyWithoutClientInput
     portalAuditLogs?: ClientPortalAuditLogCreateNestedManyWithoutClientInput
+    documentRequests?: DocumentRequestCreateNestedManyWithoutClientInput
+    inboxThreads?: InboxThreadCreateNestedManyWithoutClientInput
   }
 
   export type ClientUncheckedCreateWithoutInvoiceItemsInput = {
@@ -67158,6 +76727,8 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutClientInput
     portalDocuments?: ClientDocumentUncheckedCreateNestedManyWithoutClientInput
     portalAuditLogs?: ClientPortalAuditLogUncheckedCreateNestedManyWithoutClientInput
+    documentRequests?: DocumentRequestUncheckedCreateNestedManyWithoutClientInput
+    inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutClientInput
   }
 
   export type ClientCreateOrConnectWithoutInvoiceItemsInput = {
@@ -67194,6 +76765,7 @@ export namespace Prisma {
     attachments?: TaskAttachmentCreateNestedManyWithoutTaskInput
     customValues?: TaskCustomValueCreateNestedManyWithoutTaskInput
     emailLogs?: EmailLogCreateNestedManyWithoutTaskInput
+    documentRequests?: DocumentRequestCreateNestedManyWithoutTaskInput
   }
 
   export type TaskUncheckedCreateWithoutInvoiceItemsInput = {
@@ -67225,6 +76797,7 @@ export namespace Prisma {
     attachments?: TaskAttachmentUncheckedCreateNestedManyWithoutTaskInput
     customValues?: TaskCustomValueUncheckedCreateNestedManyWithoutTaskInput
     emailLogs?: EmailLogUncheckedCreateNestedManyWithoutTaskInput
+    documentRequests?: DocumentRequestUncheckedCreateNestedManyWithoutTaskInput
   }
 
   export type TaskCreateOrConnectWithoutInvoiceItemsInput = {
@@ -67355,6 +76928,8 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutClientNestedInput
     portalDocuments?: ClientDocumentUpdateManyWithoutClientNestedInput
     portalAuditLogs?: ClientPortalAuditLogUpdateManyWithoutClientNestedInput
+    documentRequests?: DocumentRequestUpdateManyWithoutClientNestedInput
+    inboxThreads?: InboxThreadUpdateManyWithoutClientNestedInput
   }
 
   export type ClientUncheckedUpdateWithoutInvoiceItemsInput = {
@@ -67382,6 +76957,8 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutClientNestedInput
     portalDocuments?: ClientDocumentUncheckedUpdateManyWithoutClientNestedInput
     portalAuditLogs?: ClientPortalAuditLogUncheckedUpdateManyWithoutClientNestedInput
+    documentRequests?: DocumentRequestUncheckedUpdateManyWithoutClientNestedInput
+    inboxThreads?: InboxThreadUncheckedUpdateManyWithoutClientNestedInput
   }
 
   export type TaskUpsertWithoutInvoiceItemsInput = {
@@ -67424,6 +77001,7 @@ export namespace Prisma {
     attachments?: TaskAttachmentUpdateManyWithoutTaskNestedInput
     customValues?: TaskCustomValueUpdateManyWithoutTaskNestedInput
     emailLogs?: EmailLogUpdateManyWithoutTaskNestedInput
+    documentRequests?: DocumentRequestUpdateManyWithoutTaskNestedInput
   }
 
   export type TaskUncheckedUpdateWithoutInvoiceItemsInput = {
@@ -67455,6 +77033,7 @@ export namespace Prisma {
     attachments?: TaskAttachmentUncheckedUpdateManyWithoutTaskNestedInput
     customValues?: TaskCustomValueUncheckedUpdateManyWithoutTaskNestedInput
     emailLogs?: EmailLogUncheckedUpdateManyWithoutTaskNestedInput
+    documentRequests?: DocumentRequestUncheckedUpdateManyWithoutTaskNestedInput
   }
 
   export type InvoiceCreateWithoutPaymentsInput = {
@@ -67650,6 +77229,8 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutClientInput
     invoiceItems?: InvoiceItemCreateNestedManyWithoutClientInput
     portalAuditLogs?: ClientPortalAuditLogCreateNestedManyWithoutClientInput
+    documentRequests?: DocumentRequestCreateNestedManyWithoutClientInput
+    inboxThreads?: InboxThreadCreateNestedManyWithoutClientInput
   }
 
   export type ClientUncheckedCreateWithoutPortalDocumentsInput = {
@@ -67677,11 +77258,61 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutClientInput
     invoiceItems?: InvoiceItemUncheckedCreateNestedManyWithoutClientInput
     portalAuditLogs?: ClientPortalAuditLogUncheckedCreateNestedManyWithoutClientInput
+    documentRequests?: DocumentRequestUncheckedCreateNestedManyWithoutClientInput
+    inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutClientInput
   }
 
   export type ClientCreateOrConnectWithoutPortalDocumentsInput = {
     where: ClientWhereUniqueInput
     create: XOR<ClientCreateWithoutPortalDocumentsInput, ClientUncheckedCreateWithoutPortalDocumentsInput>
+  }
+
+  export type DocumentRequestCreateWithoutDocumentInput = {
+    id?: string
+    title: string
+    description?: string | null
+    status?: $Enums.DocumentRequestStatus
+    requestedById?: string | null
+    assignedToId?: string | null
+    reviewNote?: string | null
+    dueDate?: Date | string | null
+    uploadedAt?: Date | string | null
+    reviewedAt?: Date | string | null
+    reviewedById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    client: ClientCreateNestedOneWithoutDocumentRequestsInput
+    task?: TaskCreateNestedOneWithoutDocumentRequestsInput
+    occurrence?: TaskOccurrenceCreateNestedOneWithoutDocumentRequestsInput
+  }
+
+  export type DocumentRequestUncheckedCreateWithoutDocumentInput = {
+    id?: string
+    clientId: string
+    taskId?: string | null
+    occurrenceId?: string | null
+    title: string
+    description?: string | null
+    status?: $Enums.DocumentRequestStatus
+    requestedById?: string | null
+    assignedToId?: string | null
+    reviewNote?: string | null
+    dueDate?: Date | string | null
+    uploadedAt?: Date | string | null
+    reviewedAt?: Date | string | null
+    reviewedById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DocumentRequestCreateOrConnectWithoutDocumentInput = {
+    where: DocumentRequestWhereUniqueInput
+    create: XOR<DocumentRequestCreateWithoutDocumentInput, DocumentRequestUncheckedCreateWithoutDocumentInput>
+  }
+
+  export type DocumentRequestCreateManyDocumentInputEnvelope = {
+    data: DocumentRequestCreateManyDocumentInput | DocumentRequestCreateManyDocumentInput[]
+    skipDuplicates?: boolean
   }
 
   export type ClientUpsertWithoutPortalDocumentsInput = {
@@ -67720,6 +77351,8 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutClientNestedInput
     invoiceItems?: InvoiceItemUpdateManyWithoutClientNestedInput
     portalAuditLogs?: ClientPortalAuditLogUpdateManyWithoutClientNestedInput
+    documentRequests?: DocumentRequestUpdateManyWithoutClientNestedInput
+    inboxThreads?: InboxThreadUpdateManyWithoutClientNestedInput
   }
 
   export type ClientUncheckedUpdateWithoutPortalDocumentsInput = {
@@ -67747,6 +77380,24 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutClientNestedInput
     invoiceItems?: InvoiceItemUncheckedUpdateManyWithoutClientNestedInput
     portalAuditLogs?: ClientPortalAuditLogUncheckedUpdateManyWithoutClientNestedInput
+    documentRequests?: DocumentRequestUncheckedUpdateManyWithoutClientNestedInput
+    inboxThreads?: InboxThreadUncheckedUpdateManyWithoutClientNestedInput
+  }
+
+  export type DocumentRequestUpsertWithWhereUniqueWithoutDocumentInput = {
+    where: DocumentRequestWhereUniqueInput
+    update: XOR<DocumentRequestUpdateWithoutDocumentInput, DocumentRequestUncheckedUpdateWithoutDocumentInput>
+    create: XOR<DocumentRequestCreateWithoutDocumentInput, DocumentRequestUncheckedCreateWithoutDocumentInput>
+  }
+
+  export type DocumentRequestUpdateWithWhereUniqueWithoutDocumentInput = {
+    where: DocumentRequestWhereUniqueInput
+    data: XOR<DocumentRequestUpdateWithoutDocumentInput, DocumentRequestUncheckedUpdateWithoutDocumentInput>
+  }
+
+  export type DocumentRequestUpdateManyWithWhereWithoutDocumentInput = {
+    where: DocumentRequestScalarWhereInput
+    data: XOR<DocumentRequestUpdateManyMutationInput, DocumentRequestUncheckedUpdateManyWithoutDocumentInput>
   }
 
   export type ClientCreateWithoutPortalAuditLogsInput = {
@@ -67774,6 +77425,8 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutClientInput
     invoiceItems?: InvoiceItemCreateNestedManyWithoutClientInput
     portalDocuments?: ClientDocumentCreateNestedManyWithoutClientInput
+    documentRequests?: DocumentRequestCreateNestedManyWithoutClientInput
+    inboxThreads?: InboxThreadCreateNestedManyWithoutClientInput
   }
 
   export type ClientUncheckedCreateWithoutPortalAuditLogsInput = {
@@ -67801,6 +77454,8 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutClientInput
     invoiceItems?: InvoiceItemUncheckedCreateNestedManyWithoutClientInput
     portalDocuments?: ClientDocumentUncheckedCreateNestedManyWithoutClientInput
+    documentRequests?: DocumentRequestUncheckedCreateNestedManyWithoutClientInput
+    inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutClientInput
   }
 
   export type ClientCreateOrConnectWithoutPortalAuditLogsInput = {
@@ -67844,6 +77499,8 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutClientNestedInput
     invoiceItems?: InvoiceItemUpdateManyWithoutClientNestedInput
     portalDocuments?: ClientDocumentUpdateManyWithoutClientNestedInput
+    documentRequests?: DocumentRequestUpdateManyWithoutClientNestedInput
+    inboxThreads?: InboxThreadUpdateManyWithoutClientNestedInput
   }
 
   export type ClientUncheckedUpdateWithoutPortalAuditLogsInput = {
@@ -67871,6 +77528,791 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutClientNestedInput
     invoiceItems?: InvoiceItemUncheckedUpdateManyWithoutClientNestedInput
     portalDocuments?: ClientDocumentUncheckedUpdateManyWithoutClientNestedInput
+    documentRequests?: DocumentRequestUncheckedUpdateManyWithoutClientNestedInput
+    inboxThreads?: InboxThreadUncheckedUpdateManyWithoutClientNestedInput
+  }
+
+  export type ClientCreateWithoutDocumentRequestsInput = {
+    id?: string
+    name: string
+    mobile?: string | null
+    email?: string | null
+    gstNumber?: string | null
+    panNumber?: string | null
+    address?: string | null
+    city?: string | null
+    state?: string | null
+    pincode?: string | null
+    clientCommunication?: boolean | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    status?: $Enums.ClientStatus
+    portalEnabled?: boolean
+    portalOtpHash?: string | null
+    portalOtpExpires?: Date | string | null
+    portalOtpSentAt?: Date | string | null
+    portalLastLoginAt?: Date | string | null
+    group?: ClientGroupCreateNestedOneWithoutMembersInput
+    primaryForGroups?: ClientGroupCreateNestedManyWithoutPrimaryClientInput
+    invoices?: InvoiceCreateNestedManyWithoutClientInput
+    invoiceItems?: InvoiceItemCreateNestedManyWithoutClientInput
+    portalDocuments?: ClientDocumentCreateNestedManyWithoutClientInput
+    portalAuditLogs?: ClientPortalAuditLogCreateNestedManyWithoutClientInput
+    inboxThreads?: InboxThreadCreateNestedManyWithoutClientInput
+  }
+
+  export type ClientUncheckedCreateWithoutDocumentRequestsInput = {
+    id?: string
+    name: string
+    mobile?: string | null
+    email?: string | null
+    gstNumber?: string | null
+    panNumber?: string | null
+    address?: string | null
+    city?: string | null
+    state?: string | null
+    pincode?: string | null
+    clientCommunication?: boolean | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    status?: $Enums.ClientStatus
+    groupId?: string | null
+    portalEnabled?: boolean
+    portalOtpHash?: string | null
+    portalOtpExpires?: Date | string | null
+    portalOtpSentAt?: Date | string | null
+    portalLastLoginAt?: Date | string | null
+    primaryForGroups?: ClientGroupUncheckedCreateNestedManyWithoutPrimaryClientInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutClientInput
+    invoiceItems?: InvoiceItemUncheckedCreateNestedManyWithoutClientInput
+    portalDocuments?: ClientDocumentUncheckedCreateNestedManyWithoutClientInput
+    portalAuditLogs?: ClientPortalAuditLogUncheckedCreateNestedManyWithoutClientInput
+    inboxThreads?: InboxThreadUncheckedCreateNestedManyWithoutClientInput
+  }
+
+  export type ClientCreateOrConnectWithoutDocumentRequestsInput = {
+    where: ClientWhereUniqueInput
+    create: XOR<ClientCreateWithoutDocumentRequestsInput, ClientUncheckedCreateWithoutDocumentRequestsInput>
+  }
+
+  export type TaskCreateWithoutDocumentRequestsInput = {
+    id?: string
+    taskId?: number
+    clientId?: string | null
+    title: string
+    description?: string | null
+    startDate: Date | string
+    dueDate: Date | string
+    assignedToId?: string | null
+    priority?: $Enums.Priority
+    remarks?: string | null
+    status?: $Enums.TaskStatus
+    recurrenceRule?: string | null
+    recurrenceEndDate?: Date | string | null
+    isRecurring?: boolean
+    lastGeneratedUntil?: Date | string | null
+    retainSubtasks?: boolean
+    createdById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    clientMailSendCount?: number
+    isBilled?: boolean
+    assignees?: TaskAssigneeCreateNestedManyWithoutTaskInput
+    occurrences?: TaskOccurrenceCreateNestedManyWithoutTaskInput
+    reminders?: ReminderCreateNestedManyWithoutTaskInput
+    project?: ProjectCreateNestedOneWithoutTasksInput
+    attachments?: TaskAttachmentCreateNestedManyWithoutTaskInput
+    customValues?: TaskCustomValueCreateNestedManyWithoutTaskInput
+    emailLogs?: EmailLogCreateNestedManyWithoutTaskInput
+    invoiceItems?: InvoiceItemCreateNestedManyWithoutTaskInput
+  }
+
+  export type TaskUncheckedCreateWithoutDocumentRequestsInput = {
+    id?: string
+    taskId?: number
+    clientId?: string | null
+    projectId?: string | null
+    title: string
+    description?: string | null
+    startDate: Date | string
+    dueDate: Date | string
+    assignedToId?: string | null
+    priority?: $Enums.Priority
+    remarks?: string | null
+    status?: $Enums.TaskStatus
+    recurrenceRule?: string | null
+    recurrenceEndDate?: Date | string | null
+    isRecurring?: boolean
+    lastGeneratedUntil?: Date | string | null
+    retainSubtasks?: boolean
+    createdById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    clientMailSendCount?: number
+    isBilled?: boolean
+    assignees?: TaskAssigneeUncheckedCreateNestedManyWithoutTaskInput
+    occurrences?: TaskOccurrenceUncheckedCreateNestedManyWithoutTaskInput
+    reminders?: ReminderUncheckedCreateNestedManyWithoutTaskInput
+    attachments?: TaskAttachmentUncheckedCreateNestedManyWithoutTaskInput
+    customValues?: TaskCustomValueUncheckedCreateNestedManyWithoutTaskInput
+    emailLogs?: EmailLogUncheckedCreateNestedManyWithoutTaskInput
+    invoiceItems?: InvoiceItemUncheckedCreateNestedManyWithoutTaskInput
+  }
+
+  export type TaskCreateOrConnectWithoutDocumentRequestsInput = {
+    where: TaskWhereUniqueInput
+    create: XOR<TaskCreateWithoutDocumentRequestsInput, TaskUncheckedCreateWithoutDocumentRequestsInput>
+  }
+
+  export type TaskOccurrenceCreateWithoutDocumentRequestsInput = {
+    id?: string
+    title: string
+    description?: string | null
+    startDate: Date | string
+    dueDate: Date | string
+    assignedToId?: string | null
+    priority?: $Enums.Priority
+    remarks?: string | null
+    status?: $Enums.TaskStatus
+    occurrenceIndex: number
+    isCompleted?: boolean
+    completedAt?: Date | string | null
+    completedBy?: string | null
+    completionNote?: string | null
+    clientId?: string | null
+    projectId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sequentialId?: number
+    clientMailSendCount?: number
+    startEmailSent?: boolean
+    startEmailSentAt?: Date | string | null
+    assignees?: TaskOccurrenceAssigneeCreateNestedManyWithoutOccurrenceInput
+    task: TaskCreateNestedOneWithoutOccurrencesInput
+    attachments?: TaskOccurrenceAttachmentCreateNestedManyWithoutOccurrenceInput
+    emailLogs?: EmailLogCreateNestedManyWithoutOccurrenceInput
+  }
+
+  export type TaskOccurrenceUncheckedCreateWithoutDocumentRequestsInput = {
+    id?: string
+    taskId: string
+    title: string
+    description?: string | null
+    startDate: Date | string
+    dueDate: Date | string
+    assignedToId?: string | null
+    priority?: $Enums.Priority
+    remarks?: string | null
+    status?: $Enums.TaskStatus
+    occurrenceIndex: number
+    isCompleted?: boolean
+    completedAt?: Date | string | null
+    completedBy?: string | null
+    completionNote?: string | null
+    clientId?: string | null
+    projectId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    sequentialId?: number
+    clientMailSendCount?: number
+    startEmailSent?: boolean
+    startEmailSentAt?: Date | string | null
+    assignees?: TaskOccurrenceAssigneeUncheckedCreateNestedManyWithoutOccurrenceInput
+    attachments?: TaskOccurrenceAttachmentUncheckedCreateNestedManyWithoutOccurrenceInput
+    emailLogs?: EmailLogUncheckedCreateNestedManyWithoutOccurrenceInput
+  }
+
+  export type TaskOccurrenceCreateOrConnectWithoutDocumentRequestsInput = {
+    where: TaskOccurrenceWhereUniqueInput
+    create: XOR<TaskOccurrenceCreateWithoutDocumentRequestsInput, TaskOccurrenceUncheckedCreateWithoutDocumentRequestsInput>
+  }
+
+  export type ClientDocumentCreateWithoutDocumentRequestsInput = {
+    id?: string
+    taskId?: string | null
+    fileName: string
+    fileSize: number
+    mimeType: string
+    spacesKey: string
+    uploadedBy?: string
+    category?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+    client: ClientCreateNestedOneWithoutPortalDocumentsInput
+  }
+
+  export type ClientDocumentUncheckedCreateWithoutDocumentRequestsInput = {
+    id?: string
+    clientId: string
+    taskId?: string | null
+    fileName: string
+    fileSize: number
+    mimeType: string
+    spacesKey: string
+    uploadedBy?: string
+    category?: string | null
+    notes?: string | null
+    createdAt?: Date | string
+  }
+
+  export type ClientDocumentCreateOrConnectWithoutDocumentRequestsInput = {
+    where: ClientDocumentWhereUniqueInput
+    create: XOR<ClientDocumentCreateWithoutDocumentRequestsInput, ClientDocumentUncheckedCreateWithoutDocumentRequestsInput>
+  }
+
+  export type ClientUpsertWithoutDocumentRequestsInput = {
+    update: XOR<ClientUpdateWithoutDocumentRequestsInput, ClientUncheckedUpdateWithoutDocumentRequestsInput>
+    create: XOR<ClientCreateWithoutDocumentRequestsInput, ClientUncheckedCreateWithoutDocumentRequestsInput>
+    where?: ClientWhereInput
+  }
+
+  export type ClientUpdateToOneWithWhereWithoutDocumentRequestsInput = {
+    where?: ClientWhereInput
+    data: XOR<ClientUpdateWithoutDocumentRequestsInput, ClientUncheckedUpdateWithoutDocumentRequestsInput>
+  }
+
+  export type ClientUpdateWithoutDocumentRequestsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    mobile?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    gstNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    panNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    clientCommunication?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumClientStatusFieldUpdateOperationsInput | $Enums.ClientStatus
+    portalEnabled?: BoolFieldUpdateOperationsInput | boolean
+    portalOtpHash?: NullableStringFieldUpdateOperationsInput | string | null
+    portalOtpExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    portalOtpSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    portalLastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    group?: ClientGroupUpdateOneWithoutMembersNestedInput
+    primaryForGroups?: ClientGroupUpdateManyWithoutPrimaryClientNestedInput
+    invoices?: InvoiceUpdateManyWithoutClientNestedInput
+    invoiceItems?: InvoiceItemUpdateManyWithoutClientNestedInput
+    portalDocuments?: ClientDocumentUpdateManyWithoutClientNestedInput
+    portalAuditLogs?: ClientPortalAuditLogUpdateManyWithoutClientNestedInput
+    inboxThreads?: InboxThreadUpdateManyWithoutClientNestedInput
+  }
+
+  export type ClientUncheckedUpdateWithoutDocumentRequestsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    mobile?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    gstNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    panNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    clientCommunication?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumClientStatusFieldUpdateOperationsInput | $Enums.ClientStatus
+    groupId?: NullableStringFieldUpdateOperationsInput | string | null
+    portalEnabled?: BoolFieldUpdateOperationsInput | boolean
+    portalOtpHash?: NullableStringFieldUpdateOperationsInput | string | null
+    portalOtpExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    portalOtpSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    portalLastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    primaryForGroups?: ClientGroupUncheckedUpdateManyWithoutPrimaryClientNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutClientNestedInput
+    invoiceItems?: InvoiceItemUncheckedUpdateManyWithoutClientNestedInput
+    portalDocuments?: ClientDocumentUncheckedUpdateManyWithoutClientNestedInput
+    portalAuditLogs?: ClientPortalAuditLogUncheckedUpdateManyWithoutClientNestedInput
+    inboxThreads?: InboxThreadUncheckedUpdateManyWithoutClientNestedInput
+  }
+
+  export type TaskUpsertWithoutDocumentRequestsInput = {
+    update: XOR<TaskUpdateWithoutDocumentRequestsInput, TaskUncheckedUpdateWithoutDocumentRequestsInput>
+    create: XOR<TaskCreateWithoutDocumentRequestsInput, TaskUncheckedCreateWithoutDocumentRequestsInput>
+    where?: TaskWhereInput
+  }
+
+  export type TaskUpdateToOneWithWhereWithoutDocumentRequestsInput = {
+    where?: TaskWhereInput
+    data: XOR<TaskUpdateWithoutDocumentRequestsInput, TaskUncheckedUpdateWithoutDocumentRequestsInput>
+  }
+
+  export type TaskUpdateWithoutDocumentRequestsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    taskId?: IntFieldUpdateOperationsInput | number
+    clientId?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    priority?: EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
+    remarks?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    recurrenceRule?: NullableStringFieldUpdateOperationsInput | string | null
+    recurrenceEndDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    isRecurring?: BoolFieldUpdateOperationsInput | boolean
+    lastGeneratedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    retainSubtasks?: BoolFieldUpdateOperationsInput | boolean
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientMailSendCount?: IntFieldUpdateOperationsInput | number
+    isBilled?: BoolFieldUpdateOperationsInput | boolean
+    assignees?: TaskAssigneeUpdateManyWithoutTaskNestedInput
+    occurrences?: TaskOccurrenceUpdateManyWithoutTaskNestedInput
+    reminders?: ReminderUpdateManyWithoutTaskNestedInput
+    project?: ProjectUpdateOneWithoutTasksNestedInput
+    attachments?: TaskAttachmentUpdateManyWithoutTaskNestedInput
+    customValues?: TaskCustomValueUpdateManyWithoutTaskNestedInput
+    emailLogs?: EmailLogUpdateManyWithoutTaskNestedInput
+    invoiceItems?: InvoiceItemUpdateManyWithoutTaskNestedInput
+  }
+
+  export type TaskUncheckedUpdateWithoutDocumentRequestsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    taskId?: IntFieldUpdateOperationsInput | number
+    clientId?: NullableStringFieldUpdateOperationsInput | string | null
+    projectId?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    priority?: EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
+    remarks?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    recurrenceRule?: NullableStringFieldUpdateOperationsInput | string | null
+    recurrenceEndDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    isRecurring?: BoolFieldUpdateOperationsInput | boolean
+    lastGeneratedUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    retainSubtasks?: BoolFieldUpdateOperationsInput | boolean
+    createdById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    clientMailSendCount?: IntFieldUpdateOperationsInput | number
+    isBilled?: BoolFieldUpdateOperationsInput | boolean
+    assignees?: TaskAssigneeUncheckedUpdateManyWithoutTaskNestedInput
+    occurrences?: TaskOccurrenceUncheckedUpdateManyWithoutTaskNestedInput
+    reminders?: ReminderUncheckedUpdateManyWithoutTaskNestedInput
+    attachments?: TaskAttachmentUncheckedUpdateManyWithoutTaskNestedInput
+    customValues?: TaskCustomValueUncheckedUpdateManyWithoutTaskNestedInput
+    emailLogs?: EmailLogUncheckedUpdateManyWithoutTaskNestedInput
+    invoiceItems?: InvoiceItemUncheckedUpdateManyWithoutTaskNestedInput
+  }
+
+  export type TaskOccurrenceUpsertWithoutDocumentRequestsInput = {
+    update: XOR<TaskOccurrenceUpdateWithoutDocumentRequestsInput, TaskOccurrenceUncheckedUpdateWithoutDocumentRequestsInput>
+    create: XOR<TaskOccurrenceCreateWithoutDocumentRequestsInput, TaskOccurrenceUncheckedCreateWithoutDocumentRequestsInput>
+    where?: TaskOccurrenceWhereInput
+  }
+
+  export type TaskOccurrenceUpdateToOneWithWhereWithoutDocumentRequestsInput = {
+    where?: TaskOccurrenceWhereInput
+    data: XOR<TaskOccurrenceUpdateWithoutDocumentRequestsInput, TaskOccurrenceUncheckedUpdateWithoutDocumentRequestsInput>
+  }
+
+  export type TaskOccurrenceUpdateWithoutDocumentRequestsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    priority?: EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
+    remarks?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    occurrenceIndex?: IntFieldUpdateOperationsInput | number
+    isCompleted?: BoolFieldUpdateOperationsInput | boolean
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    completionNote?: NullableStringFieldUpdateOperationsInput | string | null
+    clientId?: NullableStringFieldUpdateOperationsInput | string | null
+    projectId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sequentialId?: IntFieldUpdateOperationsInput | number
+    clientMailSendCount?: IntFieldUpdateOperationsInput | number
+    startEmailSent?: BoolFieldUpdateOperationsInput | boolean
+    startEmailSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assignees?: TaskOccurrenceAssigneeUpdateManyWithoutOccurrenceNestedInput
+    task?: TaskUpdateOneRequiredWithoutOccurrencesNestedInput
+    attachments?: TaskOccurrenceAttachmentUpdateManyWithoutOccurrenceNestedInput
+    emailLogs?: EmailLogUpdateManyWithoutOccurrenceNestedInput
+  }
+
+  export type TaskOccurrenceUncheckedUpdateWithoutDocumentRequestsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    taskId?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    priority?: EnumPriorityFieldUpdateOperationsInput | $Enums.Priority
+    remarks?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumTaskStatusFieldUpdateOperationsInput | $Enums.TaskStatus
+    occurrenceIndex?: IntFieldUpdateOperationsInput | number
+    isCompleted?: BoolFieldUpdateOperationsInput | boolean
+    completedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    completedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    completionNote?: NullableStringFieldUpdateOperationsInput | string | null
+    clientId?: NullableStringFieldUpdateOperationsInput | string | null
+    projectId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    sequentialId?: IntFieldUpdateOperationsInput | number
+    clientMailSendCount?: IntFieldUpdateOperationsInput | number
+    startEmailSent?: BoolFieldUpdateOperationsInput | boolean
+    startEmailSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    assignees?: TaskOccurrenceAssigneeUncheckedUpdateManyWithoutOccurrenceNestedInput
+    attachments?: TaskOccurrenceAttachmentUncheckedUpdateManyWithoutOccurrenceNestedInput
+    emailLogs?: EmailLogUncheckedUpdateManyWithoutOccurrenceNestedInput
+  }
+
+  export type ClientDocumentUpsertWithoutDocumentRequestsInput = {
+    update: XOR<ClientDocumentUpdateWithoutDocumentRequestsInput, ClientDocumentUncheckedUpdateWithoutDocumentRequestsInput>
+    create: XOR<ClientDocumentCreateWithoutDocumentRequestsInput, ClientDocumentUncheckedCreateWithoutDocumentRequestsInput>
+    where?: ClientDocumentWhereInput
+  }
+
+  export type ClientDocumentUpdateToOneWithWhereWithoutDocumentRequestsInput = {
+    where?: ClientDocumentWhereInput
+    data: XOR<ClientDocumentUpdateWithoutDocumentRequestsInput, ClientDocumentUncheckedUpdateWithoutDocumentRequestsInput>
+  }
+
+  export type ClientDocumentUpdateWithoutDocumentRequestsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileSize?: IntFieldUpdateOperationsInput | number
+    mimeType?: StringFieldUpdateOperationsInput | string
+    spacesKey?: StringFieldUpdateOperationsInput | string
+    uploadedBy?: StringFieldUpdateOperationsInput | string
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    client?: ClientUpdateOneRequiredWithoutPortalDocumentsNestedInput
+  }
+
+  export type ClientDocumentUncheckedUpdateWithoutDocumentRequestsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientId?: StringFieldUpdateOperationsInput | string
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    fileName?: StringFieldUpdateOperationsInput | string
+    fileSize?: IntFieldUpdateOperationsInput | number
+    mimeType?: StringFieldUpdateOperationsInput | string
+    spacesKey?: StringFieldUpdateOperationsInput | string
+    uploadedBy?: StringFieldUpdateOperationsInput | string
+    category?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ClientCreateWithoutInboxThreadsInput = {
+    id?: string
+    name: string
+    mobile?: string | null
+    email?: string | null
+    gstNumber?: string | null
+    panNumber?: string | null
+    address?: string | null
+    city?: string | null
+    state?: string | null
+    pincode?: string | null
+    clientCommunication?: boolean | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    status?: $Enums.ClientStatus
+    portalEnabled?: boolean
+    portalOtpHash?: string | null
+    portalOtpExpires?: Date | string | null
+    portalOtpSentAt?: Date | string | null
+    portalLastLoginAt?: Date | string | null
+    group?: ClientGroupCreateNestedOneWithoutMembersInput
+    primaryForGroups?: ClientGroupCreateNestedManyWithoutPrimaryClientInput
+    invoices?: InvoiceCreateNestedManyWithoutClientInput
+    invoiceItems?: InvoiceItemCreateNestedManyWithoutClientInput
+    portalDocuments?: ClientDocumentCreateNestedManyWithoutClientInput
+    portalAuditLogs?: ClientPortalAuditLogCreateNestedManyWithoutClientInput
+    documentRequests?: DocumentRequestCreateNestedManyWithoutClientInput
+  }
+
+  export type ClientUncheckedCreateWithoutInboxThreadsInput = {
+    id?: string
+    name: string
+    mobile?: string | null
+    email?: string | null
+    gstNumber?: string | null
+    panNumber?: string | null
+    address?: string | null
+    city?: string | null
+    state?: string | null
+    pincode?: string | null
+    clientCommunication?: boolean | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    status?: $Enums.ClientStatus
+    groupId?: string | null
+    portalEnabled?: boolean
+    portalOtpHash?: string | null
+    portalOtpExpires?: Date | string | null
+    portalOtpSentAt?: Date | string | null
+    portalLastLoginAt?: Date | string | null
+    primaryForGroups?: ClientGroupUncheckedCreateNestedManyWithoutPrimaryClientInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutClientInput
+    invoiceItems?: InvoiceItemUncheckedCreateNestedManyWithoutClientInput
+    portalDocuments?: ClientDocumentUncheckedCreateNestedManyWithoutClientInput
+    portalAuditLogs?: ClientPortalAuditLogUncheckedCreateNestedManyWithoutClientInput
+    documentRequests?: DocumentRequestUncheckedCreateNestedManyWithoutClientInput
+  }
+
+  export type ClientCreateOrConnectWithoutInboxThreadsInput = {
+    where: ClientWhereUniqueInput
+    create: XOR<ClientCreateWithoutInboxThreadsInput, ClientUncheckedCreateWithoutInboxThreadsInput>
+  }
+
+  export type InboxMessageCreateWithoutThreadInput = {
+    id?: string
+    direction: $Enums.InboxDirection
+    messageId?: string | null
+    inReplyTo?: string | null
+    imapUid?: number | null
+    fromEmail: string
+    fromName?: string | null
+    toEmail: string
+    ccEmails?: string | null
+    subject: string
+    textBody?: string | null
+    htmlBody?: string | null
+    attachments?: NullableJsonNullValueInput | InputJsonValue
+    sentByUserId?: string | null
+    sentAt?: Date | string
+    createdAt?: Date | string
+  }
+
+  export type InboxMessageUncheckedCreateWithoutThreadInput = {
+    id?: string
+    direction: $Enums.InboxDirection
+    messageId?: string | null
+    inReplyTo?: string | null
+    imapUid?: number | null
+    fromEmail: string
+    fromName?: string | null
+    toEmail: string
+    ccEmails?: string | null
+    subject: string
+    textBody?: string | null
+    htmlBody?: string | null
+    attachments?: NullableJsonNullValueInput | InputJsonValue
+    sentByUserId?: string | null
+    sentAt?: Date | string
+    createdAt?: Date | string
+  }
+
+  export type InboxMessageCreateOrConnectWithoutThreadInput = {
+    where: InboxMessageWhereUniqueInput
+    create: XOR<InboxMessageCreateWithoutThreadInput, InboxMessageUncheckedCreateWithoutThreadInput>
+  }
+
+  export type InboxMessageCreateManyThreadInputEnvelope = {
+    data: InboxMessageCreateManyThreadInput | InboxMessageCreateManyThreadInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ClientUpsertWithoutInboxThreadsInput = {
+    update: XOR<ClientUpdateWithoutInboxThreadsInput, ClientUncheckedUpdateWithoutInboxThreadsInput>
+    create: XOR<ClientCreateWithoutInboxThreadsInput, ClientUncheckedCreateWithoutInboxThreadsInput>
+    where?: ClientWhereInput
+  }
+
+  export type ClientUpdateToOneWithWhereWithoutInboxThreadsInput = {
+    where?: ClientWhereInput
+    data: XOR<ClientUpdateWithoutInboxThreadsInput, ClientUncheckedUpdateWithoutInboxThreadsInput>
+  }
+
+  export type ClientUpdateWithoutInboxThreadsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    mobile?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    gstNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    panNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    clientCommunication?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumClientStatusFieldUpdateOperationsInput | $Enums.ClientStatus
+    portalEnabled?: BoolFieldUpdateOperationsInput | boolean
+    portalOtpHash?: NullableStringFieldUpdateOperationsInput | string | null
+    portalOtpExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    portalOtpSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    portalLastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    group?: ClientGroupUpdateOneWithoutMembersNestedInput
+    primaryForGroups?: ClientGroupUpdateManyWithoutPrimaryClientNestedInput
+    invoices?: InvoiceUpdateManyWithoutClientNestedInput
+    invoiceItems?: InvoiceItemUpdateManyWithoutClientNestedInput
+    portalDocuments?: ClientDocumentUpdateManyWithoutClientNestedInput
+    portalAuditLogs?: ClientPortalAuditLogUpdateManyWithoutClientNestedInput
+    documentRequests?: DocumentRequestUpdateManyWithoutClientNestedInput
+  }
+
+  export type ClientUncheckedUpdateWithoutInboxThreadsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    mobile?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    gstNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    panNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    state?: NullableStringFieldUpdateOperationsInput | string | null
+    pincode?: NullableStringFieldUpdateOperationsInput | string | null
+    clientCommunication?: NullableBoolFieldUpdateOperationsInput | boolean | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumClientStatusFieldUpdateOperationsInput | $Enums.ClientStatus
+    groupId?: NullableStringFieldUpdateOperationsInput | string | null
+    portalEnabled?: BoolFieldUpdateOperationsInput | boolean
+    portalOtpHash?: NullableStringFieldUpdateOperationsInput | string | null
+    portalOtpExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    portalOtpSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    portalLastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    primaryForGroups?: ClientGroupUncheckedUpdateManyWithoutPrimaryClientNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutClientNestedInput
+    invoiceItems?: InvoiceItemUncheckedUpdateManyWithoutClientNestedInput
+    portalDocuments?: ClientDocumentUncheckedUpdateManyWithoutClientNestedInput
+    portalAuditLogs?: ClientPortalAuditLogUncheckedUpdateManyWithoutClientNestedInput
+    documentRequests?: DocumentRequestUncheckedUpdateManyWithoutClientNestedInput
+  }
+
+  export type InboxMessageUpsertWithWhereUniqueWithoutThreadInput = {
+    where: InboxMessageWhereUniqueInput
+    update: XOR<InboxMessageUpdateWithoutThreadInput, InboxMessageUncheckedUpdateWithoutThreadInput>
+    create: XOR<InboxMessageCreateWithoutThreadInput, InboxMessageUncheckedCreateWithoutThreadInput>
+  }
+
+  export type InboxMessageUpdateWithWhereUniqueWithoutThreadInput = {
+    where: InboxMessageWhereUniqueInput
+    data: XOR<InboxMessageUpdateWithoutThreadInput, InboxMessageUncheckedUpdateWithoutThreadInput>
+  }
+
+  export type InboxMessageUpdateManyWithWhereWithoutThreadInput = {
+    where: InboxMessageScalarWhereInput
+    data: XOR<InboxMessageUpdateManyMutationInput, InboxMessageUncheckedUpdateManyWithoutThreadInput>
+  }
+
+  export type InboxMessageScalarWhereInput = {
+    AND?: InboxMessageScalarWhereInput | InboxMessageScalarWhereInput[]
+    OR?: InboxMessageScalarWhereInput[]
+    NOT?: InboxMessageScalarWhereInput | InboxMessageScalarWhereInput[]
+    id?: StringFilter<"InboxMessage"> | string
+    threadId?: StringFilter<"InboxMessage"> | string
+    direction?: EnumInboxDirectionFilter<"InboxMessage"> | $Enums.InboxDirection
+    messageId?: StringNullableFilter<"InboxMessage"> | string | null
+    inReplyTo?: StringNullableFilter<"InboxMessage"> | string | null
+    imapUid?: IntNullableFilter<"InboxMessage"> | number | null
+    fromEmail?: StringFilter<"InboxMessage"> | string
+    fromName?: StringNullableFilter<"InboxMessage"> | string | null
+    toEmail?: StringFilter<"InboxMessage"> | string
+    ccEmails?: StringNullableFilter<"InboxMessage"> | string | null
+    subject?: StringFilter<"InboxMessage"> | string
+    textBody?: StringNullableFilter<"InboxMessage"> | string | null
+    htmlBody?: StringNullableFilter<"InboxMessage"> | string | null
+    attachments?: JsonNullableFilter<"InboxMessage">
+    sentByUserId?: StringNullableFilter<"InboxMessage"> | string | null
+    sentAt?: DateTimeFilter<"InboxMessage"> | Date | string
+    createdAt?: DateTimeFilter<"InboxMessage"> | Date | string
+  }
+
+  export type InboxThreadCreateWithoutMessagesInput = {
+    id?: string
+    subject: string
+    normalizedSubject: string
+    participantEmail: string
+    participantName?: string | null
+    assignedToId?: string | null
+    status?: $Enums.InboxThreadStatus
+    isRead?: boolean
+    lastMessageAt?: Date | string
+    snippet?: string | null
+    taskId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    client?: ClientCreateNestedOneWithoutInboxThreadsInput
+  }
+
+  export type InboxThreadUncheckedCreateWithoutMessagesInput = {
+    id?: string
+    subject: string
+    normalizedSubject: string
+    clientId?: string | null
+    participantEmail: string
+    participantName?: string | null
+    assignedToId?: string | null
+    status?: $Enums.InboxThreadStatus
+    isRead?: boolean
+    lastMessageAt?: Date | string
+    snippet?: string | null
+    taskId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type InboxThreadCreateOrConnectWithoutMessagesInput = {
+    where: InboxThreadWhereUniqueInput
+    create: XOR<InboxThreadCreateWithoutMessagesInput, InboxThreadUncheckedCreateWithoutMessagesInput>
+  }
+
+  export type InboxThreadUpsertWithoutMessagesInput = {
+    update: XOR<InboxThreadUpdateWithoutMessagesInput, InboxThreadUncheckedUpdateWithoutMessagesInput>
+    create: XOR<InboxThreadCreateWithoutMessagesInput, InboxThreadUncheckedCreateWithoutMessagesInput>
+    where?: InboxThreadWhereInput
+  }
+
+  export type InboxThreadUpdateToOneWithWhereWithoutMessagesInput = {
+    where?: InboxThreadWhereInput
+    data: XOR<InboxThreadUpdateWithoutMessagesInput, InboxThreadUncheckedUpdateWithoutMessagesInput>
+  }
+
+  export type InboxThreadUpdateWithoutMessagesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    normalizedSubject?: StringFieldUpdateOperationsInput | string
+    participantEmail?: StringFieldUpdateOperationsInput | string
+    participantName?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumInboxThreadStatusFieldUpdateOperationsInput | $Enums.InboxThreadStatus
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    lastMessageAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    snippet?: NullableStringFieldUpdateOperationsInput | string | null
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    client?: ClientUpdateOneWithoutInboxThreadsNestedInput
+  }
+
+  export type InboxThreadUncheckedUpdateWithoutMessagesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    normalizedSubject?: StringFieldUpdateOperationsInput | string
+    clientId?: NullableStringFieldUpdateOperationsInput | string | null
+    participantEmail?: StringFieldUpdateOperationsInput | string
+    participantName?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumInboxThreadStatusFieldUpdateOperationsInput | $Enums.InboxThreadStatus
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    lastMessageAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    snippet?: NullableStringFieldUpdateOperationsInput | string | null
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ClientGroupCreateManyPrimaryClientInput = {
@@ -67963,6 +78405,41 @@ export namespace Prisma {
     ipAddress?: string | null
     userAgent?: string | null
     createdAt?: Date | string
+  }
+
+  export type DocumentRequestCreateManyClientInput = {
+    id?: string
+    taskId?: string | null
+    occurrenceId?: string | null
+    title: string
+    description?: string | null
+    status?: $Enums.DocumentRequestStatus
+    requestedById?: string | null
+    assignedToId?: string | null
+    documentId?: string | null
+    reviewNote?: string | null
+    dueDate?: Date | string | null
+    uploadedAt?: Date | string | null
+    reviewedAt?: Date | string | null
+    reviewedById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type InboxThreadCreateManyClientInput = {
+    id?: string
+    subject: string
+    normalizedSubject: string
+    participantEmail: string
+    participantName?: string | null
+    assignedToId?: string | null
+    status?: $Enums.InboxThreadStatus
+    isRead?: boolean
+    lastMessageAt?: Date | string
+    snippet?: string | null
+    taskId?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type ClientGroupUpdateWithoutPrimaryClientInput = {
@@ -68188,6 +78665,7 @@ export namespace Prisma {
     category?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    documentRequests?: DocumentRequestUpdateManyWithoutDocumentNestedInput
   }
 
   export type ClientDocumentUncheckedUpdateWithoutClientInput = {
@@ -68201,6 +78679,7 @@ export namespace Prisma {
     category?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    documentRequests?: DocumentRequestUncheckedUpdateManyWithoutDocumentNestedInput
   }
 
   export type ClientDocumentUncheckedUpdateManyWithoutClientInput = {
@@ -68247,6 +78726,113 @@ export namespace Prisma {
     ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
     userAgent?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DocumentRequestUpdateWithoutClientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumDocumentRequestStatusFieldUpdateOperationsInput | $Enums.DocumentRequestStatus
+    requestedById?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNote?: NullableStringFieldUpdateOperationsInput | string | null
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    uploadedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    task?: TaskUpdateOneWithoutDocumentRequestsNestedInput
+    occurrence?: TaskOccurrenceUpdateOneWithoutDocumentRequestsNestedInput
+    document?: ClientDocumentUpdateOneWithoutDocumentRequestsNestedInput
+  }
+
+  export type DocumentRequestUncheckedUpdateWithoutClientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    occurrenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumDocumentRequestStatusFieldUpdateOperationsInput | $Enums.DocumentRequestStatus
+    requestedById?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    documentId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNote?: NullableStringFieldUpdateOperationsInput | string | null
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    uploadedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DocumentRequestUncheckedUpdateManyWithoutClientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    occurrenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumDocumentRequestStatusFieldUpdateOperationsInput | $Enums.DocumentRequestStatus
+    requestedById?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    documentId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNote?: NullableStringFieldUpdateOperationsInput | string | null
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    uploadedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InboxThreadUpdateWithoutClientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    normalizedSubject?: StringFieldUpdateOperationsInput | string
+    participantEmail?: StringFieldUpdateOperationsInput | string
+    participantName?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumInboxThreadStatusFieldUpdateOperationsInput | $Enums.InboxThreadStatus
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    lastMessageAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    snippet?: NullableStringFieldUpdateOperationsInput | string | null
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    messages?: InboxMessageUpdateManyWithoutThreadNestedInput
+  }
+
+  export type InboxThreadUncheckedUpdateWithoutClientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    normalizedSubject?: StringFieldUpdateOperationsInput | string
+    participantEmail?: StringFieldUpdateOperationsInput | string
+    participantName?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumInboxThreadStatusFieldUpdateOperationsInput | $Enums.InboxThreadStatus
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    lastMessageAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    snippet?: NullableStringFieldUpdateOperationsInput | string | null
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    messages?: InboxMessageUncheckedUpdateManyWithoutThreadNestedInput
+  }
+
+  export type InboxThreadUncheckedUpdateManyWithoutClientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    subject?: StringFieldUpdateOperationsInput | string
+    normalizedSubject?: StringFieldUpdateOperationsInput | string
+    participantEmail?: StringFieldUpdateOperationsInput | string
+    participantName?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumInboxThreadStatusFieldUpdateOperationsInput | $Enums.InboxThreadStatus
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    lastMessageAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    snippet?: NullableStringFieldUpdateOperationsInput | string | null
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ProjectHeadCreateManyProjectInput = {
@@ -68322,6 +78908,7 @@ export namespace Prisma {
     customValues?: TaskCustomValueUpdateManyWithoutTaskNestedInput
     emailLogs?: EmailLogUpdateManyWithoutTaskNestedInput
     invoiceItems?: InvoiceItemUpdateManyWithoutTaskNestedInput
+    documentRequests?: DocumentRequestUpdateManyWithoutTaskNestedInput
   }
 
   export type TaskUncheckedUpdateWithoutProjectInput = {
@@ -68353,6 +78940,7 @@ export namespace Prisma {
     customValues?: TaskCustomValueUncheckedUpdateManyWithoutTaskNestedInput
     emailLogs?: EmailLogUncheckedUpdateManyWithoutTaskNestedInput
     invoiceItems?: InvoiceItemUncheckedUpdateManyWithoutTaskNestedInput
+    documentRequests?: DocumentRequestUncheckedUpdateManyWithoutTaskNestedInput
   }
 
   export type TaskUncheckedUpdateManyWithoutProjectInput = {
@@ -68463,6 +79051,25 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
+  export type DocumentRequestCreateManyTaskInput = {
+    id?: string
+    clientId: string
+    occurrenceId?: string | null
+    title: string
+    description?: string | null
+    status?: $Enums.DocumentRequestStatus
+    requestedById?: string | null
+    assignedToId?: string | null
+    documentId?: string | null
+    reviewNote?: string | null
+    dueDate?: Date | string | null
+    uploadedAt?: Date | string | null
+    reviewedAt?: Date | string | null
+    reviewedById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type TaskAssigneeUpdateWithoutTaskInput = {
     id?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
@@ -68502,6 +79109,7 @@ export namespace Prisma {
     startEmailSent?: BoolFieldUpdateOperationsInput | boolean
     startEmailSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     assignees?: TaskOccurrenceAssigneeUpdateManyWithoutOccurrenceNestedInput
+    documentRequests?: DocumentRequestUpdateManyWithoutOccurrenceNestedInput
     attachments?: TaskOccurrenceAttachmentUpdateManyWithoutOccurrenceNestedInput
     emailLogs?: EmailLogUpdateManyWithoutOccurrenceNestedInput
   }
@@ -68530,6 +79138,7 @@ export namespace Prisma {
     startEmailSent?: BoolFieldUpdateOperationsInput | boolean
     startEmailSentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     assignees?: TaskOccurrenceAssigneeUncheckedUpdateManyWithoutOccurrenceNestedInput
+    documentRequests?: DocumentRequestUncheckedUpdateManyWithoutOccurrenceNestedInput
     attachments?: TaskOccurrenceAttachmentUncheckedUpdateManyWithoutOccurrenceNestedInput
     emailLogs?: EmailLogUncheckedUpdateManyWithoutOccurrenceNestedInput
   }
@@ -68721,6 +79330,63 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type DocumentRequestUpdateWithoutTaskInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumDocumentRequestStatusFieldUpdateOperationsInput | $Enums.DocumentRequestStatus
+    requestedById?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNote?: NullableStringFieldUpdateOperationsInput | string | null
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    uploadedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    client?: ClientUpdateOneRequiredWithoutDocumentRequestsNestedInput
+    occurrence?: TaskOccurrenceUpdateOneWithoutDocumentRequestsNestedInput
+    document?: ClientDocumentUpdateOneWithoutDocumentRequestsNestedInput
+  }
+
+  export type DocumentRequestUncheckedUpdateWithoutTaskInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientId?: StringFieldUpdateOperationsInput | string
+    occurrenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumDocumentRequestStatusFieldUpdateOperationsInput | $Enums.DocumentRequestStatus
+    requestedById?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    documentId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNote?: NullableStringFieldUpdateOperationsInput | string | null
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    uploadedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DocumentRequestUncheckedUpdateManyWithoutTaskInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientId?: StringFieldUpdateOperationsInput | string
+    occurrenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumDocumentRequestStatusFieldUpdateOperationsInput | $Enums.DocumentRequestStatus
+    requestedById?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    documentId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNote?: NullableStringFieldUpdateOperationsInput | string | null
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    uploadedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type TaskCustomValueCreateManyFieldInput = {
     id?: string
     taskId: string
@@ -68748,6 +79414,25 @@ export namespace Prisma {
   export type TaskOccurrenceAssigneeCreateManyOccurrenceInput = {
     id?: string
     userId: string
+  }
+
+  export type DocumentRequestCreateManyOccurrenceInput = {
+    id?: string
+    clientId: string
+    taskId?: string | null
+    title: string
+    description?: string | null
+    status?: $Enums.DocumentRequestStatus
+    requestedById?: string | null
+    assignedToId?: string | null
+    documentId?: string | null
+    reviewNote?: string | null
+    dueDate?: Date | string | null
+    uploadedAt?: Date | string | null
+    reviewedAt?: Date | string | null
+    reviewedById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type TaskOccurrenceAttachmentCreateManyOccurrenceInput = {
@@ -68782,6 +79467,63 @@ export namespace Prisma {
   export type TaskOccurrenceAssigneeUncheckedUpdateManyWithoutOccurrenceInput = {
     id?: StringFieldUpdateOperationsInput | string
     userId?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type DocumentRequestUpdateWithoutOccurrenceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumDocumentRequestStatusFieldUpdateOperationsInput | $Enums.DocumentRequestStatus
+    requestedById?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNote?: NullableStringFieldUpdateOperationsInput | string | null
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    uploadedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    client?: ClientUpdateOneRequiredWithoutDocumentRequestsNestedInput
+    task?: TaskUpdateOneWithoutDocumentRequestsNestedInput
+    document?: ClientDocumentUpdateOneWithoutDocumentRequestsNestedInput
+  }
+
+  export type DocumentRequestUncheckedUpdateWithoutOccurrenceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientId?: StringFieldUpdateOperationsInput | string
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumDocumentRequestStatusFieldUpdateOperationsInput | $Enums.DocumentRequestStatus
+    requestedById?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    documentId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNote?: NullableStringFieldUpdateOperationsInput | string | null
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    uploadedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DocumentRequestUncheckedUpdateManyWithoutOccurrenceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientId?: StringFieldUpdateOperationsInput | string
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumDocumentRequestStatusFieldUpdateOperationsInput | $Enums.DocumentRequestStatus
+    requestedById?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    documentId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNote?: NullableStringFieldUpdateOperationsInput | string | null
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    uploadedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type TaskOccurrenceAttachmentUpdateWithoutOccurrenceInput = {
@@ -69300,6 +80042,8 @@ export namespace Prisma {
     invoiceItems?: InvoiceItemUpdateManyWithoutClientNestedInput
     portalDocuments?: ClientDocumentUpdateManyWithoutClientNestedInput
     portalAuditLogs?: ClientPortalAuditLogUpdateManyWithoutClientNestedInput
+    documentRequests?: DocumentRequestUpdateManyWithoutClientNestedInput
+    inboxThreads?: InboxThreadUpdateManyWithoutClientNestedInput
   }
 
   export type ClientUncheckedUpdateWithoutGroupInput = {
@@ -69327,6 +80071,8 @@ export namespace Prisma {
     invoiceItems?: InvoiceItemUncheckedUpdateManyWithoutClientNestedInput
     portalDocuments?: ClientDocumentUncheckedUpdateManyWithoutClientNestedInput
     portalAuditLogs?: ClientPortalAuditLogUncheckedUpdateManyWithoutClientNestedInput
+    documentRequests?: DocumentRequestUncheckedUpdateManyWithoutClientNestedInput
+    inboxThreads?: InboxThreadUncheckedUpdateManyWithoutClientNestedInput
   }
 
   export type ClientUncheckedUpdateManyWithoutGroupInput = {
@@ -69576,6 +80322,158 @@ export namespace Prisma {
     paidAt?: DateTimeFieldUpdateOperationsInput | Date | string
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     recordedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DocumentRequestCreateManyDocumentInput = {
+    id?: string
+    clientId: string
+    taskId?: string | null
+    occurrenceId?: string | null
+    title: string
+    description?: string | null
+    status?: $Enums.DocumentRequestStatus
+    requestedById?: string | null
+    assignedToId?: string | null
+    reviewNote?: string | null
+    dueDate?: Date | string | null
+    uploadedAt?: Date | string | null
+    reviewedAt?: Date | string | null
+    reviewedById?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DocumentRequestUpdateWithoutDocumentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumDocumentRequestStatusFieldUpdateOperationsInput | $Enums.DocumentRequestStatus
+    requestedById?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNote?: NullableStringFieldUpdateOperationsInput | string | null
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    uploadedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    client?: ClientUpdateOneRequiredWithoutDocumentRequestsNestedInput
+    task?: TaskUpdateOneWithoutDocumentRequestsNestedInput
+    occurrence?: TaskOccurrenceUpdateOneWithoutDocumentRequestsNestedInput
+  }
+
+  export type DocumentRequestUncheckedUpdateWithoutDocumentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientId?: StringFieldUpdateOperationsInput | string
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    occurrenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumDocumentRequestStatusFieldUpdateOperationsInput | $Enums.DocumentRequestStatus
+    requestedById?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNote?: NullableStringFieldUpdateOperationsInput | string | null
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    uploadedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DocumentRequestUncheckedUpdateManyWithoutDocumentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    clientId?: StringFieldUpdateOperationsInput | string
+    taskId?: NullableStringFieldUpdateOperationsInput | string | null
+    occurrenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    title?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumDocumentRequestStatusFieldUpdateOperationsInput | $Enums.DocumentRequestStatus
+    requestedById?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedToId?: NullableStringFieldUpdateOperationsInput | string | null
+    reviewNote?: NullableStringFieldUpdateOperationsInput | string | null
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    uploadedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    reviewedById?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InboxMessageCreateManyThreadInput = {
+    id?: string
+    direction: $Enums.InboxDirection
+    messageId?: string | null
+    inReplyTo?: string | null
+    imapUid?: number | null
+    fromEmail: string
+    fromName?: string | null
+    toEmail: string
+    ccEmails?: string | null
+    subject: string
+    textBody?: string | null
+    htmlBody?: string | null
+    attachments?: NullableJsonNullValueInput | InputJsonValue
+    sentByUserId?: string | null
+    sentAt?: Date | string
+    createdAt?: Date | string
+  }
+
+  export type InboxMessageUpdateWithoutThreadInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    direction?: EnumInboxDirectionFieldUpdateOperationsInput | $Enums.InboxDirection
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+    inReplyTo?: NullableStringFieldUpdateOperationsInput | string | null
+    imapUid?: NullableIntFieldUpdateOperationsInput | number | null
+    fromEmail?: StringFieldUpdateOperationsInput | string
+    fromName?: NullableStringFieldUpdateOperationsInput | string | null
+    toEmail?: StringFieldUpdateOperationsInput | string
+    ccEmails?: NullableStringFieldUpdateOperationsInput | string | null
+    subject?: StringFieldUpdateOperationsInput | string
+    textBody?: NullableStringFieldUpdateOperationsInput | string | null
+    htmlBody?: NullableStringFieldUpdateOperationsInput | string | null
+    attachments?: NullableJsonNullValueInput | InputJsonValue
+    sentByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InboxMessageUncheckedUpdateWithoutThreadInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    direction?: EnumInboxDirectionFieldUpdateOperationsInput | $Enums.InboxDirection
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+    inReplyTo?: NullableStringFieldUpdateOperationsInput | string | null
+    imapUid?: NullableIntFieldUpdateOperationsInput | number | null
+    fromEmail?: StringFieldUpdateOperationsInput | string
+    fromName?: NullableStringFieldUpdateOperationsInput | string | null
+    toEmail?: StringFieldUpdateOperationsInput | string
+    ccEmails?: NullableStringFieldUpdateOperationsInput | string | null
+    subject?: StringFieldUpdateOperationsInput | string
+    textBody?: NullableStringFieldUpdateOperationsInput | string | null
+    htmlBody?: NullableStringFieldUpdateOperationsInput | string | null
+    attachments?: NullableJsonNullValueInput | InputJsonValue
+    sentByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InboxMessageUncheckedUpdateManyWithoutThreadInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    direction?: EnumInboxDirectionFieldUpdateOperationsInput | $Enums.InboxDirection
+    messageId?: NullableStringFieldUpdateOperationsInput | string | null
+    inReplyTo?: NullableStringFieldUpdateOperationsInput | string | null
+    imapUid?: NullableIntFieldUpdateOperationsInput | number | null
+    fromEmail?: StringFieldUpdateOperationsInput | string
+    fromName?: NullableStringFieldUpdateOperationsInput | string | null
+    toEmail?: StringFieldUpdateOperationsInput | string
+    ccEmails?: NullableStringFieldUpdateOperationsInput | string | null
+    subject?: StringFieldUpdateOperationsInput | string
+    textBody?: NullableStringFieldUpdateOperationsInput | string | null
+    htmlBody?: NullableStringFieldUpdateOperationsInput | string | null
+    attachments?: NullableJsonNullValueInput | InputJsonValue
+    sentByUserId?: NullableStringFieldUpdateOperationsInput | string | null
+    sentAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 

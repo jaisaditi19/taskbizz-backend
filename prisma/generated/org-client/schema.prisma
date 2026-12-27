@@ -41,6 +41,7 @@ model Client {
   portalDocuments   ClientDocument[]
   portalAuditLogs   ClientPortalAuditLog[]
   documentRequests  DocumentRequest[]
+  inboxThreads      InboxThread[]
 
   @@index([groupId])
 }
@@ -974,4 +975,127 @@ model DocumentRequest {
   @@index([clientId, status])
   @@index([taskId])
   @@index([occurrenceId])
+}
+
+/**
+ * ==========================================================================
+ * Organization Custom Outbound Email (SMTP) Config (Org DB)
+ * ==========================================================================
+ */
+
+model OrgEmailConfig {
+  id                String    @id @default(uuid())
+  addonEnabled      Boolean   @default(false)
+  isEnabled         Boolean   @default(false)
+  provider          String    @default("CUSTOM_SMTP") // CUSTOM_SMTP | GMAIL | ZOHO | OUTLOOK
+  fromName          String
+  fromEmail         String
+  replyTo           String?
+  smtpHost          String
+  smtpPort          Int       @default(465)
+  smtpSecure        Boolean   @default(true)
+  smtpUser          String
+  smtpPassEncrypted String
+  lastVerifiedAt    DateTime?
+  lastError         String?
+
+  // Inbound IMAP sync for Shared Team Inbox
+  imapEnabled   Boolean   @default(false)
+  imapHost      String?
+  imapPort      Int       @default(993)
+  imapSecure    Boolean   @default(true)
+  lastSyncedUid Int       @default(0)
+  lastSyncedAt  DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+/**
+ * ==========================================================================
+ * Shared Team Inbox (Org DB)
+ * ==========================================================================
+ */
+
+enum InboxThreadStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  ARCHIVED
+}
+
+enum InboxDirection {
+  INBOUND
+  OUTBOUND
+}
+
+model InboxThread {
+  id                String            @id @default(uuid())
+  subject           String
+  normalizedSubject String
+  clientId          String?
+  client            Client?           @relation(fields: [clientId], references: [id], onDelete: SetNull)
+  participantEmail  String
+  participantName   String?
+  assignedToId      String?
+  status            InboxThreadStatus @default(OPEN)
+  isRead            Boolean           @default(false)
+  lastMessageAt     DateTime          @default(now())
+  snippet           String?
+  taskId            String?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  messages InboxMessage[]
+
+  @@index([status, lastMessageAt])
+  @@index([assignedToId])
+  @@index([clientId])
+  @@index([participantEmail])
+}
+
+model InboxMessage {
+  id           String         @id @default(uuid())
+  threadId     String
+  thread       InboxThread    @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  direction    InboxDirection
+  messageId    String?        @unique
+  inReplyTo    String?
+  imapUid      Int?
+  fromEmail    String
+  fromName     String?
+  toEmail      String
+  ccEmails     String?
+  subject      String
+  textBody     String?
+  htmlBody     String?
+  attachments  Json?
+  sentByUserId String?
+  sentAt       DateTime       @default(now())
+  createdAt    DateTime       @default(now())
+
+  @@index([threadId, sentAt])
+}
+
+model AuditLog {
+  id           String   @id @default(uuid())
+  actorId      String?
+  actorName    String?
+  actorEmail   String?
+  actorRole    String?
+  action       String
+  method       String
+  path         String
+  resourceType String
+  resourceId   String?
+  statusCode   Int
+  details      Json?
+  ipAddress    String?
+  userAgent    String?
+  createdAt    DateTime @default(now())
+
+  @@index([actorId])
+  @@index([resourceType])
+  @@index([action])
+  @@index([createdAt])
 }

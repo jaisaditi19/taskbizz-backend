@@ -6,7 +6,7 @@ import axios from "axios";
 import { PrismaClient as CorePrisma } from "@prisma/client";
 import { PrismaClient as OrgPrisma } from "../../prisma/generated/org-client";
 import { getOrgDbUrl } from "../utils/dbUrl";
-import { sendTaskEmail } from "../utils/mailerSend";
+import { sendOrgEmail } from "../utils/orgEmailDispatcher";
 import redisClient from "../utils/redisClient";
 import { acquireLock, releaseLock } from "../utils/locks";
 import { getCachedFileUrlFromSpaces } from "../utils/spacesUtils";
@@ -455,7 +455,7 @@ async function processTenant(org: { id: string; dbName: string }) {
                 occurrence: occ,
               });
 
-            await sendTaskEmail({
+            await sendOrgEmail(tenant, {
               to: recipient,
               subject,
               text,

@@ -8,7 +8,7 @@ exports.processLicenseReminders = processLicenseReminders;
 exports.startLicenseMailer = startLicenseMailer;
 const node_cron_1 = __importDefault(require("node-cron"));
 const container_1 = require("../di/container");
-const mailerSend_1 = require("../utils/mailerSend");
+const orgEmailDispatcher_1 = require("../utils/orgEmailDispatcher");
 const CRON_SCHEDULE = "0 8 * * *";
 const CRON_TIMEZONE = "Asia/Kolkata";
 let running = false;
@@ -46,7 +46,7 @@ function getReminderLabel(offsetDays) {
 /* -------------------------------------------------------
    Individual license email
 ------------------------------------------------------- */
-async function sendLicenseReminderEmail({ recipient, license, offsetDays, orgName, }) {
+async function sendLicenseReminderEmail({ orgPrisma, recipient, license, offsetDays, orgName, }) {
     const expiryDate = formatDate(license.expiresOn);
     const reminderLabel = getReminderLabel(offsetDays);
     const subject = `License Reminder: ${license.title} ${reminderLabel}`;
@@ -131,7 +131,7 @@ ${orgName}`;
       </div>
     </div>
   `;
-    await (0, mailerSend_1.sendTaskEmail)({
+    await (0, orgEmailDispatcher_1.sendOrgEmail)(orgPrisma, {
         to: recipient.email,
         subject,
         text,
@@ -254,6 +254,7 @@ async function processOrganization(orgId) {
                 const responsible = responsibleMap.get(license.responsibleId);
                 if (responsible?.email) {
                     await sendLicenseReminderEmail({
+                        orgPrisma,
                         recipient: {
                             email: responsible.email,
                             name: responsible.name,
@@ -279,6 +280,7 @@ async function processOrganization(orgId) {
                 const client = clientMap.get(license.clientId);
                 if (client?.email) {
                     await sendLicenseReminderEmail({
+                        orgPrisma,
                         recipient: {
                             email: client.email,
                             name: client.name,
@@ -429,7 +431,7 @@ Please review these licenses in TaskBizz.
          */
         for (const admin of adminRecipients) {
             try {
-                await (0, mailerSend_1.sendTaskEmail)({
+                await (0, orgEmailDispatcher_1.sendOrgEmail)(orgPrisma, {
                     to: admin.email,
                     subject: `License Expiry Summary — ${unassignedForAdmin.length} License(s)`,
                     text: adminText,

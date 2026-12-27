@@ -690,6 +690,9 @@ export const loginUser = async (req: Request, res: Response) => {
           phoneIdentifier ? { phone: phoneIdentifier } : undefined,
         ].filter(Boolean) as any,
       },
+      include: {
+        organization: { select: { mfaEnforced: true } },
+      },
     });
 
     if (!user || !user.password) {
@@ -768,6 +771,33 @@ export const loginUser = async (req: Request, res: Response) => {
         failedLoginAttempts: 0,
       },
     });
+
+    // Enforce Org-level MFA if enabled by the Org Admin
+    if (user.organization?.mfaEnforced) {
+      if (user.twoFactorEnabled && user.twoFactorSecretEnc) {
+        const tempToken = jwt.sign(
+          { id: user.id, purpose: "2FA_CHALLENGE" },
+          process.env.JWT_SECRET!,
+          { expiresIn: "5m" }
+        );
+        return res.status(200).json({
+          requires2FA: true,
+          tempToken,
+          userId: user.id,
+        });
+      } else {
+        const setupToken = jwt.sign(
+          { id: user.id, purpose: "2FA_SETUP" },
+          process.env.JWT_SECRET!,
+          { expiresIn: "10m" }
+        );
+        return res.status(200).json({
+          requires2FASetup: true,
+          setupToken,
+          userId: user.id,
+        });
+      }
+    }
 
     // Sign tokens
     const accessToken = signAccessToken({

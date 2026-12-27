@@ -3,7 +3,7 @@ import type { Request, Response } from "express";
 import crypto from "crypto";
 import jwt from "jsonwebtoken";
 import { getCorePrisma, getOrgPrisma } from "../di/container";
-import { sendAuthEmail } from "../utils/mailerSend";
+import { sendOrgEmail } from "../utils/orgEmailDispatcher";
 import { paiseToRupees } from "../config/walletRates";
 import { generateClientInvoiceBuffer } from "../utils/clientInvoicePdf";
 import {
@@ -193,7 +193,7 @@ export async function requestClientOtp(req: Request, res: Response) {
       },
     });
 
-    await sendAuthEmail({
+    await sendOrgEmail(orgPrisma, {
       to: client.email,
       subject: `${otp} is your ${org.name} Client Portal OTP`,
       text: `Hello ${client.name},\n\nYour OTP to sign in to the ${org.name} Client Portal is: ${otp}\n\nThis OTP is valid for 10 minutes.`,

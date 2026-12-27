@@ -5,7 +5,7 @@ import pLimit from "p-limit";
 
 import { getCorePrisma, getOrgPrisma } from "../di/container";
 
-import { sendTaskEmail } from "../utils/mailerSend";
+import { sendOrgEmail } from "../utils/orgEmailDispatcher";
 import redisClient from "../utils/redisClient";
 import { acquireLock, releaseLock } from "../utils/locks";
 
@@ -141,7 +141,7 @@ async function sendReportToRecipient({
   // SEND EMAIL
   // ==================================================
 
-  await sendTaskEmail({
+  await sendOrgEmail(tenant, {
     to: recipient.email,
     subject,
     text,

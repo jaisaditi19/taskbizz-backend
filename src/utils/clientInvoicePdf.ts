@@ -4,6 +4,7 @@ import { PutObjectCommand, GetObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { spaces } from "../config/spaces";
 import { sendTaskEmail } from "./mailerSend";
+import { sendOrgEmail } from "./orgEmailDispatcher";
 import { formatRupees, paiseToRupees } from "../config/walletRates";
 
 function formatPdfCurrency(paise: number): string {
@@ -464,6 +465,7 @@ export async function sendClientInvoiceEmail(params: {
   dueDate: Date | string;
   pdfBuffer: Buffer;
   pdfUrl?: string | null;
+  orgPrisma?: any;
 }) {
   const {
     to,
@@ -475,6 +477,7 @@ export async function sendClientInvoiceEmail(params: {
     dueDate,
     pdfBuffer,
     pdfUrl,
+    orgPrisma,
   } = params;
 
   const totalFmt = formatRupees(totalPaise);
@@ -518,7 +521,7 @@ export async function sendClientInvoiceEmail(params: {
     </div>
   `;
 
-  await sendTaskEmail({
+  const emailPayload = {
     to,
     subject,
     text,
@@ -529,5 +532,11 @@ export async function sendClientInvoiceEmail(params: {
         content: pdfBuffer,
       },
     ],
-  });
+  };
+
+  if (orgPrisma) {
+    await sendOrgEmail(orgPrisma, emailPayload);
+  } else {
+    await sendTaskEmail(emailPayload);
+  }
 }

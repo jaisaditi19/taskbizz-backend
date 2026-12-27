@@ -5,9 +5,16 @@ const reportController_1 = require("../controllers/reportController");
 const auth_1 = require("../middlewares/auth");
 const authorize_1 = require("../middlewares/authorize");
 const generateTaskReport_1 = require("../reports/generateTaskReport");
+const dashboardController_1 = require("../controllers/dashboardController");
+const customReportController_1 = require("../controllers/customReportController");
 const router = (0, express_1.Router)();
 // Only allow authenticated users to create org
 router.get("/employee-summary", auth_1.authenticate, (0, authorize_1.authorizeAny)(["ADMIN", "MANAGER"]), reportController_1.getEmployeeSummaryReport);
 router.get("/employee-summary/export", auth_1.authenticate, (0, authorize_1.authorizeAny)(["ADMIN", "MANAGER"]), reportController_1.exportEmployeeSummaryReport);
 router.post("/tasks", auth_1.authenticate, (0, authorize_1.authorizeAny)(["ADMIN", "MANAGER"]), generateTaskReport_1.generateTaskReport);
+router.get("/dashboard", auth_1.authenticate, dashboardController_1.getInteractiveDashboard);
+router.get("/dashboard/drilldown", auth_1.authenticate, dashboardController_1.getDashboardDrilldown);
+router.get("/custom/meta", auth_1.authenticate, customReportController_1.getCustomReportMeta);
+router.post("/custom/run", auth_1.authenticate, customReportController_1.runCustomReport);
+router.post("/custom/export", auth_1.authenticate, customReportController_1.exportCustomReport);
 exports.default = router;

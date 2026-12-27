@@ -1,7 +1,7 @@
 // src/controllers/clientPortalAdminController.ts
 import type { Request, Response } from "express";
 import { getCorePrisma, getOrgPrisma } from "../di/container";
-import { sendAuthEmail } from "../utils/mailerSend";
+import { sendOrgEmail } from "../utils/orgEmailDispatcher";
 import { sendTaskBizzServiceUpdate } from "../integrations/whatsapp/myoperator";
 import { logClientPortalActivity } from "../utils/clientPortalAudit";
 
@@ -123,7 +123,7 @@ export async function sendClientPortalInvite(req: Request, res: Response) {
 
     let emailSent = false;
     if (sendEmail && client.email) {
-      await sendAuthEmail({
+      await sendOrgEmail(prisma, {
         to: client.email,
         subject: `You're invited to the ${org?.name || "TaskBizz"} Client Portal`,
         text: `Hello ${client.name},\n\n${org?.name || "Your firm"} has enabled Client Portal access for you.\n\nSign in using your registered email (${client.email}) via OTP at:\n${portalUrl}\n\nThank you!`,

@@ -895,6 +895,7 @@ async function sendInvoice(req, res) {
                 dueDate: invoice.dueDate,
                 pdfBuffer,
                 pdfUrl,
+                orgPrisma: prisma,
             });
             emailSent = true;
         }

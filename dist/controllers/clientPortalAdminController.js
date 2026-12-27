@@ -5,7 +5,7 @@ exports.sendClientPortalInvite = sendClientPortalInvite;
 exports.listClientPortalAuditLogs = listClientPortalAuditLogs;
 exports.getClientPortalAuditLogsByClient = getClientPortalAuditLogsByClient;
 const container_1 = require("../di/container");
-const mailerSend_1 = require("../utils/mailerSend");
+const orgEmailDispatcher_1 = require("../utils/orgEmailDispatcher");
 const myoperator_1 = require("../integrations/whatsapp/myoperator");
 const clientPortalAudit_1 = require("../utils/clientPortalAudit");
 async function resolveOrgPrisma(req) {
@@ -113,7 +113,7 @@ async function sendClientPortalInvite(req, res) {
         const portalUrl = `${portalBase}/c/${orgSlug}/login`;
         let emailSent = false;
         if (sendEmail && client.email) {
-            await (0, mailerSend_1.sendAuthEmail)({
+            await (0, orgEmailDispatcher_1.sendOrgEmail)(prisma, {
                 to: client.email,
                 subject: `You're invited to the ${org?.name || "TaskBizz"} Client Portal`,
                 text: `Hello ${client.name},\n\n${org?.name || "Your firm"} has enabled Client Portal access for you.\n\nSign in using your registered email (${client.email}) via OTP at:\n${portalUrl}\n\nThank you!`,

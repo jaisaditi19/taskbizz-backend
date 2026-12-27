@@ -42,12 +42,16 @@ import invoiceRoutes from "./routes/invoice";
 import clientPortalRoutes from "./routes/clientPortal";
 import documentRequestRoutes from "./routes/documentRequest";
 import superAdminRoutes from "./routes/superAdmin";
+import inboxRoutes from "./routes/inbox";
+import auditLogRoutes from "./routes/auditLog";
+import { auditMiddleware } from "./middlewares/auditMiddleware";
 
 // Jobs / other middlewares
 import "./jobs/cleanup";
 import "./jobs/cronMailer";
 import { startDailyReportMailer } from "./jobs/dailyReportMailer";
 import { startSubscriptionExpiryCron } from "./jobs/subscriptionExpiryCron";
+import { startInboxSyncCron } from "./jobs/inboxSyncCron";
 // import { startLicenseMailer } from "./jobs/licenseMailer";
 import {
   initGstSyncWorkerIfNeeded,
@@ -186,6 +190,7 @@ app.use("/api/super-admin", superAdminRoutes);
 app.use(authenticate);
 app.use(orgMiddleware);
 app.use(attachSubscriptionContext);
+app.use(auditMiddleware);
 
 // ---------- Routes (protected) ----------
 app.use("/api/payment", paymentRoutes);
@@ -211,7 +216,9 @@ app.use("/api/documents", documentRoutes);
 app.use("/api/wallet", walletRoutes);
 app.use("/api/client-groups", clientGroupRoutes);
 app.use("/api/invoices", invoiceRoutes);
+app.use("/api/audit-logs", auditLogRoutes);
 app.use("/api/document-requests", documentRequestRoutes);
+app.use("/api/inbox", inboxRoutes);
 
 // ---------- Start server & graceful shutdown ----------
 const PORT = process.env.PORT || 8080;
@@ -221,6 +228,7 @@ initPrismaAndFactories()
     startDailyReportMailer();
 
     startSubscriptionExpiryCron();
+    startInboxSyncCron();
     // startLicenseMailer();
     // GST sync worker starts strictly on-demand when a sync job is queued (0 startup Redis calls)
 

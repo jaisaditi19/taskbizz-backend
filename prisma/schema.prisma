@@ -33,6 +33,10 @@ model User {
   departmentId        String?
   failedLoginAttempts Int?           @default(0)
   forcePasswordReset  Boolean?       @default(false)
+  twoFactorEnabled    Boolean        @default(false)
+  twoFactorSecretEnc  String?
+  twoFactorPendingSecretEnc String?
+  twoFactorBackupCodes Json?
   payments            Payment[]
   refreshTokens       RefreshToken[]
   department          Department?    @relation(fields: [departmentId], references: [id])
@@ -76,14 +80,16 @@ model PlanPrice {
 }
 
 model Organization {
-  id            String         @id @default(uuid())
-  name          String
-  dbName        String         @unique
-  logoUrl       String?
-  industry      String?
-  ownerId       String?
-  subscriptions Subscription[]
-  users         User[]
+  id                String         @id @default(uuid())
+  name              String
+  dbName            String         @unique
+  logoUrl           String?
+  industry          String?
+  ownerId           String?
+  emailAddonEnabled Boolean        @default(false)
+  mfaEnforced       Boolean        @default(false)
+  subscriptions     Subscription[]
+  users             User[]
 }
 
 model Subscription {

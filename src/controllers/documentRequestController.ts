@@ -2,7 +2,7 @@
 import type { Request, Response } from "express";
 import { getCorePrisma, getOrgPrisma } from "../di/container";
 import { getCachedFileUrlFromSpaces } from "../utils/spacesUtils";
-import { sendAuthEmail } from "../utils/mailerSend";
+import { sendOrgEmail } from "../utils/orgEmailDispatcher";
 import { sendTaskBizzServiceUpdate } from "../integrations/whatsapp/myoperator";
 
 async function resolveOrgPrisma(req: Request) {
@@ -159,7 +159,7 @@ export async function createDocumentRequests(req: Request, res: Response) {
           .map((d: any) => `- ${d.title}${d.description ? ` (${d.description})` : ""}`)
           .join("\n");
 
-        await sendAuthEmail({
+        await sendOrgEmail(prisma, {
           to: client.email,
           subject: `Document Request from ${orgName}`,
           text: `Hello ${client.name},\n\n${orgName} has requested the following document(s):\n${listText}\n\nPlease upload them in your Client Portal:\n${portalUrl}`,
