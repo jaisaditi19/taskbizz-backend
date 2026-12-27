@@ -372,7 +372,7 @@ async function getInteractiveDashboard(req, res) {
                     expired: expiredLicensesCount,
                 },
                 wallet: {
-                    balanceRupees: wallet ? (0, walletRates_1.paiseToRupees)(wallet.balancePaise) : 0,
+                    balanceCredits: wallet ? (0, walletRates_1.paiseToCredits)(wallet.balancePaise) : 0,
                     isLowBalance: wallet
                         ? wallet.balancePaise <= wallet.lowBalanceAlertAt
                         : true,

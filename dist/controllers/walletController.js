@@ -33,7 +33,7 @@ async function getWalletBalanceHandler(req, res) {
     try {
         const orgPrisma = await resolveOrgPrisma(req);
         const balance = await (0, walletService_1.getWalletBalance)(orgPrisma);
-        return res.json({ ok: true, ...balance });
+        return res.json({ ok: true, ...balance, rates: walletRates_1.WALLET_CREDIT_RATES });
     }
     catch (err) {
         console.error("getWalletBalanceHandler error:", err);
@@ -68,8 +68,8 @@ async function getWalletTransactionsHandler(req, res) {
         ]);
         const formatted = items.map((tx) => ({
             ...tx,
-            amountRupees: (0, walletRates_1.paiseToRupees)(tx.amountPaise),
-            balanceAfterRupees: (0, walletRates_1.paiseToRupees)(tx.balanceAfter),
+            amountCredits: (0, walletRates_1.paiseToCredits)(tx.amountPaise),
+            balanceAfterCredits: (0, walletRates_1.paiseToCredits)(tx.balanceAfter),
         }));
         return res.json({
             ok: true,
@@ -95,20 +95,27 @@ async function createRechargeOrderHandler(req, res) {
         const userId = req.user?.id;
         if (!orgId)
             return res.status(400).json({ ok: false, message: "Org ID required" });
-        const amountInRupees = parseFloat(req.body.amount);
-        if (!amountInRupees || isNaN(amountInRupees) || amountInRupees < 1) {
+        const creditsParam = req.body.credits !== undefined ? parseFloat(req.body.credits) : NaN;
+        const amountParam = req.body.amount !== undefined ? parseFloat(req.body.amount) : NaN;
+        let amountPaise = 0;
+        if (!isNaN(creditsParam) && creditsParam > 0) {
+            amountPaise = (0, walletRates_1.creditsToPaise)(creditsParam);
+        }
+        else if (!isNaN(amountParam) && amountParam > 0) {
+            amountPaise = (0, walletRates_1.rupeesToPaise)(amountParam);
+        }
+        if (!amountPaise || amountPaise < 100) {
             return res.status(400).json({
                 ok: false,
-                message: "Minimum recharge amount is ₹1",
+                message: `Minimum recharge is ${walletRates_1.CREDITS_PER_RUPEE} credits (₹1)`,
             });
         }
-        if (amountInRupees > 100000) {
+        if (amountPaise > (0, walletRates_1.rupeesToPaise)(100000)) {
             return res.status(400).json({
                 ok: false,
                 message: "Maximum single recharge amount is ₹1,00,000",
             });
         }
-        const amountPaise = (0, walletRates_1.rupeesToPaise)(amountInRupees);
         const order = await razorpay_1.razorpay.orders.create({
             amount: amountPaise,
             currency: "INR",
@@ -123,7 +130,7 @@ async function createRechargeOrderHandler(req, res) {
             ok: true,
             orderId: order.id,
             amountPaise,
-            amountRupees: amountInRupees,
+            credits: (0, walletRates_1.paiseToCredits)(amountPaise),
             currency: order.currency,
             keyId: process.env.RAZORPAY_KEY_ID,
         });
@@ -168,20 +175,21 @@ async function verifyRechargePaymentHandler(req, res) {
             return res.json({
                 ok: true,
                 message: "Wallet already credited for this payment",
-                balanceRupees: current.balanceRupees,
+                balanceCredits: current.balanceCredits,
                 balancePaise: current.balancePaise,
             });
         }
         // 1. Credit the wallet in tenant Org DB
-        const { wallet, balanceRupees } = await (0, walletService_1.creditWallet)(orgPrisma, {
+        const { wallet, balanceCredits } = await (0, walletService_1.creditWallet)(orgPrisma, {
             amountPaise,
             service: "WALLET_RECHARGE",
             referenceId: razorpayPaymentId,
-            description: `Recharge of ₹${(0, walletRates_1.paiseToRupees)(amountPaise)} via Razorpay`,
+            description: `Recharge of ${(0, walletRates_1.formatCredits)(amountPaise)} (₹${(0, walletRates_1.paiseToRupees)(amountPaise)}) via Razorpay`,
             metadata: {
                 razorpayOrderId,
                 razorpayPaymentId,
                 creditedByUserId: userId,
+                creditsAdded: (0, walletRates_1.paiseToCredits)(amountPaise),
             },
         });
         // 2. Also record in Core DB Payment table for accounting/tax invoices
@@ -211,13 +219,14 @@ async function verifyRechargePaymentHandler(req, res) {
             io.to(`org:${orgId}`).emit("wallet:updated", {
                 orgId,
                 balancePaise: wallet.balancePaise,
-                balanceRupees,
+                balanceCredits,
             });
         }
         return res.json({
             ok: true,
-            message: `Wallet recharged successfully by ₹${(0, walletRates_1.paiseToRupees)(amountPaise)}`,
-            balanceRupees,
+            message: `Wallet recharged successfully with ${(0, walletRates_1.formatCredits)(amountPaise)}`,
+            balanceCredits,
+            creditsAdded: (0, walletRates_1.paiseToCredits)(amountPaise),
             balancePaise: wallet.balancePaise,
         });
     }
@@ -262,19 +271,20 @@ async function checkRechargeOrderStatusHandler(req, res) {
                 ok: true,
                 paid: true,
                 alreadyCredited: true,
-                balanceRupees: current.balanceRupees,
+                balanceCredits: current.balanceCredits,
                 balancePaise: current.balancePaise,
             });
         }
-        const { wallet, balanceRupees } = await (0, walletService_1.creditWallet)(orgPrisma, {
+        const { wallet, balanceCredits } = await (0, walletService_1.creditWallet)(orgPrisma, {
             amountPaise,
             service: "WALLET_RECHARGE",
             referenceId: paymentId,
-            description: `Recharge of ₹${(0, walletRates_1.paiseToRupees)(amountPaise)} via Razorpay`,
+            description: `Recharge of ${(0, walletRates_1.formatCredits)(amountPaise)} (₹${(0, walletRates_1.paiseToRupees)(amountPaise)}) via Razorpay`,
             metadata: {
                 razorpayOrderId: orderId,
                 razorpayPaymentId: paymentId,
                 creditedByUserId: userId,
+                creditsAdded: (0, walletRates_1.paiseToCredits)(amountPaise),
                 source: "status_poll",
             },
         });
@@ -303,13 +313,14 @@ async function checkRechargeOrderStatusHandler(req, res) {
             io.to(`org:${orgId}`).emit("wallet:updated", {
                 orgId,
                 balancePaise: wallet.balancePaise,
-                balanceRupees,
+                balanceCredits,
             });
         }
         return res.json({
             ok: true,
             paid: true,
-            balanceRupees,
+            balanceCredits,
+            creditsAdded: (0, walletRates_1.paiseToCredits)(amountPaise),
             balancePaise: wallet.balancePaise,
         });
     }
@@ -335,8 +346,8 @@ async function superAdminGetOrgWalletHandler(req, res) {
         });
         const formatted = recentTransactions.map((tx) => ({
             ...tx,
-            amountRupees: (0, walletRates_1.paiseToRupees)(tx.amountPaise),
-            balanceAfterRupees: (0, walletRates_1.paiseToRupees)(tx.balanceAfter),
+            amountCredits: (0, walletRates_1.paiseToCredits)(tx.amountPaise),
+            balanceAfterCredits: (0, walletRates_1.paiseToCredits)(tx.balanceAfter),
         }));
         return res.json({
             ok: true,
@@ -356,12 +367,16 @@ async function superAdminGetOrgWalletHandler(req, res) {
  */
 async function superAdminAdjustWalletHandler(req, res) {
     try {
-        const { orgId, amountRupees, type, reason } = req.body;
-        if (!orgId || !amountRupees || !type || !reason) {
+        const { orgId, amountCredits, amountRupees, type, reason } = req.body;
+        const hasCredits = amountCredits !== undefined && amountCredits !== null && amountCredits !== "";
+        const hasRupees = amountRupees !== undefined && amountRupees !== null && amountRupees !== "";
+        if (!orgId || (!hasCredits && !hasRupees) || !type || !reason) {
             return res.status(400).json({ ok: false, message: "Missing required adjustment fields" });
         }
         const orgPrisma = (await (0, container_1.getOrgPrisma)(orgId));
-        const amountPaise = (0, walletRates_1.rupeesToPaise)(Number(amountRupees));
+        const amountPaise = hasCredits
+            ? (0, walletRates_1.creditsToPaise)(Number(amountCredits))
+            : (0, walletRates_1.rupeesToPaise)(Number(amountRupees));
         const adminEmail = req.user?.email;
         let result;
         if (type === "CREDIT") {
@@ -382,8 +397,8 @@ async function superAdminAdjustWalletHandler(req, res) {
         }
         return res.json({
             ok: true,
-            message: `Wallet adjustment of ₹${amountRupees} applied.`,
-            newBalanceRupees: result.balanceRupees,
+            message: `Wallet adjustment of ${(0, walletRates_1.formatCredits)(amountPaise)} applied.`,
+            newBalanceCredits: result.balanceCredits,
         });
     }
     catch (err) {

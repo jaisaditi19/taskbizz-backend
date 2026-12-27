@@ -375,9 +375,9 @@ const syncAllClientsGstReturns = async (req, res) => {
             return res.status(402).json({
                 ok: false,
                 code: "INSUFFICIENT_WALLET_BALANCE",
-                message: `Insufficient wallet balance to sync ${validClients.length} client(s). Required: ${(0, walletRates_1.formatRupees)(requiredPaise)}, Available: ${(0, walletRates_1.formatRupees)(currentBalance.balancePaise)}. Please recharge your wallet.`,
-                requiredRupees: (0, walletRates_1.paiseToRupees)(requiredPaise),
-                availableRupees: currentBalance.balanceRupees,
+                message: `Insufficient wallet credits to sync ${validClients.length} client(s). Required: ${(0, walletRates_1.formatCredits)(requiredPaise)}, Available: ${(0, walletRates_1.formatCredits)(currentBalance.balancePaise)}. Please recharge your wallet.`,
+                requiredCredits: (0, walletRates_1.paiseToCredits)(requiredPaise),
+                availableCredits: currentBalance.balanceCredits,
             });
         }
         const financialYear = (0, gstReturns_1.normalizeFinancialYear)(req.body?.financialYear);

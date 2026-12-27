@@ -19,7 +19,7 @@ import {
   getGstSyncQueue,
   ensureGstSyncWorkerRunning,
 } from "../workers/gstSyncWorker";
-import { WALLET_RATES, formatRupees, paiseToRupees } from "../config/walletRates";
+import { WALLET_RATES, formatCredits, paiseToCredits } from "../config/walletRates";
 import {
   deductWallet,
   refundWallet,
@@ -437,9 +437,9 @@ export const syncAllClientsGstReturns = async (req: Request, res: Response) => {
       return res.status(402).json({
         ok: false,
         code: "INSUFFICIENT_WALLET_BALANCE",
-        message: `Insufficient wallet balance to sync ${validClients.length} client(s). Required: ${formatRupees(requiredPaise)}, Available: ${formatRupees(currentBalance.balancePaise)}. Please recharge your wallet.`,
-        requiredRupees: paiseToRupees(requiredPaise),
-        availableRupees: currentBalance.balanceRupees,
+        message: `Insufficient wallet credits to sync ${validClients.length} client(s). Required: ${formatCredits(requiredPaise)}, Available: ${formatCredits(currentBalance.balancePaise)}. Please recharge your wallet.`,
+        requiredCredits: paiseToCredits(requiredPaise),
+        availableCredits: currentBalance.balanceCredits,
       });
     }
 

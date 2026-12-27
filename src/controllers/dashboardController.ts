@@ -2,7 +2,7 @@
 import type { Request, Response } from "express";
 import dayjs from "dayjs";
 import { getCorePrisma, getOrgPrisma } from "../di/container";
-import { paiseToRupees } from "../config/walletRates";
+import { paiseToRupees, paiseToCredits } from "../config/walletRates";
 
 async function resolveOrgPrisma(req: Request) {
   const maybe = (req as any).orgPrisma;
@@ -412,7 +412,7 @@ export async function getInteractiveDashboard(req: Request, res: Response) {
           expired: expiredLicensesCount,
         },
         wallet: {
-          balanceRupees: wallet ? paiseToRupees(wallet.balancePaise) : 0,
+          balanceCredits: wallet ? paiseToCredits(wallet.balancePaise) : 0,
           isLowBalance: wallet
             ? wallet.balancePaise <= wallet.lowBalanceAlertAt
             : true,

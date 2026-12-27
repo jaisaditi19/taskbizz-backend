@@ -10,12 +10,14 @@ exports.refundWallet = refundWallet;
 const walletRates_1 = require("../config/walletRates");
 class InsufficientBalanceError extends Error {
     constructor(availablePaise, requiredPaise) {
-        const available = (0, walletRates_1.formatRupees)(availablePaise);
-        const required = (0, walletRates_1.formatRupees)(requiredPaise);
-        super(`Insufficient wallet balance. Available: ${available}, Required: ${required}. Please recharge your wallet.`);
+        const available = (0, walletRates_1.formatCredits)(availablePaise);
+        const required = (0, walletRates_1.formatCredits)(requiredPaise);
+        super(`Insufficient wallet credits. Available: ${available}, Required: ${required}. Please recharge your wallet.`);
         this.name = "InsufficientBalanceError";
         this.availablePaise = availablePaise;
         this.requiredPaise = requiredPaise;
+        this.availableCredits = (0, walletRates_1.paiseToCredits)(availablePaise);
+        this.requiredCredits = (0, walletRates_1.paiseToCredits)(requiredPaise);
     }
 }
 exports.InsufficientBalanceError = InsufficientBalanceError;
@@ -36,16 +38,18 @@ async function getOrCreateOrgWallet(orgPrisma) {
     return wallet;
 }
 /**
- * Returns formatted wallet balance and status.
+ * Returns formatted wallet balance and status in credits.
  */
 async function getWalletBalance(orgPrisma) {
     const wallet = await getOrCreateOrgWallet(orgPrisma);
     return {
         id: wallet.id,
         balancePaise: wallet.balancePaise,
-        balanceRupees: (0, walletRates_1.paiseToRupees)(wallet.balancePaise),
-        currency: wallet.currency,
+        balanceCredits: (0, walletRates_1.paiseToCredits)(wallet.balancePaise),
+        creditsPerRupee: walletRates_1.CREDITS_PER_RUPEE,
+        currency: "CREDITS",
         lowBalanceAlertAt: wallet.lowBalanceAlertAt,
+        lowBalanceAlertCredits: (0, walletRates_1.paiseToCredits)(wallet.lowBalanceAlertAt),
         isLowBalance: wallet.balancePaise <= wallet.lowBalanceAlertAt,
         isZeroBalance: wallet.balancePaise <= 0,
     };
@@ -89,7 +93,7 @@ async function deductWallet(orgPrisma, params) {
         return {
             wallet: updatedWallet,
             transaction,
-            balanceRupees: (0, walletRates_1.paiseToRupees)(updatedWallet.balancePaise),
+            balanceCredits: (0, walletRates_1.paiseToCredits)(updatedWallet.balancePaise),
         };
     });
 }
@@ -126,7 +130,7 @@ async function creditWallet(orgPrisma, params) {
         return {
             wallet: updatedWallet,
             transaction,
-            balanceRupees: (0, walletRates_1.paiseToRupees)(updatedWallet.balancePaise),
+            balanceCredits: (0, walletRates_1.paiseToCredits)(updatedWallet.balancePaise),
         };
     });
 }

@@ -508,7 +508,7 @@ async function getSuperAdminOrganizationDetail(req, res) {
                 clientsCount,
                 tasksCount,
                 invoicesCount,
-                walletBalanceRupees: wallet ? (0, walletRates_1.paiseToRupees)(wallet.balancePaise) : 0,
+                walletBalanceCredits: wallet ? (0, walletRates_1.paiseToCredits)(wallet.balancePaise) : 0,
                 emailAddonEnabled: Boolean(emailCfg?.addonEnabled),
             };
         }

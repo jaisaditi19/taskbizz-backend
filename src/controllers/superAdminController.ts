@@ -1,7 +1,7 @@
 // src/controllers/superAdminController.ts
 import type { Request, Response } from "express";
 import { getCorePrisma, getOrgPrisma } from "../di/container";
-import { paiseToRupees } from "../config/walletRates";
+import { paiseToCredits } from "../config/walletRates";
 import { setOrgImapSyncEnabled } from "../jobs/inboxSyncCron";
 
 function daysBetween(now: Date, future: Date): number {
@@ -551,7 +551,7 @@ export async function getSuperAdminOrganizationDetail(req: Request, res: Respons
         clientsCount,
         tasksCount,
         invoicesCount,
-        walletBalanceRupees: wallet ? paiseToRupees(wallet.balancePaise) : 0,
+        walletBalanceCredits: wallet ? paiseToCredits(wallet.balancePaise) : 0,
         emailAddonEnabled: Boolean(emailCfg?.addonEnabled),
       };
     } catch (e) {
